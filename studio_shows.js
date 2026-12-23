@@ -507,6 +507,8 @@
         '.ss-card{width:20em;margin-right:1.4em;padding:.55em}',
         '.ss-card__img{position:relative;width:100%;height:10.8em;overflow:hidden;border-radius:1.15em;background:#efe4ff}',
         '.ss-card__img img{width:100%;height:100%;object-fit:cover;display:block}',
+        '.ss-card__progress{position:absolute;left:0;right:0;bottom:0;height:.45em;background:rgba(42,20,82,.55)}',
+        '.ss-card__progress i{display:block;height:100%;background:' + ORANGE + '}',
         '.ss-card__badge{position:absolute;right:.5em;bottom:.5em;padding:.2em .65em;border-radius:2em;background:' + LIME + ';color:' + INK + ';font-size:.95em;font-weight:700;font-variant-numeric:tabular-nums}',
         '.ss-card__foot{display:flex;align-items:flex-start;padding:.7em .5em .4em}',
         '.ss-card__text{min-width:0;flex:1}',
@@ -996,14 +998,97 @@
             icon: '<img class="size-youtube" src="' + esc(v.img) + '" />',
             template: 'selectbox_icon'
         };
-        if (Lampa.Timeline && Lampa.Utils && Lampa.Utils.hash) item.timeline = Lampa.Timeline.view(Lampa.Utils.hash(PLUGIN + v.id));
+        item.ss_id = v.id;
+        var line = progress(v.id);
+        if (line) item.timeline = line;
         return item;
     }
 
-    function playVideo(videos, i) {
+    /* Де зупинилися: веде сам плеєр Lampa — percent, time, duration */
+    function progress(id) {
+        return Lampa.Timeline && Lampa.Utils && Lampa.Utils.hash ? Lampa.Timeline.view(Lampa.Utils.hash(PLUGIN + id)) : null;
+    }
+
+    function finished(id) { return ((progress(id) || {}).percent || 0) >= 90; }
+
+    /* Смужка переглянутого на картках відео */
+    function paintProgress() {
+        $('[data-ss-progress]').each(function () {
+            var p = (progress(this.getAttribute('data-ss-progress')) || {}).percent || 0;
+            this.style.display = p > 1 ? '' : 'none';
+            this.firstChild.style.width = Math.min(p, 100) + '%';
+        });
+    }
+
+    /* ------------------------------ «Продовжити перегляд» ------------------------------
+     * Лише на цьому пристрої. Запис: k — плейлист (один запис на серіал) або саме відео,
+     * t — назва серіалу, l — поточне відео та кілька наступних.
+     */
+    var HISTORY_MAX = 12, HISTORY_NEXT = 15;
+    var playing = null;
+
+    function history() {
+        var h = Lampa.Storage.get(PLUGIN + '_history', '[]');
+        return h && h.length ? h : [];
+    }
+
+    function forget(key) {
+        Lampa.Storage.set(PLUGIN + '_history', history().filter(function (x) { return x.k !== key; }));
+    }
+
+    function remember(id) {
+        if (!playing || !id) return;
+        var i = playing.videos.map(function (v) { return v.id; }).indexOf(id);
+        if (i < 0) return;
+        var key = playing.key || id;
+        var list = playing.videos.slice(i, playing.key ? i + 1 + HISTORY_NEXT : i + 1).map(function (v) {
+            return { id: v.id, title: v.title, img: v.img, date: v.date };
+        });
+        var rest = history().filter(function (x) { return x.k !== key && x.l[0].id !== id; });
+        rest.unshift({ k: key, t: playing.title || '', l: list });
+        Lampa.Storage.set(PLUGIN + '_history', rest.slice(0, HISTORY_MAX));
+    }
+
+    /* Додивилися серію — пропонуємо наступну; наступної немає — запис зникає з ряду */
+    function unfinished() {
+        return history().map(function (x) {
+            for (var i = 0; i < x.l.length; i++) if (!finished(x.l[i].id)) return { rec: x, i: i };
+            return null;
+        }).filter(Boolean);
+    }
+
+    function followPlayer() {
+        if (!Lampa.Player.listener) return;
+        var seen = function (data) { if (data && data.ss_id) remember(data.ss_id); };
+        Lampa.Player.listener.follow('start', seen);
+        Lampa.Player.listener.follow('external', seen);
+        /* Плеєр зберігає час під час закриття, тому перемальовуємо трохи згодом */
+        Lampa.Player.listener.follow('destroy', function () { setTimeout(paintHistory, 100); });
+    }
+
+    function paintHistory() {
+        paintProgress();
+        $('.ss-history').trigger('ss:paint');
+    }
+
+    function askForget(rec) {
+        var m = openModal('_forget', '<div class="ss-modal__title">Прибрати з ряду?</div><div class="ss-modal__sub">' + esc(rec.t || rec.l[0].title) + '</div><div class="ss-modal__foot"></div>');
+        m.find('.ss-modal__foot').append(
+            button('Прибрати', '', function () { forget(rec.k); m.close(); paintHistory(); }).addClass('ss-btn--main'),
+            button('Залишити', '', m.close)
+        );
+        m.find('.ss-btn').on('hover:focus', function () { m.last = this; });
+        m.focus(m.find('.ss-btn')[0]);
+    }
+
+    /* from — { key: плейлист, title: назва серіалу }; без нього кожне відео запам'ятовується окремо */
+    function playVideo(videos, i, from) {
+        playing = { videos: videos, key: from && from.key, title: from && from.title };
         var mode = Lampa.Storage.get(PLUGIN + '_player', 'lampa');
 
         if (mode === 'android' && Lampa.Platform.is('android') && Lampa.Android && Lampa.Android.openYoutube) {
+            remember(videos[i].id);
+            paintHistory();
             return Lampa.Android.openYoutube(videos[i].id);
         }
 
@@ -1326,6 +1411,10 @@
         else noimg();
         if (opt.logo) el.find('.ss-card__foot').prepend(picture(opt.logo, 'ss-card__logo'));
         if (opt.badge) box.append('<div class="ss-card__badge">' + esc(opt.badge) + '</div>');
+        if (opt.progress) {
+            var p = (progress(opt.progress) || {}).percent || 0;
+            box.append('<div class="ss-card__progress" data-ss-progress="' + opt.progress + '" style="display:' + (p > 1 ? '' : 'none') + '"><i style="width:' + Math.min(p, 100) + '%"></i></div>');
+        }
         if (opt.onEnter) el.on('hover:enter', opt.onEnter);
         return el;
     }
@@ -1364,7 +1453,7 @@
 
     function videoCard(videos, i, opt) {
         var v = videos[i];
-        return wideCard({ title: v.title, meta: opt.meta || v.date, img: v.img, logo: opt.logo, badge: opt.badge, onEnter: function () { playVideo(videos, i); } });
+        return wideCard({ title: v.title, meta: opt.meta || v.date, img: v.img, logo: opt.logo, badge: opt.badge, progress: v.id, onEnter: function () { playVideo(videos, i, opt.from); } });
     }
 
     function badgeEl(st) {
@@ -1557,6 +1646,7 @@
             return {
                 el: line,
                 add: function (card) { rs.append(bind(card)); },
+                clear: function () { rs.clear(); rs.reset(); },
                 replace: function (old, card) { old.replaceWith(bind(card)); }
             };
         };
@@ -1612,6 +1702,7 @@
             Lampa.Controller.toggle('content');
             markOpen();
             paintRatings();
+            paintHistory();
         };
         self.pause = markOpen;
         self.stop = self.pause;
@@ -1624,6 +1715,37 @@
             scroll.destroy();
             html.remove();
         };
+    }
+
+    /* Ряд «Продовжити перегляд»: перемальовується після плеєра, без записів схований */
+    function historyLine(self, pane) {
+        var line = self.line(pane, 'Продовжити перегляд'), shown = null;
+
+        function paint() {
+            var list = unfinished();
+            var sign = list.map(function (x) {
+                var id = x.rec.l[x.i].id;
+                return id + Math.round((progress(id) || {}).percent || 0);
+            }).join();
+            if (self.dead || sign === shown) return;
+            shown = sign;
+            var focused = $.contains(line.el[0], self.last);
+            line.clear();
+            list.forEach(function (x) {
+                var v = x.rec.l[x.i], p = progress(v.id) || {}, left = Math.round((p.duration - p.time) / 60);
+                line.add(videoCard(x.rec.l, x.i, {
+                    meta: x.rec.t || v.date,
+                    badge: x.i ? 'Наступна серія' : p.percent > 1 && left > 0 ? 'ще ' + left + ' хв' : '',
+                    from: x.rec.k === v.id ? null : { key: x.rec.k, title: x.rec.t }
+                }).on('hover:long', function () { askForget(x.rec); }));
+            });
+            line.el.toggle(!!list.length);
+            if (focused) self.last = line.el.find('.selector')[0] || pane.find('.selector')[0];
+            self.refresh();
+        }
+
+        line.el.addClass('ss-history').on('ss:paint', paint);
+        paint();
     }
 
     /* Ряд карток підбірки: плейлисти, серіали та фільми з каталогу */
@@ -1747,6 +1869,7 @@
                 hero.append($('<div class="ss-smile selector">' + face(4, '#ffd91a') + '<span>Розсміши мене</span></div>').on('hover:enter', function () { openLaugh(people); }));
                 hero.find('.selector').each(function () { self.bind($(this), hero); });
                 pane.append(hero);
+                historyLine(self, pane);
 
                 var comics = self.line(pane, 'Популярні коміки');
                 COMICS.forEach(function (c) { comics.add(comicCard(c, people)); });
@@ -1941,7 +2064,7 @@
                 if (!next) finished = true;
                 videos.forEach(function (v) {
                     all.push(v);
-                    grid.append(self.bind(videoCard(all, all.length - 1, { badge: v.duration ? clock(v.duration) : '' })));
+                    grid.append(self.bind(videoCard(all, all.length - 1, { badge: v.duration ? clock(v.duration) : '', from: { key: object.playlist, title: object.title } })));
                 });
                 if (!videos.length && next) return self.next(first); // на сторінці були лише Shorts
                 if (first && !all.length) return self.empty('У цьому плейлисті немає відео');
@@ -2157,6 +2280,7 @@
 
     function start() {
         $('head').append('<style id="' + PLUGIN + '-css">' + CSS + '</style>');
+        followPlayer();
         Lampa.Component.add(PLUGIN + '_main', MainPage);
         Lampa.Component.add(PLUGIN + '_studio', StudioPage);
         Lampa.Component.add(PLUGIN + '_videos', VideoList);
