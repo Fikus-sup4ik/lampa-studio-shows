@@ -415,6 +415,16 @@
         { id: 'tymoshenko', name: 'Антон Тимошенко', role: 'Стендап', tmdb: 3656713, shows: ['standup:Підпільний Стендап'] },
         { id: 'baidak', name: 'Василь Байдак', role: 'Стендап', tmdb: 4151700, channel: 'UCDJv3_4ptPjgHSWJ_f30KaA', shows: [{ t: 'Український стендап', p: 'PLkblArNzUTlxRq-Ah6Wte_FLDSeok9jtV' }, { t: 'Цейво подкаст', s: [['1 сезон', 'PLkblArNzUTly2eE84BwRU7xDNbgd9AyEB'], ['2 сезон', 'PLkblArNzUTlyt9mHKjdvJm31m1vmL8KY5']] }] },
         { id: 'shchehel', name: 'Андрій Щегель', role: 'Стендап', channel: 'UCE3bpZGD2cuyETsGM02p5cA', shows: [] },
+        { id: 'berezhko', name: 'Андрій Бережко', role: 'Стендап', channel: 'UC8AmKDLGaWrkJqflv7ZEsPQ', shows: [{ t: 'Сольний стендап', p: 'PLijSGtivwxGgq6YbbHlS7z6So1-p2uHGg' }, 'standup:Рофли', 'standup:Я знаю, де ти живеш'] },
+        { id: 'martyniuk', name: 'Славік Мартинюк', role: 'Стендап', channel: 'UC8e827ZUNj7vDESIUV2u_sg', shows: [{ t: 'Сольний стендап', p: 'PLZzqhYlpLmxc' }, 'standup:Медичні історії', 'standup:Злучка'] },
+        { id: 'pinchuk', name: 'Паша Пінчук', role: 'Стендап', channel: 'UCb5z8rkQv3jTo14UTC4__dA', shows: [{ t: 'Імпровізація з глядачами', p: 'PLd-_4v4GJqSamcau6y1EulLG1R62tJiaj' }, 'standup:Рофли', 'standup:Не проблема'] },
+        { id: 'hunchenko', name: 'Вєста Гунченко', role: 'Стендап', channel: 'UCpCgvBz-V0OveQheWWSfqJQ', shows: [{ t: 'Сольний стендап', p: 'PLjEPJNTFcfyyicZGir5uVdwnAvcrrz0hG' }, { t: 'Подкаст «Я спитаю в мами»', p: 'PLjEPJNTFcfywobj6KYs-KTkl0HXOrJBPe' }] },
+        { id: 'safarov', name: 'Джейхун Сафаров', role: 'Стендап', channel: 'UC9UvHrpt-kwqEgq3oaRaRBw', shows: [{ t: 'Імпровізація з глядачами', p: 'PL7MDKyUKi81qjoMSysYPGQqL8lOhEE7xn' }, 'standup:Розгони'] },
+        { id: 'bohachenko', name: 'Бодя Богаченко', role: 'Стендап', channel: 'UCmCVgE6T545XRs5Rb2ZXU5g', shows: [{ t: 'Сольний стендап', p: 'PLrkYsk2oFJK2vX5jltZ6y0k5qP4w0KsL0' }, { t: 'Імпровізація з глядачами', p: 'PLrkYsk2oFJK0dpeoLUrUe0QVvznPDKD1X' }] },
+        { id: 'boiaryn', name: 'Богдан Боярин', role: 'Стендап', channel: 'UCnsYJDIxSzeenzeaDIQ4GxQ', shows: [{ t: 'Імпровізація з глядачами', p: 'PL2CWEot52Bktj6gUpy8qoagFfTPlYVSIM' }, { t: 'Стендап', p: 'PL2CWEot52BkvVisMbUjmrKqhH34LkSWYL' }] },
+        { id: 'yaremii', name: 'Тарас Яремій', role: 'Стендап', channel: 'UCvky-YRPQLMErSGGRdJcr3A', shows: [{ t: 'Усі відео', p: 'UUvky-YRPQLMErSGGRdJcr3A' }] },
+        { id: 'kropyva', name: 'Ольга Кропива', role: 'Стендап', channel: 'UC3cA8r0fYIJRIVThkbuC_GA', shows: [{ t: 'Сольний стендап', p: 'PLdrNm4G0mxwm5wTMcKLGA_g_2ujD328fo' }] },
+        { id: 'vyshynskyi', name: 'Макс Вишинський', role: 'Стендап', channel: 'UCOP4dYMfODUEykh_JkXW9sQ', shows: [{ t: 'Стендап-концерти', p: 'PLMIEYpyn2-oj4bmkhhxtw1a--N1ddHn2S' }, { t: 'Моя тобі порада', p: 'PLMIEYpyn2-oj1Gqg-q-GXSuztlcTvg0yk' }] },
         { id: 'kravets', name: 'Олена Кравець', role: 'Квартал 95', tmdb: 1722846, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Жіночий Квартал', 'kvartal:Слуга народу'] },
         { id: 'bulitko', name: 'Вікторія Булітко', role: 'Дизель Шоу', tmdb: 2463733, shows: ['diesel:Дизель Шоу — найкращі номери', 'kvartal:Байки Митяя'] },
         { id: 'prytula', name: 'Сергій Притула', role: 'Вар\'яти', tmdb: 1261201, shows: ['novyi:Вар\'яти', { t: 'Сергій Притула у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUjndJUpiKjRnyR7sY8R8DNx' }, 'novyi:Хто зверху?'] },
@@ -1908,7 +1918,7 @@
 
         var BUILD = {
             home: function (pane) {
-                var withPhoto = COMICS.filter(function (c) { return people[c.tmdb]; });
+                var withPhoto = COMICS.filter(function (c) { return people[c.tmdb] || logo(c.channel); });
                 var star = withPhoto[Math.floor(Date.now() / 86400000) % (withPhoto.length || 1)] || COMICS[0];
                 var hero = comicHero(star, people, 'Комік дня', [
                     button('Дивитися шоу', '', function () { openComic(star); }).addClass('ss-btn--main'),
