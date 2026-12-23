@@ -398,8 +398,8 @@
     }
 
     /* ------------------------------ стилі ------------------------------
-     * Один акцент — жовте світло сцени (#ffc93c): лише рейтинг і головна дія.
-     * Решта — нейтральні поверхні поверх фону Lampa, фокус завжди білий.
+     * Сторінка — розворот коміксу: чорний контур, жорстка тінь, растр і свій колір у кожної вкладки.
+     * Рожевий (#ff3b5c) — головна дія та вибране. Елемент у фокусі стає чорним або рожевим і вирівнюється.
      */
     var BASE = (function () {
         var me = document.currentScript && document.currentScript.src;
@@ -407,151 +407,216 @@
     })();
 
     var EASE = 'cubic-bezier(0.23,1,0.32,1)';
+    var INK = '#17130f', PINK = '#ff3b5c', YELLOW = '#ffd91a';
+    var FONT = 'font-family:"Dela Gothic One","SegoeUI",sans-serif;font-weight:400;';
+    var PAGE_COLORS = { home: '#ffd91a', comics: '#4cc9ff', shows: '#ff8fc4', series: '#b8ee3a', movies: '#ffa136', cartoons: '#c0a6ff', studios: '#4fe0c0' };
+    /* Пари кольорів для променів афіші */
+    var RAYS = [['#19b8f0', '#5fd3ff'], ['#ff5f9e', '#ff8fbe'], ['#8a5cff', '#a986ff'], ['#16b98a', '#46d6ad'], ['#ff7a2b', '#ff9d5c']];
+
+    /* Контур літер тінями: працює і на старих телевізорах */
+    function outline(em) {
+        var out = [];
+        for (var i = 0; i < 16; i++) out.push((em * Math.cos(i * Math.PI / 8)).toFixed(3) + 'em ' + (em * Math.sin(i * Math.PI / 8)).toFixed(3) + 'em 0 ' + INK);
+        return 'text-shadow:' + out.join(',') + ';';
+    }
+
+    function svgUrl(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
+
+    function raysUrl(a, b) {
+        var p = '';
+        for (var i = 0; i < 24; i++) {
+            var from = i * Math.PI / 12, to = from + Math.PI / 24;
+            p += 'M72 28L' + (72 + 110 * Math.cos(from)).toFixed(1) + ' ' + (28 + 110 * Math.sin(from)).toFixed(1) + 'L' + (72 + 110 * Math.cos(to)).toFixed(1) + ' ' + (28 + 110 * Math.sin(to)).toFixed(1) + 'Z';
+        }
+        return svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" preserveAspectRatio="none"><path fill="' + a + '" d="M0 0h100v50H0z"/><path fill="' + b + '" d="' + p + '"/></svg>');
+    }
+
+    /* Вибух зі словом */
+    function burst(word) {
+        var pts = [];
+        for (var i = 0; i < 28; i++) {
+            var r = i % 2 ? 96 : (i % 4 ? 74 : 68), a = i * Math.PI / 14;
+            pts.push((100 + r * Math.sin(a)).toFixed(1) + ',' + (100 - r * Math.cos(a)).toFixed(1));
+        }
+        return '<div class="ss-burst"><svg viewBox="0 0 200 200" preserveAspectRatio="none"><polygon points="' + pts.join(' ') + '" fill="' + YELLOW + '" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/></svg><span' + (word.length > 7 ? ' class="ss-burst__long"' : '') + '>' + esc(word) + '</span></div>';
+    }
 
     var CSS = [
         '@font-face{font-family:"Dela Gothic One";font-display:swap;src:url(' + BASE + 'fonts/dela-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}',
         '@font-face{font-family:"Dela Gothic One";font-display:swap;src:url(' + BASE + 'fonts/dela-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BC,U+2000-206F}',
 
-        /* вкладки */
-        '.ss-tabs{display:flex;padding:.4em 1.5em 1em;overflow-x:auto;scrollbar-width:none}',
-        '.ss-tabs::-webkit-scrollbar{display:none}',
-        '.ss-tab{flex-shrink:0;padding:.6em 1.1em;margin-right:.3em;border-radius:.7em;font-size:1.2em;line-height:1.3;color:rgba(255,255,255,.64)}',
-        '.ss-tab--on{color:#fff;background:rgba(255,255,255,.1)}',
-        '.ss-tab.focus{background:#fff;color:#141516}',
+        '.ss-root{position:relative;min-height:100vh;color:' + INK + ';background-color:' + YELLOW + ';background-image:radial-gradient(circle,rgba(23,19,15,.13) 18%,transparent 20%);background-size:1.1em 1.1em;border-top:.25em solid ' + INK + '}',
+        '.ss-root .empty{color:' + INK + '}',
 
-        '.ss-page{padding:0 0 4em}',
-        '.ss-root > .scroll > .scroll__content{padding-top:.8em}',
+        /* вкладки */
+        '.ss-tabs{position:relative;z-index:3;display:flex;padding:1em 1.3em .7em;overflow-x:auto;scrollbar-width:none}',
+        '.ss-tabs::-webkit-scrollbar{display:none}',
+        '.ss-tab{flex-shrink:0;padding:.45em .85em;margin:0 .3em;background:#fff;border:.16em solid ' + INK + ';font-size:1.2em;font-weight:600;line-height:1.3;transform:skewX(-8deg)}',
+        '.ss-tab--on{background:' + PINK + ';color:#fff}',
+        '.ss-tab.focus{background:' + INK + ';color:' + YELLOW + '}',
+
+        '.ss-page{padding:0 0 5em}',
+        '.ss-root > .scroll > .scroll__content{padding:.9em 0 0}',
+        '.ss-page > .ss-hero{margin-top:.9em}',
         '.ss-pane{animation:ss-fade 160ms ease both}',
 
-        /* афіша коміка: головна сцена сторінки */
-        '.ss-hero{position:relative;display:flex;align-items:flex-end;height:28em;margin:0 1.5em 2em;border-radius:1.2em;overflow:hidden;background:#141516}',
-        '.ss-hero__photo{position:absolute;right:0;top:0;bottom:0;width:38%;overflow:hidden}',
+        /* афіша коміка */
+        '.ss-hero{position:relative;height:21em;margin:0 2em 2.2em 1.5em;border:.33em solid ' + INK + ';box-shadow:.5em .5em 0 ' + INK + ';background-color:#19b8f0;background-size:100% 100%}',
+        '.ss-hero__photo{position:absolute;right:3em;top:-.7em;width:20em;height:21.4em;overflow:hidden;border:.33em solid ' + INK + ';box-shadow:.5em .5em 0 ' + INK + ';background:#fff;transform:rotate(3deg)}',
         '.ss-hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}',
-        '.ss-hero__photo:after{content:"";position:absolute;left:0;top:0;bottom:0;width:60%;background:linear-gradient(90deg,#141516,rgba(20,21,22,.7) 40%,rgba(20,21,22,0))}',
-        '.ss-hero--avatar .ss-hero__photo{right:2.6em;top:50%;bottom:auto;width:17em;height:17em;margin-top:-8.5em;border-radius:50%}',
-        '.ss-hero--avatar .ss-hero__photo:after{display:none}',
-        '.ss-hero__initials{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2c2e;color:rgba(255,255,255,.64);font-family:"Dela Gothic One",sans-serif;font-size:4.5em}',
-        '.ss-hero__body{position:relative;z-index:1;width:62%;padding:2.4em}',
-        '.ss-hero__label{font-size:1.15em;color:rgba(255,255,255,.64)}',
-        '.ss-hero__name{font-family:"Dela Gothic One","SegoeUI",sans-serif;font-size:4em;line-height:1.05;margin:.15em 0 .2em}',
-        '.ss-hero__role{font-size:1.25em;color:rgba(255,255,255,.64)}',
+        '.ss-hero__initials{width:100%;height:100%;display:flex;align-items:center;justify-content:center;' + FONT + 'font-size:4.5em}',
+        '.ss-hero__body{position:relative;z-index:2;width:64%;padding:1.7em 1.8em}',
+        '.ss-hero__label,.ss-hero__role{display:inline-block;background:#fff;border:.14em solid ' + INK + ';padding:.2em .7em;font-size:1.15em;font-weight:600;line-height:1.35}',
+        '.ss-hero__label{transform:rotate(-2deg);margin-right:.6em}',
+        '.ss-hero__name{' + FONT + 'font-size:3.7em;line-height:1.1;color:#fff;margin:.2em 0 .15em;' + outline(.075) + '}',
+        '.ss-hero__name--long{font-size:2.8em;margin:.35em 0 .3em}',
+        '.ss-burst{position:absolute;z-index:3;right:20.5em;bottom:-1.6em;width:15em;height:9.6em;display:flex;align-items:center;justify-content:center;transform:rotate(-7deg)}',
+        '.ss-burst svg{position:absolute;left:0;top:0;width:100%;height:100%}',
+        '.ss-burst span{position:relative;' + FONT + 'font-size:1.65em}',
 
-        '.ss-score{display:flex;align-items:center;margin:1.2em 0 1.4em;min-height:2.6em}',
-        '.ss-score__star{width:2em;height:2em;color:#ffc93c;margin-right:.6em;flex-shrink:0}',
-        '.ss-score__star svg{width:100%;height:100%;display:block}',
-        '.ss-score__num{font-size:2.2em;font-weight:600;font-variant-numeric:tabular-nums;margin-right:.45em}',
-        '.ss-score__text{font-size:1.05em;line-height:1.35;color:rgba(255,255,255,.64)}',
+        '.ss-burst .ss-burst__long{font-size:1.2em}',
+        '.ss-score{display:flex;align-items:center;margin:.7em 0;min-height:3em}',
+        '.ss-score__face{width:3em;height:3em;margin-right:.6em;flex-shrink:0}',
+        '.ss-face{display:block;width:100%;height:100%}',
+        '.ss-score__num{' + FONT + 'font-size:2em;margin-right:.45em}',
+        '.ss-score__text{font-size:1.1em;font-weight:600;line-height:1.3}',
 
         /* кнопки */
         '.ss-actions{display:flex;flex-wrap:wrap}',
-        '.ss-btn{display:inline-flex;align-items:center;min-height:3em;padding:.4em 1.2em;margin:0 .7em .6em 0;box-sizing:border-box;border-radius:.7em;font-size:1.15em;line-height:1.2;background:rgba(255,255,255,.12);transition:transform 140ms ' + EASE + '}',
-        '.ss-btn svg{width:1.3em;height:1.3em;margin-right:.6em;flex-shrink:0}',
-        '.ss-btn--main{background:#ffc93c;color:#141516}',
-        '.ss-btn--on{background:rgba(255,255,255,.3)}',
-        '.ss-btn.focus{background:#fff;color:#141516}',
-        '.ss-btn--main.focus{box-shadow:0 0 0 .2em #141516,0 0 0 .4em #fff}',
-        '.ss-btn:active,.ss-card:active,.ss-comic:active,.ss-tab:active,.ss-studio:active{transform:scale(.97)}',
+        '.ss-btn{display:inline-flex;align-items:center;min-height:2.7em;padding:.35em 1em;margin:0 .8em .7em 0;box-sizing:border-box;border:.18em solid ' + INK + ';box-shadow:.22em .22em 0 ' + INK + ';background:#fff;color:' + INK + ';font-size:1.15em;font-weight:600;line-height:1.2}',
+        '.ss-btn svg{width:1.5em;height:1.5em;margin-right:.55em;flex-shrink:0}',
+        '.ss-btn--main{background:' + PINK + ';color:#fff}',
+        '.ss-btn--on{background:' + PINK + ';color:#fff}',
+        '.ss-btn.focus{background:' + INK + ';color:' + YELLOW + ';box-shadow:0 0 0 .2em #fff}',
+        '.ss-btn:active{transform:translate(.15em,.15em)}',
 
         /* ряди */
-        '.ss-line{margin-bottom:1.6em}',
-        '.ss-line__head{display:flex;align-items:center;padding:0 1.5em;margin-bottom:.4em}',
-        '.ss-line__title{font-size:1.5em;font-weight:600;line-height:1.3}',
-        '.ss-line__logo{width:2.4em;height:2.4em;border-radius:50%;object-fit:cover;margin-right:.8em}',
-        '.ss-line .scroll__body{white-space:nowrap;padding:.6em 0}',
+        '.ss-line{margin-bottom:.9em}',
+        '.ss-line__head{display:flex;align-items:center;padding:0 1.5em}',
+        '.ss-line__title{' + FONT + 'font-size:1.65em;line-height:1.3}',
+        '.ss-line__logo{width:2.6em;height:2.6em;border-radius:50%;border:.18em solid ' + INK + ';box-sizing:border-box;object-fit:cover;margin-right:.7em}',
+        '.ss-line .scroll__body{white-space:nowrap;padding:1em 0 1.4em}',
         '.ss-line .scroll__body > *{display:inline-block;vertical-align:top;white-space:normal}',
 
-        /* відео та серіали */
-        '.ss-card{width:20em;margin-right:1.2em;transition:transform 140ms ' + EASE + '}',
-        '.ss-card__img{position:relative;width:100%;height:11.25em;border-radius:.8em;overflow:hidden;background:rgba(255,255,255,.07)}',
+        /* панелі: відео, серіали, постери */
+        '.ss-card,.ss-comic,.ss-studio{position:relative;box-sizing:border-box;background:#fff;color:' + INK + ';border:.22em solid ' + INK + ';box-shadow:.35em .35em 0 ' + INK + ';transition:transform 120ms ' + EASE + '}',
+        '.ss-card{width:20em;margin-right:1.5em}',
+        '.ss-card__img{position:relative;width:100%;height:11em;overflow:hidden;background:#ece6da;border-bottom:.22em solid ' + INK + '}',
         '.ss-card__img img{width:100%;height:100%;object-fit:cover;display:block}',
-        '.ss-card__badge{position:absolute;right:.5em;bottom:.5em;padding:.2em .55em;border-radius:.4em;background:rgba(20,21,22,.86);font-size:.95em;font-variant-numeric:tabular-nums}',
-        '.ss-card__foot{display:flex;align-items:flex-start;margin-top:.8em}',
+        '.ss-card__badge{position:absolute;right:.4em;bottom:.4em;padding:.15em .5em;background:' + YELLOW + ';border:.14em solid ' + INK + ';font-size:.95em;font-weight:600;font-variant-numeric:tabular-nums}',
+        '.ss-card__foot{display:flex;align-items:flex-start;padding:.7em .8em .8em}',
         '.ss-card__text{min-width:0;flex:1}',
         '.ss-card__logo{width:2.4em;height:2.4em;border-radius:50%;object-fit:cover;margin-right:.7em;flex-shrink:0}',
-        '.ss-card__noimg{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1em;font-size:1.2em;color:rgba(255,255,255,.64)}',
-        '.ss-card__title{font-size:1.15em;line-height:1.3;max-height:2.6em;overflow:hidden;word-wrap:break-word}',
-        '.ss-card__meta{font-size:1em;color:rgba(255,255,255,.55);margin-top:.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-        '.ss-card--poster{width:12em}',
-        '.ss-card--poster .ss-card__img{height:18em}',
+        '.ss-card__noimg{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1em;font-size:1.2em;font-weight:600}',
+        '.ss-card__title{font-size:1.1em;font-weight:600;line-height:1.3;height:2.6em;overflow:hidden;word-wrap:break-word}',
+        '.ss-card__meta{font-size:1em;opacity:.72;margin-top:.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.2em}',
+        '.ss-card--poster{width:12.5em}',
+        '.ss-card--poster .ss-card__img{height:17em}',
 
-        /* коміки: афішні картки */
-        '.ss-comic{width:13em;margin-right:1.2em;transition:transform 140ms ' + EASE + '}',
-        '.ss-comic__photo{position:relative;height:17.3em;border-radius:.8em;overflow:hidden;background:#2a2c2e;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4)}',
-        '.ss-comic__photo span{font-family:"Dela Gothic One",sans-serif;font-size:3.4em}',
+        /* коміки */
+        '.ss-comic{width:13em;margin-right:1.5em}',
+        '.ss-comic__photo{position:relative;height:14.5em;overflow:hidden;background:#ece6da;display:flex;align-items:center;justify-content:center;border-bottom:.22em solid ' + INK + '}',
+        '.ss-comic__photo span{' + FONT + 'font-size:3.4em}',
         '.ss-comic__photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}',
-        '.ss-comic__name{font-size:1.2em;line-height:1.25;margin-top:.7em}',
-        '.ss-comic__role{font-size:1em;color:rgba(255,255,255,.55);margin-top:.2em}',
-        '.ss-rate{display:flex;align-items:center;font-size:1.05em;margin-top:.4em;font-variant-numeric:tabular-nums}',
+        '.ss-comic__info{padding:.6em .7em .7em}',
+        '.ss-comic__name{font-size:1.15em;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+        '.ss-comic__role{font-size:.95em;opacity:.72;margin-top:.15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+        '.ss-rate{position:absolute;z-index:1;right:-.5em;top:-.6em;display:flex;align-items:center;padding:.2em .5em;background:' + YELLOW + ';border:.16em solid ' + INK + ';font-size:1.05em;font-weight:600;font-variant-numeric:tabular-nums;transform:rotate(4deg)}',
         '.ss-rate:empty{display:none}',
-        '.ss-rate svg{width:1em;height:1em;color:#ffc93c;margin-right:.35em}',
-        '.ss-rate i{font-style:normal;color:rgba(255,255,255,.55);margin-left:.4em}',
+        '.ss-rate svg{width:1.5em;height:1.5em;margin-right:.3em}',
 
-        '.ss-card.focus,.ss-comic.focus{transform:scale(1.04)}',
-        '.ss-card.focus .ss-card__img,.ss-comic.focus .ss-comic__photo,.ss-studio.focus{box-shadow:0 0 0 .22em #fff}',
+        '.ss-line .scroll__body > :nth-child(3n+1){transform:rotate(-1.2deg)}',
+        '.ss-line .scroll__body > :nth-child(3n+2){transform:rotate(.9deg)}',
+        '.ss-line .scroll__body > .focus,.ss-grid > .focus{z-index:2;transform:scale(1.05);background:' + PINK + ';color:#fff;box-shadow:0 0 0 .25em #fff,.55em .55em 0 .25em ' + INK + '}',
+        '.ss-card.focus .ss-card__meta,.ss-comic.focus .ss-comic__role,.ss-studio.focus .ss-studio__tag{opacity:1}',
+        '.ss-rate,.ss-card.focus .ss-card__badge{color:' + INK + '}',
 
         /* студії */
-        '.ss-studio{display:flex;align-items:center;width:calc(33.33% - 1.2em);margin-right:1.2em;padding:1.4em;box-sizing:border-box;border-radius:1em;background:rgba(255,255,255,.07)}',
-        '.ss-badge{position:relative;overflow:hidden;width:4.6em;height:4.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2a2c2e;font-weight:600;margin-right:1.1em;flex-shrink:0}',
+        '.ss-studio{display:flex;align-items:center;width:calc(33.33% - 1.5em);margin-right:1.5em;padding:1.2em}',
+        '.ss-badge{position:relative;overflow:hidden;width:4.8em;height:4.8em;border-radius:50%;border:.22em solid ' + INK + ';box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:' + YELLOW + ';font-weight:600;margin-right:1em;flex-shrink:0}',
         '.ss-badge img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}',
-        '.ss-studio__name{font-size:1.35em;font-weight:600;line-height:1.25}',
-        '.ss-studio__tag{font-size:1em;line-height:1.35;color:rgba(255,255,255,.55);margin-top:.3em}',
+        '.ss-studio__name{' + FONT + 'font-size:1.25em;line-height:1.25}',
+        '.ss-studio__tag{font-size:1em;line-height:1.35;opacity:.78;margin-top:.3em}',
 
         /* сітка та заголовки сторінок */
-        '.ss-grid{display:flex;flex-wrap:wrap;padding:.6em .3em 2em 1.5em}',
+        '.ss-grid{display:flex;flex-wrap:wrap;padding:.8em 0 2em 1.5em}',
         '.ss-grid > *{margin-bottom:1.8em}',
-        '.ss-grid .ss-card{width:calc(25% - 1.2em)}',
-        '.ss-grid .ss-comic{width:calc(16.66% - 1.2em)}',
+        '.ss-grid .ss-card{width:calc(25% - 1.5em)}',
+        '.ss-grid .ss-comic{width:calc(16.66% - 1.5em)}',
         '.ss-head{display:flex;align-items:center;padding:.8em 1.5em 1.2em}',
-        '.ss-head__title{font-family:"Dela Gothic One","SegoeUI",sans-serif;font-size:2.4em;line-height:1.15;word-wrap:break-word}',
-        '.ss-head__sub{font-size:1.1em;color:rgba(255,255,255,.55);margin-top:.3em}',
-        '.ss-tools{display:flex;flex-wrap:wrap;padding:0 1.5em .6em}',
-        '.ss-note{padding:1em 1.5em;font-size:1.2em;line-height:1.45;color:rgba(255,255,255,.64);max-width:36em}',
+        '.ss-head__title{' + FONT + 'font-size:2.4em;line-height:1.15;word-wrap:break-word}',
+        '.ss-head__sub{font-size:1.15em;font-weight:600;margin-top:.3em}',
+        '.ss-tools{display:flex;flex-wrap:wrap;padding:.3em 1.5em .5em}',
+        '.ss-note{margin:1em 1.5em;padding:1em 1.2em;font-size:1.2em;font-weight:600;line-height:1.45;max-width:32em;background:#fff;border:.18em solid ' + INK + '}',
 
-        /* вікно оцінки */
-        '.ss-modal{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);animation:ss-fade 180ms ease both}',
-        '.ss-modal__box{width:38em;max-width:calc(100% - 2em);box-sizing:border-box;padding:2.2em;border-radius:1.2em;background:#232527;text-align:center;animation:ss-rise 240ms ' + EASE + ' both}',
-        '.ss-modal__title{font-size:1.5em;font-weight:600;line-height:1.3}',
-        '.ss-stars{display:flex;justify-content:center;margin:1.4em 0 .8em}',
-        '.ss-star{width:4.6em;height:4.6em;padding:.7em;box-sizing:border-box;border-radius:.9em;color:rgba(255,255,255,.22);transition:transform 140ms ' + EASE + '}',
-        '.ss-star svg{width:100%;height:100%;display:block}',
-        '.ss-star--on{color:#ffc93c}',
-        '.ss-star.focus{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .18em #fff}',
-        '.ss-star:active{transform:scale(.94)}',
-        '.ss-modal__word{font-size:1.25em;min-height:1.4em}',
-        '.ss-modal__foot{display:flex;justify-content:center;margin-top:1.4em}',
-        '.ss-modal__foot .ss-btn{margin:0 .35em}',
+        /* вікна: сміхометр і «Розсміши мене» */
+        '.ss-modal{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(23,19,15,.74);color:' + INK + ';animation:ss-fade 160ms ease both}',
+        '.ss-modal__box{position:relative;width:42em;max-width:calc(100% - 2.4em);box-sizing:border-box;padding:1.8em;border:.33em solid ' + INK + ';box-shadow:0 0 0 .3em #fff,.8em .8em 0 .3em ' + INK + ';background:' + YELLOW + ' radial-gradient(circle,rgba(23,19,15,.13) 18%,transparent 20%) 0 0/1.1em 1.1em;text-align:center;animation:ss-rise 240ms ' + EASE + ' both}',
+        '.ss-modal__title{' + FONT + 'font-size:1.9em;line-height:1.2}',
+        '.ss-modal__sub{font-size:1.15em;font-weight:600;margin-top:.3em}',
+        '.ss-faces{display:flex;justify-content:center;margin:1.3em 0 .6em}',
+        '.ss-pick{width:6em;height:6em;margin:0 .45em;opacity:.5;transition:transform 140ms ' + EASE + '}',
+        '.ss-pick--on{opacity:1;transform:scale(1.22)}',
+        '.ss-modal__word{' + FONT + 'font-size:1.5em;line-height:1.3;min-height:1.4em;padding-top:.3em}',
+        '.ss-modal__word .ss-modal__sub{font-family:"SegoeUI",sans-serif;font-weight:600;font-size:.76em;line-height:1.35}',
+        '.ss-modal__word--small{font-family:inherit;font-weight:600;font-size:1.2em}',
+        '.ss-modal__foot{display:flex;flex-wrap:wrap;justify-content:center;margin-top:1.1em}',
+        '.ss-modal__foot .ss-btn{margin:0 .4em .5em}',
+        '.ss-drum{width:17em;height:17em;margin:1.2em auto .9em;overflow:hidden;border:.33em solid ' + INK + ';box-shadow:.45em .45em 0 ' + INK + ';background:#fff;transform:rotate(-2deg)}',
+        '.ss-drum img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}',
+        '.ss-drum--win{animation:ss-pop 320ms ' + EASE + ' both}',
+        '.ss-ha{position:absolute;left:50%;top:50%;margin:-.6em 0 0 -.9em;' + FONT + 'color:#fff;' + outline(.07) + 'pointer-events:none;opacity:0}',
+
+        'body.ss-open .navigation-bar__body{background:' + INK + ' !important}',
 
         '@keyframes ss-fade{from{opacity:0}}',
-        '@keyframes ss-rise{from{opacity:0;transform:translateY(1em) scale(.97)}}',
-        /* перший показ афіші: ім'я веде, решта наздоганяє */
-        '.ss-hero--enter .ss-hero__photo{animation:ss-fade 420ms ease both}',
-        '.ss-hero--enter .ss-hero__name{animation:ss-rise 380ms ' + EASE + ' both}',
-        '.ss-hero--enter .ss-hero__role{animation:ss-rise 320ms ' + EASE + ' 60ms both}',
-        '.ss-hero--enter .ss-score{animation:ss-fade 260ms ease 100ms both}',
+        '@keyframes ss-rise{from{opacity:0;transform:translateY(1em) scale(.95)}}',
+        '@keyframes ss-pop{from{transform:rotate(5deg) scale(.86)}60%{transform:rotate(-4deg) scale(1.06)}to{transform:rotate(-2deg)}}',
+        '@keyframes ss-slam{from{opacity:0;transform:rotate(9deg) scale(1.12)}to{opacity:1;transform:rotate(3deg)}}',
+        '@keyframes ss-boom{from{opacity:0;transform:rotate(-20deg) scale(.6)}65%{opacity:1;transform:rotate(-4deg) scale(1.1)}to{transform:rotate(-7deg)}}',
+        /* фото влітає, і одразу за ним — вибух */
+        '.ss-hero__photo{animation:ss-slam 260ms ' + EASE + ' both}',
+        '.ss-burst{animation:ss-boom 300ms ' + EASE + ' 170ms both}',
 
         '@media (max-width:767px){',
-        '.ss-hero{height:36em}',
-        '.ss-hero__photo{width:100%;bottom:33%}',
-        '.ss-hero__photo:after{width:100%;top:auto;height:45%;background:linear-gradient(0deg,#141516,rgba(20,21,22,0))}',
-        '.ss-hero--avatar .ss-hero__photo{right:50%;top:2.2em;width:13.5em;height:13.5em;margin:0 -6.75em 0 0}',
-        '.ss-hero__body{width:100%;box-sizing:border-box;padding:1.5em}',
-        '.ss-hero__name{font-size:2.7em}',
-        '.ss-score{margin:.7em 0 .9em}',
-        '.ss-grid .ss-card{width:calc(50% - 1.2em)}',
-        '.ss-grid .ss-comic{width:calc(50% - 1.2em)}',
-        '.ss-studio{width:calc(100% - 1.2em)}',
-        '.ss-head__title{font-size:1.9em}',
-        '.ss-modal__box{padding:1.5em 1em}',
-        '.ss-star{width:3.9em;height:3.9em;padding:.5em}',
+        '.ss-hero{height:auto;margin:.4em 1.8em 2em 1.3em}',
+        '.ss-hero__photo{position:relative;right:auto;top:auto;width:17em;height:16em;margin:1.2em auto 0}',
+        '.ss-hero__body{width:100%;box-sizing:border-box;padding:1.2em 1.2em .8em}',
+        '.ss-hero__name{font-size:2.6em}',
+        '.ss-hero__name--long{font-size:2.1em}',
+        '.ss-burst{right:-.6em;bottom:auto;top:10.6em;width:11em;height:7.4em}',
+        '.ss-burst span{font-size:1.2em}',
+        '.ss-burst .ss-burst__long{font-size:.9em}',
+        '.ss-grid .ss-card,.ss-grid .ss-comic{width:calc(50% - 1.5em)}',
+        '.ss-grid .ss-card__img{height:8em}',
+        '.ss-grid .ss-card--poster .ss-card__img{height:15em}',
+        '.ss-studio{width:calc(100% - 1.8em)}',
+        '.ss-head__title{font-size:1.8em}',
+        '.ss-modal__box{padding:1.3em .8em}',
+        '.ss-pick{width:4.2em;height:4.2em;margin:0 .32em}',
+        '.ss-drum{width:14em;height:14em}',
         '}',
 
-        'body.no--animation .ss-pane,body.no--animation .ss-modal,body.no--animation .ss-modal__box,body.no--animation .ss-hero *{animation:none}',
-        'body.no--animation .ss-card,body.no--animation .ss-comic,body.no--animation .ss-btn,body.no--animation .ss-star{transition:none}',
-        '@media (prefers-reduced-motion:reduce){.ss-modal__box,.ss-hero--enter .ss-hero__name,.ss-hero--enter .ss-hero__role{animation-name:ss-fade;animation-delay:0ms}.ss-card.focus,.ss-comic.focus{transform:none}}'
+        'body.no--animation .ss-pane,body.no--animation .ss-modal,body.no--animation .ss-modal__box,body.no--animation .ss-hero__photo,body.no--animation .ss-burst,body.no--animation .ss-drum--win{animation:none}',
+        '@media (prefers-reduced-motion:reduce){.ss-modal__box,.ss-hero__photo,.ss-burst{animation-name:ss-fade;animation-delay:0ms}.ss-drum--win{animation:none}.ss-card,.ss-comic,.ss-studio,.ss-pick{transition:none}}'
     ].join('\n');
 
+    /* Обличчя сміхометра: 1 — не смішно, 5 — до сліз */
+    function face(n) {
+        n = Math.max(1, Math.min(5, Math.round(n)));
+        var line = ' fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
+        var laugh = '<path d="M20 54h60a30 30 0 0 1-60 0Z" fill="' + INK + '"/><path d="M34 77a19 13 0 0 1 32 0 30 30 0 0 1-32 0Z" fill="' + PINK + '"/>';
+        var inner = [
+            '<path d="M25 42h16M59 42h16M34 68h32"' + line + '/>',
+            '<circle cx="33" cy="42" r="6" fill="' + INK + '"/><circle cx="67" cy="42" r="6" fill="' + INK + '"/><path d="M34 69q14 2 30-7"' + line + '/>',
+            '<circle cx="33" cy="42" r="6" fill="' + INK + '"/><circle cx="67" cy="42" r="6" fill="' + INK + '"/><path d="M29 60q21 21 42 0"' + line + '/>',
+            '<path d="M23 42q9-12 18 0M59 42q9-12 18 0"' + line + '/>' + laugh,
+            '<path d="M22 32l17 8-17 7M78 32l-17 8 17 7"' + line + '/>' + laugh + '<path d="M13 50q-12 16-3 22 10 2 11-9ZM87 50q12 16 3 22-10 2-11-9Z" fill="#4cc9ff" stroke="' + INK + '" stroke-width="4"/>'
+        ][n - 1];
+        return '<svg class="ss-face" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="' + ['#a9d8ff', '#d5ec7d', '#ffe14a', '#ffb52e', '#ff934a'][n - 1] + '" stroke="' + INK + '" stroke-width="6"/>' + inner + '</svg>';
+    }
+
     var ICONS = {
-        star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/></svg>',
         open: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5L7 4.5Z"/></svg>',
         search: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>',
         youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm6 4v6l5.2-3L10 9Z"/></svg>'
@@ -671,14 +736,14 @@
 
     function rateHtml(id) {
         var r = ratings[id];
-        return r && r.count ? ICONS.star + scoreText(r.avg) + '<i>' + plural(r.count, 'оцінка', 'оцінки', 'оцінок') + '</i>' : '';
+        return r && r.count ? face(r.avg) + scoreText(r.avg) : '';
     }
 
     function scoreHtml(id) {
         var r = ratings[id], mine = myVotes()[id];
         var own = mine ? 'Ваша оцінка: ' + mine : '';
         if (!r || !r.count) return '<div class="ss-score__text">' + (own || 'Оцінок ще немає') + '</div>';
-        return '<div class="ss-score__star">' + ICONS.star + '</div><div class="ss-score__num">' + scoreText(r.avg) + '</div>' +
+        return '<div class="ss-score__face">' + face(r.avg) + '</div><div class="ss-score__num">' + scoreText(r.avg) + '</div>' +
             '<div class="ss-score__text">' + plural(r.count, 'оцінка глядачів', 'оцінки глядачів', 'оцінок глядачів') + (own ? '<br>' + own : '') + '</div>';
     }
 
@@ -696,21 +761,65 @@
         return r && r.count ? (r.avg * r.count + 3.5 * 5) / (r.count + 5) : 0;
     }
 
-    function openRate(comic) {
-        var from = Lampa.Controller.enabled().name;
-        var mine = myVotes()[comic.id] || 0, busy = false, last = null, opened = false;
-        var modal = $('<div class="ss-modal"><div class="ss-modal__box"><div class="ss-modal__title"></div><div class="ss-stars"></div>' +
-            '<div class="ss-modal__word"></div><div class="ss-modal__foot"></div></div></div>');
-        modal.find('.ss-modal__title').text(comic.name);
+    function still() {
+        return $('body').hasClass('no--animation') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+    }
 
-        function close() {
-            modal.remove();
+    /* Вікно поверх сторінки з власним керуванням з пульта */
+    function openModal(id, html) {
+        var from = Lampa.Controller.enabled().name;
+        var el = $('<div class="ss-modal"><div class="ss-modal__box">' + html + '</div></div>');
+        var m = { el: el, last: null, closed: false };
+        m.find = function (s) { return el.find(s); };
+        m.close = function () {
+            if (m.closed) return;
+            m.closed = true;
+            el.remove();
             Lampa.Controller.toggle(from);
+        };
+        m.focus = function (target) {
+            if (m.closed) return;
+            m.last = target || m.last;
+            Lampa.Controller.collectionSet(el);
+            Lampa.Controller.collectionFocus(m.last && $.contains(el[0], m.last) ? m.last : false, el);
+        };
+        function go(dir) {
+            return function () {
+                if (Navigator.canmove(dir)) return Navigator.move(dir);
+                /* Під крайнім обличчям порожньо: перейти до кнопок і назад */
+                var inFoot = $(m.last).closest('.ss-modal__foot').length;
+                if (dir === 'down' && !inFoot) m.focus(m.find('.ss-modal__foot .selector')[0]);
+                if (dir === 'up' && inFoot && m.find('.ss-pick').length) m.focus(m.find('.ss-pick--on')[0] || m.find('.ss-pick')[2]);
+            };
         }
+        el.on('click', function (e) { if (e.target === el[0]) m.close(); });
+        $('body').append(el);
+        Lampa.Controller.add(PLUGIN + id, { toggle: function () { m.focus(); }, left: go('left'), right: go('right'), up: go('up'), down: go('down'), back: m.close });
+        Lampa.Controller.toggle(PLUGIN + id);
+        return m;
+    }
+
+    /* «ХА» розлітаються з центру вікна: що смішніше, то більше */
+    function throwLaughs(box, count) {
+        if (still() || !box[0].animate) return;
+        for (var i = 0; i < count; i++) {
+            var a = i * 2.4 + Math.random() * .5, r = 15 + Math.random() * 11, turn = Math.round(Math.random() * 70 - 35);
+            var ha = $('<div class="ss-ha">ХА</div>').css('font-size', (1.6 + Math.random() * 2).toFixed(1) + 'em');
+            box.append(ha);
+            var end = 'translate(' + (Math.cos(a) * r * 14).toFixed(0) + 'px,' + (Math.sin(a) * r * 9).toFixed(0) + 'px) rotate(' + turn + 'deg)';
+            ha[0].animate([{ opacity: 0, transform: 'scale(.5)', easing: EASE }, { opacity: 1, transform: end, offset: .45 }, { opacity: 1, transform: end, offset: .75 }, { opacity: 0, transform: end + ' scale(1.1)' }], { duration: 900, delay: i * 20 });
+        }
+    }
+
+    function openRate(comic) {
+        var mine = myVotes()[comic.id] || 0, busy = false, opened = false;
+        var m = openModal('_rate', '<div class="ss-modal__title">' + esc(comic.name) + '</div><div class="ss-modal__sub">Сміхометр</div><div class="ss-faces"></div><div class="ss-modal__word"></div><div class="ss-modal__foot"></div>');
+
+        function say(text, small) { m.find('.ss-modal__word').toggleClass('ss-modal__word--small', !!small).text(text); }
 
         function paint(n) {
-            modal.find('.ss-star').each(function (i) { $(this).toggleClass('ss-star--on', i < n); });
-            modal.find('.ss-modal__word').text(RATE_WORDS[n]);
+            m.find('.ss-pick').each(function (i) { $(this).toggleClass('ss-pick--on', i + 1 === n); });
+            say(RATE_WORDS[n]);
         }
 
         function send(score) {
@@ -723,46 +832,104 @@
                 Lampa.Storage.set(PLUGIN + '_votes', votes);
                 ratings[comic.id] = r;
                 paintRatings();
-                modal.find('.ss-modal__word').text(score ? 'Дякуємо, оцінку враховано' : 'Оцінку прибрано');
-                var still = $('body').hasClass('no--animation') || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
-                if (score && !still) modal.find('.ss-star--on svg').each(function (i) {
-                    if (this.animate) this.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 280, delay: [0, 45, 80, 110, 135][i], easing: EASE });
-                });
-                setTimeout(function () { if ($.contains(document.documentElement, modal[0])) close(); }, 900);
+                say(score ? 'Оцінку враховано' : 'Оцінку прибрано');
+                if (score > 2) throwLaughs(m.find('.ss-modal__box'), [5, 10, 18][score - 3]);
+                setTimeout(m.close, score > 2 && !still() ? 1350 : 900);
             }, function (code) {
                 busy = false;
                 paint(mine);
-                modal.find('.ss-modal__word').text(code === 429 ? 'Забагато оцінок поспіль. Зачекайте хвилину' : 'Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз');
+                say(code === 429 ? 'Забагато оцінок поспіль. Зачекайте хвилину' : 'Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз', true);
             });
         }
 
         for (var n = 1; n <= 5; n++) (function (n) {
-            var star = $('<div class="ss-star selector" aria-label="' + n + '">' + ICONS.star + '</div>');
-            star.on('hover:focus hover:hover', function () { last = star[0]; if (!busy && opened) paint(n); }).on('hover:enter', function () { send(n); });
-            modal.find('.ss-stars').append(star);
+            m.find('.ss-faces').append($('<div class="ss-pick selector" aria-label="' + RATE_WORDS[n] + '">' + face(n) + '</div>')
+                .on('hover:focus hover:hover', function () { m.last = this; if (!busy && opened) paint(n); })
+                .on('hover:enter', function () { send(n); }));
         })(n);
 
-        var foot = modal.find('.ss-modal__foot');
+        var foot = m.find('.ss-modal__foot');
         if (mine) foot.append(button('Прибрати оцінку', '', function () { send(0); }));
-        foot.append(button('Закрити', '', close));
-        foot.find('.selector').on('hover:focus', function () { last = this; if (!busy) paint(mine); });
-        modal.on('click', function (e) { if (e.target === modal[0]) close(); });
-        $('body').append(modal);
+        foot.append(button('Закрити', '', m.close));
+        foot.find('.selector').on('hover:focus', function () { m.last = this; if (!busy) paint(mine); });
 
-        Lampa.Controller.add(PLUGIN + '_rate', {
-            toggle: function () {
-                Lampa.Controller.collectionSet(modal);
-                Lampa.Controller.collectionFocus(last || modal.find('.ss-star')[(mine || 3) - 1], modal);
-            },
-            left: function () { if (Navigator.canmove('left')) Navigator.move('left'); },
-            right: function () { if (Navigator.canmove('right')) Navigator.move('right'); },
-            up: function () { if (Navigator.canmove('up')) Navigator.move('up'); },
-            down: function () { if (Navigator.canmove('down')) Navigator.move('down'); },
-            back: close
-        });
-        Lampa.Controller.toggle(PLUGIN + '_rate');
-        paint(mine); // нічого не підказуємо, доки глядач не обрав сам
+        opened = Lampa.Storage.field('navigation_type') !== 'touch';
+        m.focus(m.find('.ss-pick')[(mine || 3) - 1]);
         opened = true;
+        if (Lampa.Storage.field('navigation_type') === 'touch') paint(mine); // на дотик нічого не підказуємо
+    }
+
+    /* Чого барабан не пропонує: випуски пам'яті, збори, трагічні новини */
+    var SAD = /пам.?ят|памят|загин|загиб|помер|умер|жалоб|скорбот|похорон|траг[іе]д|некролог/i;
+
+    /* «Розсміши мене»: барабан коміків зупиняється на випадковому відео */
+    function openLaugh(people) {
+        var m = openModal('_laugh', '<div class="ss-modal__title">Розсміши мене</div><div class="ss-drum"><img alt=""></div><div class="ss-modal__word"></div><div class="ss-modal__foot"></div>');
+        var net = new Lampa.Reguest(), run = 0, prev = null;
+
+        function photo(c) { return tmdbImg(people[c.tmdb]) || logo(c.channel); }
+
+        var pool = COMICS.map(function (c) {
+            var ids = c.channel ? ['UU' + c.channel.slice(2)] : [];
+            c.shows.map(resolveItem).forEach(function (r) { if (r) ids = ids.concat(itemPlaylists(r.it)); });
+            return { c: c, ids: ids, img: photo(c) };
+        }).filter(function (x) { return x.ids.length && x.img; });
+
+        function any(list) { return list[Math.floor(Math.random() * list.length)]; }
+        function foot(buttons) {
+            m.find('.ss-modal__foot').empty().append(buttons);
+            buttons.forEach(function (b) { b.on('hover:focus', function () { m.last = b[0]; }); });
+            m.focus(buttons[0][0]);
+        }
+        function say(text, small) { m.find('.ss-modal__word').toggleClass('ss-modal__word--small', !!small).text(text); }
+
+        function find(tries, id, done) {
+            var x = any(pool);
+            if (x.c === prev && pool.length > 1) return find(tries, id, done);
+            fetchPlaylist(net, any(x.ids), '', 50, function (videos) {
+                videos = videos.filter(function (v) { return !SAD.test(v.title); });
+                if (videos.length) return done({ x: x, videos: videos, i: Math.floor(Math.random() * videos.length) });
+                if (tries > 1) find(tries - 1, id, done); else done(null);
+            }, function () { if (tries > 1) find(tries - 1, id, done); else done(null); });
+        }
+
+        function spin() {
+            var id = ++run, steps = still() ? [] : [70, 70, 75, 80, 90, 100, 120, 150, 190, 240, 300], k = 0, stopped = false, got;
+            var img = m.find('.ss-drum').removeClass('ss-drum--win').find('img');
+            say('Шукаю, хто насмішить');
+            foot([button('Закрити', '', m.close)]);
+
+            function alive() { return !m.closed && id === run; }
+            function finish() {
+                if (!alive() || !stopped || got === undefined) return;
+                if (!got) {
+                    say('Відео не знайшлося. Перевірте інтернет і спробуйте ще раз', true);
+                    return foot([button('Крутити ще', '', spin), button('Закрити', '', m.close)]);
+                }
+                prev = got.x.c;
+                img.attr('src', got.x.img);
+                m.find('.ss-drum').addClass('ss-drum--win');
+                say(got.x.c.name);
+                m.find('.ss-modal__word').append($('<div class="ss-modal__sub"></div>').text(got.videos[got.i].title));
+                foot([
+                    button('Дивитися', ICONS.open, function () { m.close(); playVideo(got.videos, got.i); }).addClass('ss-btn--main'),
+                    button('Крутити ще', '', spin),
+                    button('Закрити', '', m.close)
+                ]);
+            }
+            (function tick() {
+                if (!alive()) return;
+                img.attr('src', pool[(k * 7 + id) % pool.length].img);
+                if (k >= steps.length) {
+                    if (got === undefined && !still()) return setTimeout(tick, 300, k++); // відео ще вантажиться
+                    stopped = true;
+                    return finish();
+                }
+                setTimeout(tick, steps[k++]);
+            })();
+            find(3, id, function (res) { got = res; finish(); });
+        }
+        if (pool.length) spin(); else m.close();
     }
 
     /* ------------------------------ відтворення ------------------------------
@@ -1080,7 +1247,7 @@
         /* Замість відсутньої обкладинки YouTube віддає сіру заглушку 120x90 */
         img.on('load', function () {
             if (this.naturalWidth !== 120 || !/ytimg\.com/.test(this.src)) return;
-            if (/hqdefault/.test(this.src)) img.trigger('error');
+            if (/hqdefault|no_thumbnail/.test(this.src)) img.trigger('error');
             else this.src = this.src.replace(/\/[a-z0-9]+\.jpg.*$/, '/hqdefault.jpg');
         });
         img.attr('src', src);
@@ -1164,7 +1331,7 @@
 
     function comicCard(comic, people) {
         var el = $('<div class="ss-comic selector"><div class="ss-comic__photo"><span>' + esc(initials(comic.name)) + '</span></div>' +
-            '<div class="ss-comic__name">' + esc(comic.name) + '</div><div class="ss-comic__role">' + esc(comic.role) + '</div>' +
+            '<div class="ss-comic__info"><div class="ss-comic__name">' + esc(comic.name) + '</div><div class="ss-comic__role">' + esc(comic.role) + '</div></div>' +
             '<div class="ss-rate" data-ss-rate="' + comic.id + '">' + rateHtml(comic.id) + '</div></div>');
         var src = tmdbImg(people[comic.tmdb]) || logo(comic.channel);
         if (src) el.find('.ss-comic__photo').append(picture(src));
@@ -1175,16 +1342,19 @@
         Lampa.Activity.push({ url: '', title: comic.name, component: PLUGIN + '_comic', comic: comic.name, page: 1 });
     }
 
+    var LAUGHS = ['ХА-ХА!', 'ГИ-ГИ!', 'БУ-ГА-ГА!', 'ХІ-ХІ!', 'ОХ-ХО-ХО!'];
+
     /* Афіша коміка: на головній — «Комік дня», на його сторінці — заголовок */
     function comicHero(comic, people, label, buttons) {
         var photo = tmdbImg(people[comic.tmdb], 'w500'), avatar = logo(comic.channel);
-        var el = $('<div class="ss-hero ss-hero--enter"><div class="ss-hero__photo"></div><div class="ss-hero__body">' +
-            (label ? '<div class="ss-hero__label">' + esc(label) + '</div>' : '') +
-            '<div class="ss-hero__name">' + esc(comic.name) + '</div><div class="ss-hero__role">' + esc(comic.role) + '</div>' +
+        var n = COMICS.indexOf(comic), rays = RAYS[n % RAYS.length];
+        var el = $('<div class="ss-hero"><div class="ss-hero__photo"></div>' + burst(LAUGHS[n % LAUGHS.length]) + '<div class="ss-hero__body">' +
+            (label ? '<div class="ss-hero__label">' + esc(label) + '</div>' : '') + '<div class="ss-hero__role">' + esc(comic.role) + '</div>' +
+            '<div class="ss-hero__name' + (comic.name.length > 15 ? ' ss-hero__name--long' : '') + '">' + esc(comic.name) + '</div>' +
             '<div class="ss-score" data-ss-score="' + comic.id + '">' + scoreHtml(comic.id) + '</div><div class="ss-actions"></div></div></div>');
-        if (!photo) el.addClass('ss-hero--avatar');
+        el.css({ backgroundColor: rays[0], backgroundImage: raysUrl(rays[0], rays[1]) });
         var box = el.find('.ss-hero__photo');
-        var letters = function () { el.addClass('ss-hero--avatar'); box.append('<div class="ss-hero__initials">' + esc(initials(comic.name)) + '</div>'); };
+        var letters = function () { box.append('<div class="ss-hero__initials">' + esc(initials(comic.name)) + '</div>'); };
         if (photo || avatar) box.append(picture(photo || avatar, '', letters));
         else letters();
         buttons.forEach(function (b) { el.find('.ss-actions').append(b); });
@@ -1192,7 +1362,7 @@
     }
 
     function rateButton(comic, main) {
-        var b = button('Оцінити коміка', ICONS.star, function () { openRate(comic); });
+        var b = button('Оцінити коміка', face(5), function () { openRate(comic); });
         b.find('span').attr('data-ss-vote', comic.id).text(myVotes()[comic.id] ? 'Змінити оцінку' : 'Оцінити коміка');
         return main ? b.addClass('ss-btn--main') : b;
     }
@@ -1268,14 +1438,22 @@
 
     /* ------------------------- базова сторінка ------------------------- */
 
+    /* Поки відкрито сторінку плагіна, нижня панель телефона темна: на яскравому тлі її не видно */
+    function markOpen() {
+        setTimeout(function () {
+            var a = Lampa.Activity.active();
+            $('body').toggleClass('ss-open', !!a && (a.component + '').indexOf(PLUGIN) === 0);
+        }, 0);
+    }
+
     /* Дві зони керування: вкладки (якщо є) та вміст. Кожна тримає свій фокус. */
     function basePage(self) {
-        var scroll = new Lampa.Scroll({ mask: true, over: true, step: 300, end_ratio: 2 });
+        var scroll = new Lampa.Scroll({ over: true, step: 300, end_ratio: 2 });
         var html = $('<div class="ss-root"></div>');
         var page = $('<div class="ss-page"></div>');
         var rows = [];
+        self.color = function (c) { html.css('background-color', c); };
         self.last = null;
-        self.lastTab = null;
         self.zone = 'body';
         self.tabs = null;
         self.scroll = scroll;
@@ -1377,13 +1555,15 @@
                 back: function () { Lampa.Activity.backward(); }
             });
             Lampa.Controller.toggle('content');
+            markOpen();
             paintRatings();
         };
-        self.pause = function () {};
-        self.stop = function () {};
+        self.pause = markOpen;
+        self.stop = self.pause;
         self.render = function () { return html; };
         self.destroy = function () {
             self.dead = true;
+            self.pause();
             if (self.net) self.net.clear();
             rows.forEach(function (r) { r.destroy(); });
             scroll.destroy();
@@ -1482,6 +1662,7 @@
         };
 
         this.open = function (id) {
+            self.color(PAGE_COLORS[id]);
             var old = panes[self.tab];
             if (old) { old.last = self.last; old.el.detach(); }
             self.tab = object.tab = id; // повернення назад відкриє ту саму вкладку
@@ -1500,7 +1681,8 @@
                 var withPhoto = COMICS.filter(function (c) { return people[c.tmdb]; });
                 var star = withPhoto[Math.floor(Date.now() / 86400000) % (withPhoto.length || 1)] || COMICS[0];
                 var hero = comicHero(star, people, 'Комік дня', [
-                    button('Шоу та фільми', ICONS.open, function () { openComic(star); }).addClass('ss-btn--main'),
+                    button('Розсміши мене', face(4), function () { openLaugh(people); }).addClass('ss-btn--main'),
+                    button('Дивитися', ICONS.open, function () { openComic(star); }),
                     rateButton(star)
                 ]);
                 hero.find('.selector').each(function () { self.bind($(this), hero); });
@@ -1628,6 +1810,7 @@
     function StudioPage(object) {
         var self = this, st = findStudio(object.studio);
         basePage(self);
+        self.color(PAGE_COLORS.studios);
 
         this.create = function () {
             var html = self.mount(), ids = [];
@@ -1661,6 +1844,7 @@
         var grid = $('<div class="ss-grid"></div>');
         var token = '', loading = false, finished = false, all = [];
         basePage(self);
+        self.color(PAGE_COLORS.shows);
         self.net = new Lampa.Reguest();
 
         this.create = function () {
@@ -1711,6 +1895,7 @@
         var self = this;
         var comic = COMICS.filter(function (c) { return c.name === object.comic; })[0] || COMICS[0];
         basePage(self);
+        self.color([PAGE_COLORS.home, PAGE_COLORS.comics, PAGE_COLORS.series, PAGE_COLORS.shows, PAGE_COLORS.studios][COMICS.indexOf(comic) % 5]);
 
         this.create = function () {
             var html = self.mount();
@@ -1763,6 +1948,7 @@
         var kind = KINDS.filter(function (k) { return k.id === object.kind; })[0] || KINDS[0];
         var all = [], grid = null, more = null, loading = false;
         basePage(self);
+        self.color(PAGE_COLORS.movies);
         self.net = new Lampa.Reguest();
 
         this.create = function () {
