@@ -1,4 +1,4 @@
-/* Рейтинг коміків для плагіна «Студії гумору».
+/* Рейтинг коміків для плагіна «Сміхово».
  * GET  /ratings                         → { ratings: { id: { avg, count } } }
  * POST /rate { comic, device, score }   → { avg, count }   (score 1–5; повторна оцінка замінює попередню)
  * POST /rate { comic, device, score: 0 } → прибрати свою оцінку
@@ -9,7 +9,8 @@
 const COMICS = new Set([
   'mandziuk', 'shumko', 'koshovyi', 'kravets', 'tkach', 'bulitko', 'baidak', 'tymoshenko', 'prytula', 'danylko',
   'krutoholov', 'pikalov', 'soponaru', 'hevko', 'stadnytskyi', 'ivanytsia', 'hlushchenko', 'zadniprovskyi', 'zhohlo',
-  'velykyi', 'kazanin', 'smoryhin', 'berezhok', 'hashenko', 'poplavska', 'zelenskyi'
+  'velykyi', 'kazanin', 'smoryhin', 'berezhok', 'hashenko', 'poplavska', 'zelenskyi',
+  'zhydkov', 'lastochkin', 'astafieva', 'shchehel'
 ]);
 
 const CORS = {
