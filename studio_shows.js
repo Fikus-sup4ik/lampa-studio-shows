@@ -1,5 +1,5 @@
 /*!
- * «Сміхово» — плагін для Lampa
+ * «Студії гумору» — плагін для Lampa
  * Коміки України, підбірки студій і телеканалів (Квартал 95, Дизель Студіо, Мамахохотала та ін.),
  * пошук по всьому YouTube і зв'язок із картками Lampa.
  * Шоу, серіали та мультфільми — з ОФІЦІЙНИХ YouTube-каналів студій (готові плейлисти),
@@ -448,12 +448,14 @@
         'body.ss-open .navigation-bar__body{background:' + INK + ' !important}',
 
         /* меню з іконками зверху */
-        '.ss-tabs{position:relative;z-index:5;display:flex;padding:.55em 2em;overflow-x:auto;scrollbar-width:none;background:' + NIGHT + '}',
+        '.ss-tabs{position:relative;z-index:5;display:flex;padding:.55em 1.6em;overflow-x:auto;scrollbar-width:none;background:' + NIGHT + '}',
         '.ss-tabs::-webkit-scrollbar{display:none}',
-        '.ss-tab{display:flex;align-items:center;flex-shrink:0;height:2.7em;padding:0 .8em;margin-right:.35em;border-radius:.8em;white-space:nowrap}',
+        '.ss-tab{display:flex;align-items:center;flex-shrink:0;height:2.7em;padding:0 .62em;margin-right:.25em;border-radius:.8em;white-space:nowrap}',
         '.ss-tab svg{width:1.5em;height:1.5em;flex-shrink:0}',
-        '.ss-tab span{margin-left:.45em;font-size:1.05em;font-weight:600}',
-        '@media (min-width:768px){.ss-tab:last-child span{display:none}}', // шестерня без підпису: інакше рядок не вміщається
+        '.ss-tab span{margin-left:.4em;font-size:1em;font-weight:600}',
+        '@media (min-width:768px){.ss-tab:first-child span,.ss-tab:last-child span{display:none}}', // лупа й шестерня без підпису: інакше рядок не вміщається
+        '.ss-tab--heart svg{color:#ff6fa8}',
+        '.ss-tab--heart.focus svg{color:inherit}',
         '.ss-tab--on{background:linear-gradient(135deg,#a13bff,#6d18d6)}',
         '.ss-tab.focus{background:' + GOLD + ';color:' + INK + '}',
 
@@ -613,6 +615,9 @@
         '.ss-modal__foot .ss-btn{margin:0 .45em .6em}',
         '.ss-drum{width:16em;height:16em;margin:1.1em auto .8em;box-sizing:border-box;overflow:hidden;border:.25em solid ' + GOLD + ';border-radius:1.4em;background:#2b1249}',
         '.ss-drum img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}',
+        '.ss-qr{width:18em;margin:1.1em auto .7em;padding:.9em;box-sizing:border-box;border-radius:1.4em;background:#fff;color:' + INK + '}',
+        '.ss-qr img{display:block;width:100%}',
+        '.ss-link{font-size:1.15em;font-weight:600;color:' + GOLD + ';word-break:break-all}',
         '.ss-drum--win{animation:ss-pop 320ms ' + EASE + ' both}',
         '.ss-ha{position:absolute;left:50%;top:50%;margin:-.6em 0 0 -.9em;' + FONT + 'color:' + GOLD + ';' + outline(.07) + 'pointer-events:none;opacity:0}',
         '.ss-ha:nth-child(3n){color:#fff}',
@@ -694,6 +699,7 @@
         laugh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5q8 3 16 0v7q0 6.500-8 9-8-2.500-8-9Z"/><path d="M7.500 10q1.500-1.200 3 0M13.500 10q1.500-1.200 3 0M8 14q4 3.500 8 0"/></svg>',
         studios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>',
         find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>',
+        heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.500S3 15 3 8.800A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9 2.300c0 6.200-9 11.700-9 11.700Z"/></svg>',
         gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4A2 2 0 0 0 4 9.900l.2.1a2 2 0 0 1 1 1.700v.6a2 2 0 0 1-1 1.700l-.2.1a2 2 0 0 0-.7 2.700l.2.4a2 2 0 0 0 2.700.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.700v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.700l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.700-.7l.2-.4a2 2 0 0 0-.7-2.700l-.2-.1a2 2 0 0 1-1-1.700v-.6a2 2 0 0 1 1-1.700l.2-.1a2 2 0 0 0 .7-2.700l-.2-.4a2 2 0 0 0-2.700-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.700V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg>',
         info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/></svg>',
         next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
@@ -937,6 +943,25 @@
         m.focus(m.find('.ss-pick')[(mine || 3) - 1]);
         opened = true;
         if (Lampa.Storage.field('navigation_type') === 'touch') paint(mine); // на дотик нічого не підказуємо
+    }
+
+    /* «Підтримати автора»: QR-код monobank; на телефоні ще й кнопка, бо власний екран не відскануєш */
+    var SUPPORT_URL = 'https://send.monobank.ua/7svuxTzQsS';
+
+    function openSupport() {
+        var touch = Lampa.Storage.field('navigation_type') === 'touch' || Lampa.Platform.screen('mobile');
+        var m = openModal('_support', '<div class="ss-modal__title">Підтримати автора</div><div class="ss-modal__sub">' +
+            (touch ? 'Подобається плагін? Можна віддячити через monobank' : 'Подобається плагін? Наведіть камеру телефона на код') +
+            '</div><div class="ss-qr"></div><div class="ss-link">' + SUPPORT_URL.replace('https://', '') + '</div><div class="ss-modal__foot"></div>');
+        var qr = m.find('.ss-qr');
+        qr.append($('<img alt="QR-код monobank">').on('error', function () { qr.remove(); }).attr('src', BASE + 'support.png'));
+        if (touch) m.find('.ss-modal__foot').append(button('Відкрити monobank', '', function () {
+            if (Lampa.Platform.is('android') && Lampa.Android && Lampa.Android.openBrowser) Lampa.Android.openBrowser(SUPPORT_URL);
+            else window.open(SUPPORT_URL, '_blank');
+        }).addClass('ss-btn--main'));
+        m.find('.ss-modal__foot').append(button('Закрити', '', m.close));
+        m.find('.ss-btn').on('hover:focus', function () { m.last = this; });
+        m.focus(m.find('.ss-btn')[0]);
     }
 
     /* Чого барабан не пропонує: випуски пам'яті, збори, трагічні новини */
@@ -1766,6 +1791,7 @@
         addTab('Пошук', ICONS.find, askSearch);
         TABS.forEach(function (t) { addTab(t[1], ICONS[t[0]], function () { self.open(t[0]); self.focusZone('body'); }).attr('data-tab', t[0]); });
         addTab('Розсміши мене', ICONS.laugh, function () { openLaugh(people); });
+        addTab('Підтримати автора', ICONS.heart, openSupport).addClass('ss-tab--heart');
         addTab('Налаштування', ICONS.gear, function () { Lampa.Controller.toggle('settings'); Lampa.Settings.create(PLUGIN, { onBack: function () { Lampa.Controller.toggle('content'); } }); });
 
         this.create = function () {
@@ -2178,16 +2204,16 @@
 
     function addMenu() {
         var button = $('<li class="menu__item selector" data-action="' + PLUGIN + '">' +
-            '<div class="menu__ico">' + MENU_ICON + '</div><div class="menu__text">Сміхово</div></li>');
+            '<div class="menu__ico">' + MENU_ICON + '</div><div class="menu__text">Студії гумору</div></li>');
         button.on('hover:enter', function () {
-            Lampa.Activity.push({ url: '', title: 'Сміхово', component: PLUGIN + '_main', page: 1 });
+            Lampa.Activity.push({ url: '', title: 'Студії гумору', component: PLUGIN + '_main', page: 1 });
         });
         $('.menu .menu__list').eq(0).append(button);
     }
 
     function addSettings() {
         if (!Lampa.SettingsApi) return;
-        Lampa.SettingsApi.addComponent({ component: PLUGIN, name: 'Сміхово', icon: MENU_ICON });
+        Lampa.SettingsApi.addComponent({ component: PLUGIN, name: 'Студії гумору', icon: MENU_ICON });
         Lampa.SettingsApi.addParam({
             component: PLUGIN,
             param: { name: PLUGIN + '_yt_key', type: 'input', values: '', 'default': '', placeholder: 'вбудований ключ' },

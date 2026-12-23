@@ -1,4 +1,4 @@
-/* Рейтинг коміків для плагіна «Сміхово».
+/* Рейтинг коміків для плагіна «Студії гумору».
  * GET  /ratings                         → { ratings: { id: { avg, count } } }
  * POST /rate { comic, device, score }   → { avg, count }   (score 1–5; повторна оцінка замінює попередню)
  * POST /rate { comic, device, score: 0 } → прибрати свою оцінку
