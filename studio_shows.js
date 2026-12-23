@@ -555,6 +555,9 @@
         '.ss-head__title{' + FONT + 'font-size:2.2em;line-height:1.15;word-wrap:break-word}',
         '.ss-head__sub{font-size:1.15em;font-weight:700;margin-top:.3em}',
         '.ss-tools{display:flex;flex-wrap:wrap;padding:.3em 2em .5em}',
+        '.ss-tools--studios{padding-top:0}',
+        '.ss-tools--studios .ss-btn{padding:.35em .95em .35em .4em;margin-right:.45em;font-size:1em}',
+        '.ss-btn__logo{width:2em;height:2em;margin-right:.5em;border-radius:50%;object-fit:cover;flex-shrink:0}',
         '.ss-note{margin:1em 2em;padding:1em 1.3em;font-size:1.2em;font-weight:700;line-height:1.45;max-width:32em;background:#fff;border-radius:1.2em}',
 
         /* вікна: сміхометр і «Розсміши мене» */
@@ -616,6 +619,9 @@
         '.ss-head{padding:.4em 1.3em 1em}',
         '.ss-head__title{font-size:1.6em}',
         '.ss-tools{padding:.3em 1.3em .4em}',
+        '.ss-tools--studios{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:.5em}',
+        '.ss-tools--studios::-webkit-scrollbar{display:none}',
+        '.ss-tools--studios .ss-btn{flex-shrink:0;white-space:nowrap}',
         '.ss-modal__box{padding:1.4em .6em 1em;border-radius:2.4em}',
         '.ss-modal__title{font-size:1.5em}',
         '.ss-pick{width:4.1em;height:4.1em;margin:0 .3em}',
@@ -1803,17 +1809,30 @@
             series: function (pane) {
                 var tools = $('<div class="ss-tools"></div>'), grid = $('<div class="ss-grid"></div>');
                 var all = pick(function (it, col) { return col.kind === 'series'; });
-                var chips = [['comedy', 'Комедії'], ['drama', 'Драми та мелодрами'], ['detective', 'Детективи'], ['world', 'Світові хіти']].map(function (g) {
-                    var b = button(g[1], '', function () { show(g[0]); self.refresh(); });
-                    b.genre = g[0];
-                    tools.append(self.bind(b, tools));
+                var studios = $('<div class="ss-tools ss-tools--studios"></div>'), chips = [];
+                function chip(row, title, test) {
+                    var b = button(title, '', function () { show(b); self.refresh(); });
+                    b.test = test;
+                    b.on('hover:focus', function () { row[0].scrollLeft = b[0].offsetLeft - (row[0].clientWidth - b[0].offsetWidth) / 2; });
+                    row.append(self.bind(b, row));
+                    chips.push(b);
                     return b;
+                }
+                [['comedy', 'Комедії'], ['drama', 'Драми та мелодрами'], ['detective', 'Детективи'], ['world', 'Світові хіти']].forEach(function (g) {
+                    chip(tools, g[1], function (x) { return genreOf(x) === g[0]; });
                 });
-                function show(genre) {
-                    chips.forEach(function (b) { b.toggleClass('ss-btn--on', b.genre === genre); });
+                /* Другий ряд — студії: усі серіали студії незалежно від жанру */
+                STUDIOS.forEach(function (st) {
+                    if (!st.news || !all.some(function (x) { return x.st === st; })) return;
+                    var b = chip(studios, st.name.replace(/^Серіали |\. Серіали$/, ''), function (x) { return x.st === st; });
+                    var src = logo(studioChannel(st));
+                    if (src) b.prepend(picture(src, 'ss-btn__logo'));
+                });
+                function show(on) {
+                    chips.forEach(function (b) { b.toggleClass('ss-btn--on', b === on); });
                     grid.empty();
                     var add = function (card) { grid.append(self.bind(card)); return card; };
-                    all.filter(function (x) { return genreOf(x) === genre; }).forEach(function (x) {
+                    all.filter(on.test).forEach(function (x) {
                         if (!x.it.q) return add(seriesCard(x.it, x.st, meta));
                         var ph = add(posterCard(null, x.it.m, x.it.t).addClass('ss-card--catalog'));
                         tmdbSearch(x.it, function (card) {
@@ -1823,8 +1842,8 @@
                         });
                     });
                 }
-                pane.append(tools).append(grid);
-                show('comedy');
+                pane.append(tools).append(studios).append(grid);
+                show(chips[0]);
             },
 
             movies: function (pane) {
