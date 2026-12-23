@@ -168,7 +168,7 @@
             id: 'standup',
             name: 'Стендап та імпровізація',
             short: 'SU',
-            tagline: 'Живий гумор без сценарію',
+            tagline: 'Стендап-клуби, сольні концерти та імпровізація українською',
             news: 'UUwuzITdbxPSG_9PakpsKNwQ',
             collections: [
                 {
@@ -176,6 +176,51 @@
                         { t: 'Підпільний Стендап', p: 'UUwuzITdbxPSG_9PakpsKNwQ' },
                         { t: 'Improv Live Show', p: 'UUNnqx-sh1_9PYguijPsvbtg' },
                         { t: 'Країна У', tv: 68503, p: 'UU6Z5pS_Csoon7pOvbJpxeHA' }
+                    ]
+                },
+                {
+                    title: 'Стендап-концерти', kind: 'show', items: [
+                        { t: 'STAND UP Battle Club — концерти', p: 'PLL7-GqOPKeYN5f089GCtslmthVYFUSCwM' },
+                        { t: 'Бродячий Стендап', p: 'PLllDC8EyZt_Jhc91GarU4KJvShWxhel_B' },
+                        { t: 'Стендап в укритті', p: 'PLh8TmVyzPaIwKQWJmA0rnExUlfrvwPLwr' },
+                        { t: 'Стендап українською мовою', p: 'PLL7-GqOPKeYPIPrEA9l-QSyTaCsp9IaA-' },
+                        { t: 'Standup UA', p: 'PLfpIHUBYdCQMe-H_KfFqnodXOQ8ZXLSYU' },
+                        { t: 'Львівський стендап', p: 'PLh8TmVyzPaIyWLqZzkuSUwvnfT0G05bML' },
+                        { t: 'UA Stand-Up Agency', p: 'PLTOhTuMQQ5AdxX0zNXvpMsHGE84nM_4XI' },
+                        { t: 'АХ СТЕНДАП', p: 'PL5R7fCJJvAaQSe4es6KujtMXub3cNzxkb' },
+                        { t: 'CULT Comedy Hall', p: 'PLhJkm2Q9fcyc2PE-aCKbqIL95-vQt0CXY' },
+                        { t: 'Клуб Комедії', p: 'PLOMXybEEY9EVNcOEaIkF4zYhKjs1QgPc4' }
+                    ]
+                },
+                {
+                    title: 'Сольний стендап', kind: 'show', items: [
+                        { t: 'Андрій Бережко', p: 'PLijSGtivwxGgq6YbbHlS7z6So1-p2uHGg' },
+                        { t: 'Славік Мартинюк', p: 'PLZzqhYlpLmxc' },
+                        { t: 'Вєста Гунченко', p: 'PLjEPJNTFcfyyicZGir5uVdwnAvcrrz0hG' },
+                        { t: 'Бодя Богаченко', p: 'PLrkYsk2oFJK2vX5jltZ6y0k5qP4w0KsL0' },
+                        { t: 'Ольга Кропива', p: 'PLdrNm4G0mxwm5wTMcKLGA_g_2ujD328fo' },
+                        { t: 'Макс Вишинський', p: 'PLMIEYpyn2-oj4bmkhhxtw1a--N1ddHn2S' },
+                        { t: 'Тарас Яремій', p: 'UUvky-YRPQLMErSGGRdJcr3A' }
+                    ]
+                },
+                {
+                    title: 'Імпровізація з глядачами', kind: 'show', items: [
+                        { t: 'Паша Пінчук', p: 'PLd-_4v4GJqSamcau6y1EulLG1R62tJiaj' },
+                        { t: 'Джейхун Сафаров', p: 'PL7MDKyUKi81qjoMSysYPGQqL8lOhEE7xn' },
+                        { t: 'Богдан Боярин', p: 'PL2CWEot52Bktj6gUpy8qoagFfTPlYVSIM' },
+                        { t: 'Бодя Богаченко — імпровізація', p: 'PLrkYsk2oFJK0dpeoLUrUe0QVvznPDKD1X' }
+                    ]
+                },
+                {
+                    title: 'Шоу стендап-коміків', kind: 'show', items: [
+                        { t: 'Розгони', p: 'PLllDC8EyZt_JK0lO1Fm5_URQic9ZqWnl4' },
+                        { t: 'Не проблема', p: 'PLllDC8EyZt_KKlJaW8phZLIfxR7iQoXl4' },
+                        { t: 'Шоу STAND UP Battle Club', p: 'PLL7-GqOPKeYN-4ZCl5tgqyhA1oo90iJq8' },
+                        { t: 'Рофли', p: 'PLijSGtivwxGhl_WyeE0qBKwEJP22gExii' },
+                        { t: 'Злучка', p: 'PLfpIHUBYdCQMopI6PsDyFlx5jhhfLUyh7' },
+                        { t: 'Медичні історії', p: 'PLGELMNSWuDJqdzduhTeMp4NsJ4XgJN_hl' },
+                        { t: 'Я знаю, де ти живеш', p: 'PLijSGtivwxGhrxPXqWtjHk75MOehDcmIr' },
+                        { t: 'Стендап-переговори', p: 'PLTOhTuMQQ5Ad7d_PwB_U2CF59iFVgx35z' }
                     ]
                 }
             ]
@@ -393,6 +438,9 @@
 
     /* Ряд «Топ шоу» на початку сторінки */
     var TOP_SHOWS = ['kvartal:Ігри Приколів', 'kvartal:Вечірній Квартал — повні випуски', 'diesel:Дизель Шоу — найкращі номери', 'mama:Мамахохотала Шоу', 'standup:Країна У', 'novyi:Вар\'яти', 'kvartal:Ліга Сміху', 'novyi:VIP Тернопіль 2025', 'diesel:На трьох', 'novyi:Розсміши коміка по-новому', 'kvartal:Чисто News', 'standup:Improv Live Show'];
+
+    /* Ряд «Український стендап» на головній */
+    var STANDUP = ['standup:Підпільний Стендап', 'standup:Бродячий Стендап', 'standup:STAND UP Battle Club — концерти', 'standup:Андрій Бережко', 'standup:Славік Мартинюк', 'standup:Стендап в укритті', 'standup:Паша Пінчук', 'standup:Вєста Гунченко', 'standup:Розгони', 'standup:Standup UA', 'standup:Джейхун Сафаров', 'standup:Бодя Богаченко', 'standup:Ольга Кропива', 'standup:Тарас Яремій'];
 
     /* 'студія:Назва' → { it, st } */
     function resolveItem(ref) {
@@ -1876,6 +1924,8 @@
 
                 fillLine(self, self.line(pane, 'Топ шоу'), TOP_SHOWS.map(resolveItem).filter(Boolean), meta);
 
+                fillLine(self, self.line(pane, 'Український стендап'), STANDUP.map(resolveItem).filter(Boolean), meta);
+
                 var series = pick(function (it, col) { return col.kind === 'series'; });
                 fillLine(self, self.line(pane, 'Комедійні серіали'), series.filter(function (x) { return genreOf(x) === 'comedy'; }).slice(0, 16), meta);
 
@@ -1924,8 +1974,10 @@
 
             shows: function (pane) {
                 STUDIOS.forEach(function (st) {
-                    var list = pick(function (it, col, s) { return s === st && col.kind === 'show'; });
-                    if (list.length) fillLine(self, self.line(pane, st.name, logo(studioChannel(st))), list, meta);
+                    st.collections.filter(function (col) { return col.kind === 'show'; }).forEach(function (col, n) {
+                        var list = col.items.map(function (it) { return { it: it, st: st, col: col }; });
+                        fillLine(self, n ? self.line(pane, col.title) : self.line(pane, st.name, logo(studioChannel(st))), list, meta);
+                    });
                 });
             },
 
