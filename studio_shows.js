@@ -27,6 +27,7 @@
      *   { t: 'Назва', p: 'PL...' }                         — один плейлист
      *   { t: 'Назва', s: [['1 сезон','PL...'], ...] }       — серіал із сезонами
      *   { t: 'Назва', q: 'Пошук у TMDB', m: 'tv'|'movie', y: рік }  — картка з каталогу TMDB (рік необов'язковий)
+     * genre (у підбірки) або g (у серіалу): comedy | drama | detective | world — розділ на вкладці «Серіали»
      * tv: id — серіал є в каталозі TMDB: плитка відкриває картку Lampa з кнопкою YouTube
      * tmdb: { company, method, genre?, nogenre? }  — додати до підбірки все від студії з TMDB
      * ================================================================== */
@@ -36,7 +37,6 @@
             name: 'Квартал 95',
             short: '95',
             tagline: 'Вечірній Квартал, Свати, Слуга народу, Казкова Русь',
-            colors: ['#f7b733', '#fc4a1a'],
             news: 'UUfCVlxInB4VuaDFLGqEQqaA',
             collections: [
                 {
@@ -75,8 +75,8 @@
                         { t: 'Між нами, дівчатами', p: 'PLxXOH1KX3L9zw6dr_oTAmhIj6NYB9Y2ZZ' },
                         { t: 'Шукаю дружину з дитиною', tv: 120679, p: 'PLxXOH1KX3L9yAM8CasgBkyeVMxbAbxOzL' },
                         { t: 'Мишоловка для кота', tv: 255993, p: 'PLxXOH1KX3L9zOgjV2waEpEVmLgA6yZol5' },
-                        { t: 'Скарби', tv: 316186, p: 'PLxXOH1KX3L9xOa2Jl8k3lPm6yl2EzBSQd' },
-                        { t: 'Зворотний напрямок', tv: 301860, p: 'PLxXOH1KX3L9wYNcUC7-mCirbx-inm6vgi' }
+                        { t: 'Скарби', g: 'drama', tv: 316186, p: 'PLxXOH1KX3L9xOa2Jl8k3lPm6yl2EzBSQd' },
+                        { t: 'Зворотний напрямок', g: 'drama', tv: 301860, p: 'PLxXOH1KX3L9wYNcUC7-mCirbx-inm6vgi' }
                     ]
                 },
                 {
@@ -107,7 +107,6 @@
             name: 'Дизель Студіо',
             short: 'Д',
             tagline: 'Дизель Шоу, На трьох, Вижити за будь-яку ціну',
-            colors: ['#2193b0', '#1c3f94'],
             news: 'UUjkpITUKrPHdKa5Jkk7X8gw',
             collections: [
                 {
@@ -141,7 +140,6 @@
             name: 'Мамахохотала',
             short: 'МХ',
             tagline: 'Шоу, стендап, концерти та серіали',
-            colors: ['#ff5f6d', '#c2187a'],
             news: 'UUblkUWxSdBK28Zk3OhBL7xQ',
             collections: [
                 {
@@ -171,7 +169,6 @@
             name: 'Стендап та імпровізація',
             short: 'SU',
             tagline: 'Живий гумор без сценарію',
-            colors: ['#11998e', '#0b5e57'],
             news: 'UUwuzITdbxPSG_9PakpsKNwQ',
             collections: [
                 {
@@ -188,7 +185,6 @@
             name: 'Новий канал',
             short: 'Н',
             tagline: 'Вар\'яти, Хто зверху?, VIP Тернопіль, Київ вдень та вночі',
-            colors: ['#7b2ff7', '#3a0ca3'],
             news: 'UUAptZHV2-xkB4GJGgSKRsHQ',
             collections: [
                 {
@@ -204,7 +200,7 @@
                 },
                 {
                     title: 'Серіали', kind: 'series', items: [
-                        { t: 'Київ вдень та вночі', tv: 197108, p: 'PLdEJCePEX576uSPwiV3cRZWJCOgnBtsoc' },
+                        { t: 'Київ вдень та вночі', g: 'drama', tv: 197108, p: 'PLdEJCePEX576uSPwiV3cRZWJCOgnBtsoc' },
                         { t: 'Серця трьох — 3 сезон', p: 'PLdEJCePEX575Bhwm0yMmHFXlpCZJmXe7o' }
                     ]
                 }
@@ -215,7 +211,6 @@
             name: 'Серіали 1+1 і ТЕТ',
             short: '1+1',
             tagline: 'Комедії, драми та детективи',
-            colors: ['#e63946', '#7a0c18'],
             news: 'UUfjRIKGwl6x6rTJq1M5imbw',
             collections: [
                 {
@@ -232,12 +227,12 @@
                     ]
                 },
                 {
-                    title: 'Драми та детективи', kind: 'series', items: [
+                    title: 'Драми та детективи', kind: 'series', genre: 'drama', items: [
                         { t: 'Школа', s: [['1 сезон', 'PLnTiu_mbcH73gcDfwca4icFQ2DQlZA4EU'], ['Недитячі ігри', 'PLnTiu_mbcH70Ezd0a3RBSeEKR3URquf-s'], ['Випускний', 'PLnTiu_mbcH70moqknYJnSG7oDxXZ55DST']] },
                         { t: 'Жіночий лікар. Нове життя', tv: 261125, s: [['1 сезон', 'PLnTiu_mbcH71wbC078uMUi-ea2kwTt3mG'], ['2 сезон', 'PLnTiu_mbcH73XDQtBE8NY1eh52KPX-jFa']] },
                         { t: 'Центральна лікарня', tv: 241668, p: 'PLnTiu_mbcH70JT9pKbMKvUzA5E-qrShBI' },
                         { t: 'Різниця у віці', tv: 155650, p: 'PLnTiu_mbcH70C5hJ9v1_gafg473rqktSj' },
-                        { t: 'Парочка слідчих', tv: 286700, s: [['1 сезон', 'PLnTiu_mbcH70e9waIetZFDGbq-ygnfJ3z'], ['2 сезон', 'PLV8Rd480fI5U']] },
+                        { t: 'Парочка слідчих', g: 'detective', tv: 286700, s: [['1 сезон', 'PLnTiu_mbcH70e9waIetZFDGbq-ygnfJ3z'], ['2 сезон', 'PLV8Rd480fI5U']] },
                         { t: 'Учениця Мольфара', s: [['1 сезон', 'PLAdXHz1oWbvk'], ['2 сезон', 'PLEZjrYqgsMPI']] },
                         { t: 'Ловець снів', p: 'PLf9rWY_RtblM' },
                         { t: 'Хід коня', p: 'PLnTiu_mbcH70Poonpxjy9Hq8C3gsR9hFi' }
@@ -250,7 +245,6 @@
             name: 'Серіали ICTV',
             short: 'ICTV',
             tagline: 'Пес, Марк + Наталка, Дільничний з ДВРЗ, Копи на роботі',
-            colors: ['#0077b6', '#03045e'],
             news: 'UUIvK29pbSwtcyTzutaxu6IA',
             collections: [
                 {
@@ -264,7 +258,7 @@
                     ]
                 },
                 {
-                    title: 'Детективи', kind: 'series', items: [
+                    title: 'Детективи', kind: 'series', genre: 'detective', items: [
                         { t: 'Пес', tv: 83611, s: [['2 сезон', 'PLTKh0HOar-jVvspY5X9V91rUwM65bbkld'], ['3 сезон', 'PLTKh0HOar-jUE5Ut4jyS33EbtKggyPWQ6'], ['5 сезон', 'PLTKh0HOar-jVpYuNMqIhGOJM4f-UGPfIM'], ['6 сезон', 'PLTKh0HOar-jXZo1_idF_M7zeklW9ItVgX']] },
                         { t: 'Відділ 44', p: 'PLTKh0HOar-jWh8Bm3BnDBG8k3aHvoumux' },
                         { t: 'Розтин покаже', tv: 86651, s: [['1 сезон', 'PLTKh0HOar-jWmY_26vWkx5ZLTwJX9VvT-'], ['2 сезон', 'PLTKh0HOar-jU9SG2JTDrkKB-zUfuq9EGD']] },
@@ -280,18 +274,17 @@
             name: 'СТБ. Серіали',
             short: 'СТБ',
             tagline: 'Кріпосна, Лікарі, Просто Надія та мелодрами',
-            colors: ['#d6006d', '#5a0a3c'],
             news: 'UUN1tlELysIAlqHKV8k8QX9g',
             collections: [
                 {
-                    title: 'Серіали', kind: 'series', items: [
+                    title: 'Серіали', kind: 'series', genre: 'drama', items: [
                         { t: 'Кріпосна', tv: 110180, s: [['1 сезон', 'PL3rV8DRTZCZVJJoQKIiyXP1yqm9mTi-C_'], ['2 сезон', 'PL3rV8DRTZCZXJZtglVxnCs_7UrYpSafJb']] },
                         { t: 'Лікарі', tv: 330885, p: 'PL3rV8DRTZCZX_sl859G4welm20SeCh5Q-' },
                         { t: 'Просто Надія', tv: 250442, p: 'PL3rV8DRTZCZWs0pJsm6Ct_5ke_U2HrNt6' },
                         { t: 'Лікарка Ковальчук — 3 сезон', tv: 99523, p: 'PL3rV8DRTZCZVIQLmXGtliv5WcWeYQSa3m' },
                         { t: 'Колір пристрасті', tv: 213818, p: 'PL3rV8DRTZCZXE37zmxMYVZ7PLHzGrkZrm' },
                         { t: 'Колір помсти', p: 'PL3rV8DRTZCZXM4RDcMIG2Vjh16HxWSrHK' },
-                        { t: 'Слідча', tv: 288021, p: 'PL3rV8DRTZCZXhzoDclekMvQr7Q7Nwza6K' },
+                        { t: 'Слідча', g: 'detective', tv: 288021, p: 'PL3rV8DRTZCZXhzoDclekMvQr7Q7Nwza6K' },
                         { t: 'Невірна', tv: 201277, p: 'PL3rV8DRTZCZXU9xgZzTonkUOnM7rxhlXJ' },
                         { t: 'Дві сестри', p: 'PL3rV8DRTZCZUpK0US6MT_5jrIbYwuXShs' }
                     ]
@@ -310,7 +303,6 @@
             name: 'Українське кіно',
             short: 'UA',
             tagline: 'Повнометражні фільми та класична анімація',
-            colors: ['#ffb703', '#0057b7'],
             news: 'UUWSOthYP21QwEW0fI7vnzeA',
             collections: [
                 {
@@ -322,7 +314,7 @@
                     ]
                 },
                 {
-                    title: 'Серіали', kind: 'series', items: [
+                    title: 'Серіали', kind: 'series', genre: 'drama', items: [
                         { t: 'Українські серіали', p: 'PLNFl0hb2DECP6F7mrzGV0C9SE7kOM2cSp' },
                         { t: 'За вітриною', p: 'PLNFl0hb2DECOUW62r3bk9kYj1sSj_nfQw' }
                     ]
@@ -343,10 +335,9 @@
             name: 'Світові хіти',
             short: '★',
             tagline: 'Найпопулярніші серіали з каталогу',
-            colors: ['#434343', '#1a1a1a'],
             collections: [
                 {
-                    title: 'Серіали', kind: 'series', items: [
+                    title: 'Серіали', kind: 'series', genre: 'world', items: [
                         { t: 'Гра престолів', q: 'Game of Thrones', m: 'tv' },
                         { t: 'Дім Дракона', q: 'House of the Dragon', m: 'tv' },
                         { t: 'Друзі', q: 'Friends', m: 'tv' },
@@ -361,35 +352,38 @@
 
     /* ==================================================================
      * КОМІКИ (список складено вручну; порядок = порядок у ряду)
+     * id — ключ для рейтингу; такий самий має бути у списку на сервері (server/src/index.js)
      * tmdb — id людини у TMDB: звідти беруться фото, фільми та серіали
      * shows — 'студія:Назва' з каталогу вище або окремий елемент { t, p | s }
      * channel — власний YouTube-канал (логотип, якщо немає фото)
      * ================================================================== */
     var COMICS = [
-        { name: 'Євген Кошовий', role: 'Квартал 95', tmdb: 1018835, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Чисто News', 'kvartal:Слуга народу'] },
-        { name: 'Олена Кравець', role: 'Квартал 95', tmdb: 1722846, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Жіночий Квартал', 'kvartal:Слуга народу'] },
-        { name: 'Юрій Ткач', role: 'Квартал 95', tmdb: 1688973, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У', 'kvartal:Вечірній Квартал — повні випуски'] },
-        { name: 'Вікторія Булітко', role: 'Дизель Шоу', tmdb: 2463733, shows: ['diesel:Дизель Шоу — найкращі номери', 'kvartal:Байки Митяя'] },
-        { name: 'Василь Байдак', role: 'Стендап', tmdb: 4151700, channel: 'UCDJv3_4ptPjgHSWJ_f30KaA', shows: [{ t: 'Український стендап', p: 'PLkblArNzUTlxRq-Ah6Wte_FLDSeok9jtV' }, { t: 'Цейво подкаст', s: [['1 сезон', 'PLkblArNzUTly2eE84BwRU7xDNbgd9AyEB'], ['2 сезон', 'PLkblArNzUTlyt9mHKjdvJm31m1vmL8KY5']] }] },
-        { name: 'Антон Тимошенко', role: 'Стендап', tmdb: 3656713, shows: ['standup:Підпільний Стендап'] },
-        { name: 'Сергій Притула', role: 'Вар\'яти', tmdb: 1261201, shows: ['novyi:Вар\'яти', { t: 'Сергій Притула у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUjndJUpiKjRnyR7sY8R8DNx' }, 'novyi:Хто зверху?'] },
-        { name: 'Андрій Данилко', role: 'Вєрка Сердючка', tmdb: 813882, shows: [] },
-        { name: 'Єгор Крутоголов', role: 'Дизель Шоу', tmdb: 4335388, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох', 'diesel:Папаньки'] },
-        { name: 'Олександр Пікалов', role: 'Квартал 95', tmdb: 1722874, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] },
-        { name: 'Ірина Сопонару', role: 'Країна У', tmdb: 1688972, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У'] },
-        { name: 'Віктор Гевко', role: 'Країна У', tmdb: 1688974, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Танька і Володька', 'kvartal:Готель Галіція', 'standup:Країна У'] },
-        { name: 'Тарас Стадницький', role: 'Країна У', tmdb: 2977484, shows: ['standup:Країна У', 'kvartal:Готель Галіція'] },
-        { name: 'Олег Іваниця', role: 'Дизель Шоу', tmdb: 1314502, shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { name: 'Яна Глущенко', role: 'Дизель Шоу', tmdb: 2379515, shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { name: 'Назар Задніпровський', role: 'Комедійний актор', tmdb: 2143247, shows: [] },
-        { name: 'Володимир Жогло', role: 'Вар\'яти', tmdb: 6603811, shows: ['novyi:Вар\'яти', { t: 'Володимир Жогло у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUhOy22a4vVY5-hK906RIau9' }] },
-        { name: 'Юрій Великий', role: 'Пародист', tmdb: 5846777, channel: 'UCwDF_86MbmsQp7cBtgIflJg', shows: [{ t: 'Сміємось — отже, не здаємось', p: 'PLxo5kyp72KUST4KsYrdGJyHEC_1HA9HNX' }, { t: 'Легендарні пародії', p: 'PLxo5kyp72KUQs6-HZcVsJn9rDX__-EqoP' }] },
-        { name: 'Степан Казанін', role: 'Квартал 95', tmdb: 5125545, shows: ['kvartal:Вечірній Квартал — повні випуски', 'standup:Improv Live Show'] },
-        { name: 'Євген Сморигін', role: 'Дизель Шоу', tmdb: 6676459, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
-        { name: 'Олександр Бережок', role: 'Дизель Шоу', tmdb: 6679846, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
-        { name: 'Євген Гашенко', role: 'Дизель Шоу', tmdb: 6679958, shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { name: 'Марина Поплавська', role: 'Дизель Шоу · 1970–2018', tmdb: 6680767, shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { name: 'Володимир Зеленський', role: 'Квартал 95 · до 2019', tmdb: 139459, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] }
+        { id: 'mandziuk', name: 'Лєра Мандзюк', role: 'Стендап, Жіночий Квартал', tmdb: 6603953, channel: 'UCEsaVhg_yEhXW_H0BcMBnaw', shows: [{ t: 'Стендап Лєри Мандзюк', p: 'PLqxvhkkVGjnHYt_hxrSWayK5muPIoA3CA' }, { t: 'Жіночий Квартал — повні випуски', p: 'PLL9jC0Fs2ExnaSJfqlvokriRfJZKKrG5E' }] },
+        { id: 'shumko', name: 'Володимир Шумко', role: 'Стендап, імпровізація', tmdb: 3359244, shows: [{ t: 'Дуже Серйозна Розмова', p: 'PLVrhQ2lEtHFs' }, { t: 'Територіальна освіта', p: 'PLdY0gE3qXtODt8SdzPzLJLM0K5j9_AYwa' }, { t: 'Шоу історій', p: 'PLL7-GqOPKeYP17DIW_a0RX8KvWxt9M_Ww' }, 'standup:Improv Live Show'] },
+        { id: 'koshovyi', name: 'Євген Кошовий', role: 'Квартал 95', tmdb: 1018835, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Чисто News', 'kvartal:Слуга народу'] },
+        { id: 'kravets', name: 'Олена Кравець', role: 'Квартал 95', tmdb: 1722846, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Жіночий Квартал', 'kvartal:Слуга народу'] },
+        { id: 'tkach', name: 'Юрій Ткач', role: 'Квартал 95', tmdb: 1688973, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У', 'kvartal:Вечірній Квартал — повні випуски'] },
+        { id: 'bulitko', name: 'Вікторія Булітко', role: 'Дизель Шоу', tmdb: 2463733, shows: ['diesel:Дизель Шоу — найкращі номери', 'kvartal:Байки Митяя'] },
+        { id: 'baidak', name: 'Василь Байдак', role: 'Стендап', tmdb: 4151700, channel: 'UCDJv3_4ptPjgHSWJ_f30KaA', shows: [{ t: 'Український стендап', p: 'PLkblArNzUTlxRq-Ah6Wte_FLDSeok9jtV' }, { t: 'Цейво подкаст', s: [['1 сезон', 'PLkblArNzUTly2eE84BwRU7xDNbgd9AyEB'], ['2 сезон', 'PLkblArNzUTlyt9mHKjdvJm31m1vmL8KY5']] }] },
+        { id: 'tymoshenko', name: 'Антон Тимошенко', role: 'Стендап', tmdb: 3656713, shows: ['standup:Підпільний Стендап'] },
+        { id: 'prytula', name: 'Сергій Притула', role: 'Вар\'яти', tmdb: 1261201, shows: ['novyi:Вар\'яти', { t: 'Сергій Притула у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUjndJUpiKjRnyR7sY8R8DNx' }, 'novyi:Хто зверху?'] },
+        { id: 'danylko', name: 'Андрій Данилко', role: 'Вєрка Сердючка', tmdb: 813882, shows: [] },
+        { id: 'krutoholov', name: 'Єгор Крутоголов', role: 'Дизель Шоу', tmdb: 4335388, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох', 'diesel:Папаньки'] },
+        { id: 'pikalov', name: 'Олександр Пікалов', role: 'Квартал 95', tmdb: 1722874, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] },
+        { id: 'soponaru', name: 'Ірина Сопонару', role: 'Країна У', tmdb: 1688972, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У'] },
+        { id: 'hevko', name: 'Віктор Гевко', role: 'Країна У', tmdb: 1688974, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Танька і Володька', 'kvartal:Готель Галіція', 'standup:Країна У'] },
+        { id: 'stadnytskyi', name: 'Тарас Стадницький', role: 'Країна У', tmdb: 2977484, shows: ['standup:Країна У', 'kvartal:Готель Галіція'] },
+        { id: 'ivanytsia', name: 'Олег Іваниця', role: 'Дизель Шоу', tmdb: 1314502, shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'hlushchenko', name: 'Яна Глущенко', role: 'Дизель Шоу', tmdb: 2379515, shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'zadniprovskyi', name: 'Назар Задніпровський', role: 'Комедійний актор', tmdb: 2143247, shows: [] },
+        { id: 'zhohlo', name: 'Володимир Жогло', role: 'Вар\'яти', tmdb: 6603811, shows: ['novyi:Вар\'яти', { t: 'Володимир Жогло у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUhOy22a4vVY5-hK906RIau9' }] },
+        { id: 'velykyi', name: 'Юрій Великий', role: 'Пародист', tmdb: 5846777, channel: 'UCwDF_86MbmsQp7cBtgIflJg', shows: [{ t: 'Сміємось — отже, не здаємось', p: 'PLxo5kyp72KUST4KsYrdGJyHEC_1HA9HNX' }, { t: 'Легендарні пародії', p: 'PLxo5kyp72KUQs6-HZcVsJn9rDX__-EqoP' }] },
+        { id: 'kazanin', name: 'Степан Казанін', role: 'Квартал 95', tmdb: 5125545, shows: ['kvartal:Вечірній Квартал — повні випуски', 'standup:Improv Live Show'] },
+        { id: 'smoryhin', name: 'Євген Сморигін', role: 'Дизель Шоу', tmdb: 6676459, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
+        { id: 'berezhok', name: 'Олександр Бережок', role: 'Дизель Шоу', tmdb: 6679846, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
+        { id: 'hashenko', name: 'Євген Гашенко', role: 'Дизель Шоу', tmdb: 6679958, shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'poplavska', name: 'Марина Поплавська', role: 'Дизель Шоу, 1970–2018', tmdb: 6680767, shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'zelenskyi', name: 'Володимир Зеленський', role: 'Квартал 95 до 2019 року', tmdb: 139459, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] }
     ];
 
     /* Ряд «Топ шоу» на початку сторінки */
@@ -403,102 +397,164 @@
         return found ? { it: found, st: st } : null;
     }
 
-    /* ------------------------------ стилі ------------------------------ */
+    /* ------------------------------ стилі ------------------------------
+     * Один акцент — жовте світло сцени (#ffc93c): лише рейтинг і головна дія.
+     * Решта — нейтральні поверхні поверх фону Lampa, фокус завжди білий.
+     */
+    var BASE = (function () {
+        var me = document.currentScript && document.currentScript.src;
+        return /studio_shows\.js/.test(me || '') ? me.replace(/studio_shows\.js.*$/, '') : 'https://fikus-sup4ik.github.io/lampa-studio-shows/';
+    })();
+
+    var EASE = 'cubic-bezier(0.23,1,0.32,1)';
 
     var CSS = [
-        '.ss-page{padding:0 0 3em}',
-        '.ss-hero{position:relative;margin:0 1.5em 2em;padding:2.2em 2.4em;border-radius:1.6em;overflow:hidden;',
-        '  background:linear-gradient(120deg,#ff5f6d 0%,#fc4a1a 35%,#1c3f94 100%)}',
-        '.ss-hero__title{font-size:2.8em;font-weight:800;line-height:1.1}',
-        '.ss-hero__sub{font-size:1.2em;margin-top:.5em;opacity:.85;max-width:40em}',
-        '.ss-hero__chips{margin-top:1.2em}',
-        '.ss-chip{display:inline-flex;align-items:center;padding:.35em 1.1em .35em .35em;vertical-align:top;margin:0 .7em .6em 0;border-radius:3em;background:rgba(0,0,0,.3);font-size:1.1em}',
-        '.ss-chip.focus{background:#fff;color:#000}',
-        '.ss-chip__logo,.ss-studio__badge{position:relative;overflow:hidden;color:#fff}',
-        '.ss-chip__logo{width:2.6em;height:2.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-right:.7em;flex-shrink:0}',
-        '.ss-chip__logo img,.ss-studio__badge img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}',
+        '@font-face{font-family:"Dela Gothic One";font-display:swap;src:url(' + BASE + 'fonts/dela-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}',
+        '@font-face{font-family:"Dela Gothic One";font-display:swap;src:url(' + BASE + 'fonts/dela-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BC,U+2000-206F}',
 
-        '.ss-studio{margin-bottom:1.5em}',
-        '.ss-studio__head{display:flex;align-items:center;padding:0 1.5em;margin-bottom:1em}',
-        '.ss-studio__badge{width:4em;height:4em;border-radius:50%;display:flex;align-items:center;justify-content:center;',
-        '  font-weight:800;font-size:1.2em;margin-right:.9em;flex-shrink:0;box-shadow:0 .3em 1em rgba(0,0,0,.35)}',
-        '.ss-studio__name{font-size:1.9em;font-weight:800;line-height:1.1}',
-        '.ss-studio__tag{font-size:1em;opacity:.6;margin-top:.2em}',
+        /* вкладки */
+        '.ss-tabs{display:flex;padding:.4em 1.5em 1em;overflow-x:auto;scrollbar-width:none}',
+        '.ss-tabs::-webkit-scrollbar{display:none}',
+        '.ss-tab{flex-shrink:0;padding:.6em 1.1em;margin-right:.3em;border-radius:.7em;font-size:1.2em;line-height:1.3;color:rgba(255,255,255,.64)}',
+        '.ss-tab--on{color:#fff;background:rgba(255,255,255,.1)}',
+        '.ss-tab.focus{background:#fff;color:#141516}',
 
-        '.ss-line{margin-bottom:1.4em}',
-        '.ss-line__title{font-size:1.3em;font-weight:600;padding:0 1.15em;margin-bottom:.6em;opacity:.9}',
+        '.ss-page{padding:0 0 4em}',
+        '.ss-root > .scroll > .scroll__content{padding-top:.8em}',
+        '.ss-pane{animation:ss-fade 160ms ease both}',
+
+        /* афіша коміка: головна сцена сторінки */
+        '.ss-hero{position:relative;display:flex;align-items:flex-end;height:28em;margin:0 1.5em 2em;border-radius:1.2em;overflow:hidden;background:#141516}',
+        '.ss-hero__photo{position:absolute;right:0;top:0;bottom:0;width:38%;overflow:hidden}',
+        '.ss-hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}',
+        '.ss-hero__photo:after{content:"";position:absolute;left:0;top:0;bottom:0;width:60%;background:linear-gradient(90deg,#141516,rgba(20,21,22,.7) 40%,rgba(20,21,22,0))}',
+        '.ss-hero--avatar .ss-hero__photo{right:2.6em;top:50%;bottom:auto;width:17em;height:17em;margin-top:-8.5em;border-radius:50%}',
+        '.ss-hero--avatar .ss-hero__photo:after{display:none}',
+        '.ss-hero__initials{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#2a2c2e;color:rgba(255,255,255,.64);font-family:"Dela Gothic One",sans-serif;font-size:4.5em}',
+        '.ss-hero__body{position:relative;z-index:1;width:62%;padding:2.4em}',
+        '.ss-hero__label{font-size:1.15em;color:rgba(255,255,255,.64)}',
+        '.ss-hero__name{font-family:"Dela Gothic One","SegoeUI",sans-serif;font-size:4em;line-height:1.05;margin:.15em 0 .2em}',
+        '.ss-hero__role{font-size:1.25em;color:rgba(255,255,255,.64)}',
+
+        '.ss-score{display:flex;align-items:center;margin:1.2em 0 1.4em;min-height:2.6em}',
+        '.ss-score__star{width:2em;height:2em;color:#ffc93c;margin-right:.6em;flex-shrink:0}',
+        '.ss-score__star svg{width:100%;height:100%;display:block}',
+        '.ss-score__num{font-size:2.2em;font-weight:600;font-variant-numeric:tabular-nums;margin-right:.45em}',
+        '.ss-score__text{font-size:1.05em;line-height:1.35;color:rgba(255,255,255,.64)}',
+
+        /* кнопки */
+        '.ss-actions{display:flex;flex-wrap:wrap}',
+        '.ss-btn{display:inline-flex;align-items:center;min-height:3em;padding:.4em 1.2em;margin:0 .7em .6em 0;box-sizing:border-box;border-radius:.7em;font-size:1.15em;line-height:1.2;background:rgba(255,255,255,.12);transition:transform 140ms ' + EASE + '}',
+        '.ss-btn svg{width:1.3em;height:1.3em;margin-right:.6em;flex-shrink:0}',
+        '.ss-btn--main{background:#ffc93c;color:#141516}',
+        '.ss-btn--on{background:rgba(255,255,255,.3)}',
+        '.ss-btn.focus{background:#fff;color:#141516}',
+        '.ss-btn--main.focus{box-shadow:0 0 0 .2em #141516,0 0 0 .4em #fff}',
+        '.ss-btn:active,.ss-card:active,.ss-comic:active,.ss-tab:active,.ss-studio:active{transform:scale(.97)}',
+
+        /* ряди */
+        '.ss-line{margin-bottom:1.6em}',
+        '.ss-line__head{display:flex;align-items:center;padding:0 1.5em;margin-bottom:.4em}',
+        '.ss-line__title{font-size:1.5em;font-weight:600;line-height:1.3}',
+        '.ss-line__logo{width:2.4em;height:2.4em;border-radius:50%;object-fit:cover;margin-right:.8em}',
         '.ss-line .scroll__body{white-space:nowrap;padding:.6em 0}',
         '.ss-line .scroll__body > *{display:inline-block;vertical-align:top;white-space:normal}',
 
-        '.ss-tile{position:relative;width:17em;height:9.5em;margin-right:1em;border-radius:1.2em;overflow:hidden;',
-        '  box-shadow:0 .4em 1.2em rgba(0,0,0,.35);transition:transform .2s}',
-        '.ss-tile__ico{position:absolute;right:-.4em;top:-.4em;width:6em;height:6em;opacity:.25}',
-        '.ss-tile__ico svg{width:100%;height:100%}',
-        '.ss-tile__logo{position:absolute;left:1.2em;top:1em;width:2.8em;height:2.8em;border-radius:50%;object-fit:cover}',
-        '.ss-tile__body{position:absolute;left:1.2em;right:1.2em;bottom:1em}',
-        '.ss-tile__title{font-size:1.7em;font-weight:800}',
-        '.ss-tile__count{font-size:1em;opacity:.85;margin-top:.15em}',
-
-        '.ss-card{width:20em;margin-right:1em;transition:transform .2s}',
-        '.ss-card__img{position:relative;width:100%;height:11.25em;border-radius:1em;overflow:hidden;background:rgba(255,255,255,.06)}',
+        /* відео та серіали */
+        '.ss-card{width:20em;margin-right:1.2em;transition:transform 140ms ' + EASE + '}',
+        '.ss-card__img{position:relative;width:100%;height:11.25em;border-radius:.8em;overflow:hidden;background:rgba(255,255,255,.07)}',
         '.ss-card__img img{width:100%;height:100%;object-fit:cover;display:block}',
-        '.ss-card__badge{position:absolute;right:.5em;bottom:.5em;padding:.2em .6em;border-radius:.5em;background:rgba(0,0,0,.75);font-size:.9em}',
-        '.ss-card__foot{display:flex;align-items:flex-start;margin-top:.7em}',
+        '.ss-card__badge{position:absolute;right:.5em;bottom:.5em;padding:.2em .55em;border-radius:.4em;background:rgba(20,21,22,.86);font-size:.95em;font-variant-numeric:tabular-nums}',
+        '.ss-card__foot{display:flex;align-items:flex-start;margin-top:.8em}',
         '.ss-card__text{min-width:0;flex:1}',
-        '.ss-card__logo{width:2.6em;height:2.6em;border-radius:50%;object-fit:cover;margin-right:.7em;flex-shrink:0}',
-        '.ss-card__noimg{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;',
-        '  text-align:center;padding:1em;font-size:1.3em;font-weight:700}',
-        '.ss-card__title{font-size:1.1em;font-weight:600;line-height:1.3;max-height:2.6em;overflow:hidden}',
-        '.ss-card__meta{font-size:.9em;opacity:.55;margin-top:.25em}',
+        '.ss-card__logo{width:2.4em;height:2.4em;border-radius:50%;object-fit:cover;margin-right:.7em;flex-shrink:0}',
+        '.ss-card__noimg{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1em;font-size:1.2em;color:rgba(255,255,255,.64)}',
+        '.ss-card__title{font-size:1.15em;line-height:1.3;max-height:2.6em;overflow:hidden;word-wrap:break-word}',
+        '.ss-card__meta{font-size:1em;color:rgba(255,255,255,.55);margin-top:.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+        '.ss-card--poster{width:12em}',
+        '.ss-card--poster .ss-card__img{height:18em}',
 
-        '.ss-card--poster{width:11em}',
-        '.ss-card--poster .ss-card__img{height:16.5em}',
+        /* коміки: афішні картки */
+        '.ss-comic{width:13em;margin-right:1.2em;transition:transform 140ms ' + EASE + '}',
+        '.ss-comic__photo{position:relative;height:17.3em;border-radius:.8em;overflow:hidden;background:#2a2c2e;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4)}',
+        '.ss-comic__photo span{font-family:"Dela Gothic One",sans-serif;font-size:3.4em}',
+        '.ss-comic__photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}',
+        '.ss-comic__name{font-size:1.2em;line-height:1.25;margin-top:.7em}',
+        '.ss-comic__role{font-size:1em;color:rgba(255,255,255,.55);margin-top:.2em}',
+        '.ss-rate{display:flex;align-items:center;font-size:1.05em;margin-top:.4em;font-variant-numeric:tabular-nums}',
+        '.ss-rate:empty{display:none}',
+        '.ss-rate svg{width:1em;height:1em;color:#ffc93c;margin-right:.35em}',
+        '.ss-rate i{font-style:normal;color:rgba(255,255,255,.55);margin-left:.4em}',
 
-        '.ss-comic{width:11em;margin-right:1.2em;text-align:center;transition:transform .2s}',
-        '.ss-comic__photo,.ss-person__photo{position:relative;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;',
-        '  font-weight:800;color:#fff;background:linear-gradient(135deg,#fc4a1a,#1c3f94)}',
-        '.ss-comic__photo{width:9.6em;height:9.6em;margin:0 auto .8em}',
-        '.ss-comic__photo span,.ss-person__photo span{font-size:2.6em}',
-        '.ss-comic__photo img,.ss-person__photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}',
-        '.ss-comic__name{font-size:1.1em;font-weight:600;line-height:1.25}',
-        '.ss-comic__role{font-size:.9em;opacity:.55;margin-top:.2em}',
-        '.ss-comic.focus{transform:scale(1.05)}',
-        '.ss-comic.focus .ss-comic__photo{box-shadow:0 0 0 .22em #fff}',
-        '.ss-grid .ss-comic{width:calc(16.6% - 1.2em)}',
-        '.ss-person{display:flex;align-items:center;padding:1.5em 1.5em 2em}',
-        '.ss-person__photo{width:13em;height:13em;margin-right:2em;flex-shrink:0}',
-        '.ss-person__name{font-size:2.8em;font-weight:800;line-height:1.1}',
-        '.ss-person__role{font-size:1.2em;opacity:.65;margin:.4em 0 1em}',
-        '.ss-chip--text{padding:.35em 1.3em;min-height:3.3em;box-sizing:border-box;vertical-align:top;background:rgba(255,255,255,.14)}',
-        '.ss-hero .ss-chip--text{background:rgba(0,0,0,.3)}',
-        '.ss-chip--text svg{width:1.3em;height:1.3em;margin-right:.6em;flex-shrink:0}',
-        '.ss-chip--on{box-shadow:inset 0 0 0 .15em #fff}',
-        '.ss-chip.ss-chip--text.focus{background:#fff;color:#000}',
-        '.ss-note{padding:1em 1.5em;font-size:1.2em;opacity:.7}',
-        '@media (max-width:767px){.ss-grid .ss-comic{width:calc(33.3% - 1.2em)}.ss-person__photo{width:8em;height:8em;margin-right:1.2em}.ss-person__name{font-size:2em}}',
+        '.ss-card.focus,.ss-comic.focus{transform:scale(1.04)}',
+        '.ss-card.focus .ss-card__img,.ss-comic.focus .ss-comic__photo,.ss-studio.focus{box-shadow:0 0 0 .22em #fff}',
 
-        '.ss-tile.focus,.ss-card.focus{transform:scale(1.05)}',
-        '.ss-tile.focus{box-shadow:0 0 0 .22em #fff,0 .6em 1.6em rgba(0,0,0,.5)}',
-        '.ss-card.focus .ss-card__img{box-shadow:0 0 0 .22em #fff}',
+        /* студії */
+        '.ss-studio{display:flex;align-items:center;width:calc(33.33% - 1.2em);margin-right:1.2em;padding:1.4em;box-sizing:border-box;border-radius:1em;background:rgba(255,255,255,.07)}',
+        '.ss-badge{position:relative;overflow:hidden;width:4.6em;height:4.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2a2c2e;font-weight:600;margin-right:1.1em;flex-shrink:0}',
+        '.ss-badge img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}',
+        '.ss-studio__name{font-size:1.35em;font-weight:600;line-height:1.25}',
+        '.ss-studio__tag{font-size:1em;line-height:1.35;color:rgba(255,255,255,.55);margin-top:.3em}',
 
-        '.ss-grid{display:flex;flex-wrap:wrap;padding:1em 1.5em 3em}',
-        '.ss-grid > *{margin-bottom:1.6em}',
-        '.ss-grid .ss-card{width:calc(25% - 1em)}',
-        '.ss-grid .ss-card--poster{width:calc(14.28% - 1em)}',
-        '@media (max-width:767px){.ss-grid .ss-card{width:calc(50% - 1em)}.ss-grid .ss-card--poster{width:calc(33.3% - 1em)}}',
-        '.ss-grid__head{display:flex;align-items:center;width:100%;margin-bottom:1em !important}',
-        '.ss-grid__title{font-size:2.2em;font-weight:800}',
-        '.ss-grid__sub{opacity:.6;font-size:1.1em;margin-top:.2em}',
-        '.ss-grid__section{width:100%;font-size:1.4em;font-weight:700;margin:.6em 0 .4em !important;opacity:.85}'
+        /* сітка та заголовки сторінок */
+        '.ss-grid{display:flex;flex-wrap:wrap;padding:.6em .3em 2em 1.5em}',
+        '.ss-grid > *{margin-bottom:1.8em}',
+        '.ss-grid .ss-card{width:calc(25% - 1.2em)}',
+        '.ss-grid .ss-comic{width:calc(16.66% - 1.2em)}',
+        '.ss-head{display:flex;align-items:center;padding:.8em 1.5em 1.2em}',
+        '.ss-head__title{font-family:"Dela Gothic One","SegoeUI",sans-serif;font-size:2.4em;line-height:1.15;word-wrap:break-word}',
+        '.ss-head__sub{font-size:1.1em;color:rgba(255,255,255,.55);margin-top:.3em}',
+        '.ss-tools{display:flex;flex-wrap:wrap;padding:0 1.5em .6em}',
+        '.ss-note{padding:1em 1.5em;font-size:1.2em;line-height:1.45;color:rgba(255,255,255,.64);max-width:36em}',
+
+        /* вікно оцінки */
+        '.ss-modal{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);animation:ss-fade 180ms ease both}',
+        '.ss-modal__box{width:38em;max-width:calc(100% - 2em);box-sizing:border-box;padding:2.2em;border-radius:1.2em;background:#232527;text-align:center;animation:ss-rise 240ms ' + EASE + ' both}',
+        '.ss-modal__title{font-size:1.5em;font-weight:600;line-height:1.3}',
+        '.ss-stars{display:flex;justify-content:center;margin:1.4em 0 .8em}',
+        '.ss-star{width:4.6em;height:4.6em;padding:.7em;box-sizing:border-box;border-radius:.9em;color:rgba(255,255,255,.22);transition:transform 140ms ' + EASE + '}',
+        '.ss-star svg{width:100%;height:100%;display:block}',
+        '.ss-star--on{color:#ffc93c}',
+        '.ss-star.focus{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .18em #fff}',
+        '.ss-star:active{transform:scale(.94)}',
+        '.ss-modal__word{font-size:1.25em;min-height:1.4em}',
+        '.ss-modal__foot{display:flex;justify-content:center;margin-top:1.4em}',
+        '.ss-modal__foot .ss-btn{margin:0 .35em}',
+
+        '@keyframes ss-fade{from{opacity:0}}',
+        '@keyframes ss-rise{from{opacity:0;transform:translateY(1em) scale(.97)}}',
+        /* перший показ афіші: ім'я веде, решта наздоганяє */
+        '.ss-hero--enter .ss-hero__photo{animation:ss-fade 420ms ease both}',
+        '.ss-hero--enter .ss-hero__name{animation:ss-rise 380ms ' + EASE + ' both}',
+        '.ss-hero--enter .ss-hero__role{animation:ss-rise 320ms ' + EASE + ' 60ms both}',
+        '.ss-hero--enter .ss-score{animation:ss-fade 260ms ease 100ms both}',
+
+        '@media (max-width:767px){',
+        '.ss-hero{height:36em}',
+        '.ss-hero__photo{width:100%;bottom:33%}',
+        '.ss-hero__photo:after{width:100%;top:auto;height:45%;background:linear-gradient(0deg,#141516,rgba(20,21,22,0))}',
+        '.ss-hero--avatar .ss-hero__photo{right:50%;top:2.2em;width:13.5em;height:13.5em;margin:0 -6.75em 0 0}',
+        '.ss-hero__body{width:100%;box-sizing:border-box;padding:1.5em}',
+        '.ss-hero__name{font-size:2.7em}',
+        '.ss-score{margin:.7em 0 .9em}',
+        '.ss-grid .ss-card{width:calc(50% - 1.2em)}',
+        '.ss-grid .ss-comic{width:calc(50% - 1.2em)}',
+        '.ss-studio{width:calc(100% - 1.2em)}',
+        '.ss-head__title{font-size:1.9em}',
+        '.ss-modal__box{padding:1.5em 1em}',
+        '.ss-star{width:3.9em;height:3.9em;padding:.5em}',
+        '}',
+
+        'body.no--animation .ss-pane,body.no--animation .ss-modal,body.no--animation .ss-modal__box,body.no--animation .ss-hero *{animation:none}',
+        'body.no--animation .ss-card,body.no--animation .ss-comic,body.no--animation .ss-btn,body.no--animation .ss-star{transition:none}',
+        '@media (prefers-reduced-motion:reduce){.ss-modal__box,.ss-hero--enter .ss-hero__name,.ss-hero--enter .ss-hero__role{animation-name:ss-fade;animation-delay:0ms}.ss-card.focus,.ss-comic.focus{transform:none}}'
     ].join('\n');
 
     var ICONS = {
+        star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/></svg>',
+        open: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5L7 4.5Z"/></svg>',
         search: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>',
-        youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12c0 1.6.1 3.2.4 4.8.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.3-1.6.4-3.2.4-4.8s-.1-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>',
-        show: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a4 4 0 0 1 4 4v6a4 4 0 1 1-8 0V6a4 4 0 0 1 4-4Zm7 10a7 7 0 0 1-6 6.9V22h-2v-3.1A7 7 0 0 1 5 12h2a5 5 0 0 0 10 0h2Z"/></svg>',
-        series: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M21 6h-7.6l3.3-3.3-.7-.7L12 6 8 2l-.7.7L10.6 6H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Zm0 14H3V8h18v12Z"/></svg>',
-        cartoon: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM8.5 9a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 18c-2.6 0-4.8-1.6-5.6-4h11.2c-.8 2.4-3 4-5.6 4Z"/></svg>',
-        movie: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4h-4Z"/></svg>'
+        youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm6 4v6l5.2-3L10 9Z"/></svg>'
     };
 
     /* ------------------------------ helpers ------------------------------ */
@@ -538,10 +594,11 @@
         return Lampa.TMDB.api(url);
     }
 
-    function tmdbImg(path) {
+    function tmdbImg(path, size) {
         if (!path) return '';
-        if (Lampa.TMDB.image) return Lampa.TMDB.image('t/p/w300' + path);
-        return 'https://image.tmdb.org/t/p/w300' + path;
+        size = size || 'w300';
+        if (Lampa.TMDB.image) return Lampa.TMDB.image('t/p/' + size + path);
+        return 'https://image.tmdb.org/t/p/' + size + path;
     }
 
     function esc(s) {
@@ -561,8 +618,151 @@
         return n + ' ' + many;
     }
 
-    function gradient(colors, angle) {
-        return 'linear-gradient(' + (angle || 135) + 'deg,' + colors[0] + ',' + colors[1] + ')';
+    /* ------------------------------ рейтинг коміків ------------------------------
+     * Спільні оцінки глядачів зберігає маленький сервер (папка server у репозиторії).
+     * Надсилається лише комік, оцінка 1–5 і випадковий код пристрою.
+     */
+    var RATE_API = 'https://lampa-comic-rating.historylampic.workers.dev';
+    var RATE_WORDS = ['Оберіть оцінку', 'Не моє', 'Слабко', 'Нормально', 'Смішно', 'До сліз'];
+    var ratings = {}, ratingsTime = 0;
+
+    function rateRequest(method, path, body, done, fail) {
+        var x = new XMLHttpRequest();
+        x.open(method, RATE_API + path, true);
+        x.timeout = 8000;
+        x.onload = function () {
+            var data = null;
+            try { data = JSON.parse(x.responseText); } catch (e) {}
+            if (x.status === 200 && data) done(data);
+            else fail(x.status);
+        };
+        x.onerror = x.ontimeout = function () { fail(0); };
+        x.send(body ? JSON.stringify(body) : null);
+    }
+
+    function deviceId() {
+        var id = Lampa.Storage.get(PLUGIN + '_device', '') + '';
+        if (!/^[a-z0-9]{16,40}$/.test(id)) {
+            id = '';
+            while (id.length < 24) id += Math.random().toString(36).slice(2);
+            id = id.slice(0, 24);
+            Lampa.Storage.set(PLUGIN + '_device', id);
+        }
+        return id;
+    }
+
+    function myVotes() {
+        var v = Lampa.Storage.get(PLUGIN + '_votes', '{}');
+        if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = {}; } }
+        return v || {};
+    }
+
+    function loadRatings(done) {
+        if (Date.now() - ratingsTime < 60000) return done && done();
+        rateRequest('GET', '/ratings', null, function (data) {
+            ratings = data.ratings || {};
+            ratingsTime = Date.now();
+            paintRatings();
+            if (done) done();
+        }, function () { if (done) done(); });
+    }
+
+    function scoreText(n) { return n.toFixed(1).replace('.', ','); }
+
+    function rateHtml(id) {
+        var r = ratings[id];
+        return r && r.count ? ICONS.star + scoreText(r.avg) + '<i>' + plural(r.count, 'оцінка', 'оцінки', 'оцінок') + '</i>' : '';
+    }
+
+    function scoreHtml(id) {
+        var r = ratings[id], mine = myVotes()[id];
+        var own = mine ? 'Ваша оцінка: ' + mine : '';
+        if (!r || !r.count) return '<div class="ss-score__text">' + (own || 'Оцінок ще немає') + '</div>';
+        return '<div class="ss-score__star">' + ICONS.star + '</div><div class="ss-score__num">' + scoreText(r.avg) + '</div>' +
+            '<div class="ss-score__text">' + plural(r.count, 'оцінка глядачів', 'оцінки глядачів', 'оцінок глядачів') + (own ? '<br>' + own : '') + '</div>';
+    }
+
+    /* Оновити всі видимі оцінки */
+    function paintRatings() {
+        $('[data-ss-rate]').each(function () { $(this).html(rateHtml(this.getAttribute('data-ss-rate'))); });
+        $('[data-ss-score]').each(function () { $(this).html(scoreHtml(this.getAttribute('data-ss-score'))); });
+        var votes = myVotes();
+        $('[data-ss-vote]').each(function () { $(this).text(votes[this.getAttribute('data-ss-vote')] ? 'Змінити оцінку' : 'Оцінити коміка'); });
+    }
+
+    /* Порядок за оцінкою: коміки з кількома голосами не обганяють тих, у кого їх багато */
+    function rateWeight(id) {
+        var r = ratings[id];
+        return r && r.count ? (r.avg * r.count + 3.5 * 5) / (r.count + 5) : 0;
+    }
+
+    function openRate(comic) {
+        var from = Lampa.Controller.enabled().name;
+        var mine = myVotes()[comic.id] || 0, busy = false, last = null, opened = false;
+        var modal = $('<div class="ss-modal"><div class="ss-modal__box"><div class="ss-modal__title"></div><div class="ss-stars"></div>' +
+            '<div class="ss-modal__word"></div><div class="ss-modal__foot"></div></div></div>');
+        modal.find('.ss-modal__title').text(comic.name);
+
+        function close() {
+            modal.remove();
+            Lampa.Controller.toggle(from);
+        }
+
+        function paint(n) {
+            modal.find('.ss-star').each(function (i) { $(this).toggleClass('ss-star--on', i < n); });
+            modal.find('.ss-modal__word').text(RATE_WORDS[n]);
+        }
+
+        function send(score) {
+            if (busy) return;
+            busy = true;
+            paint(score);
+            rateRequest('POST', '/rate', { comic: comic.id, device: deviceId(), score: score }, function (r) {
+                var votes = myVotes();
+                if (score) votes[comic.id] = score; else delete votes[comic.id];
+                Lampa.Storage.set(PLUGIN + '_votes', votes);
+                ratings[comic.id] = r;
+                paintRatings();
+                modal.find('.ss-modal__word').text(score ? 'Дякуємо, оцінку враховано' : 'Оцінку прибрано');
+                var still = $('body').hasClass('no--animation') || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+                if (score && !still) modal.find('.ss-star--on svg').each(function (i) {
+                    if (this.animate) this.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 280, delay: [0, 45, 80, 110, 135][i], easing: EASE });
+                });
+                setTimeout(function () { if ($.contains(document.documentElement, modal[0])) close(); }, 900);
+            }, function (code) {
+                busy = false;
+                paint(mine);
+                modal.find('.ss-modal__word').text(code === 429 ? 'Забагато оцінок поспіль. Зачекайте хвилину' : 'Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз');
+            });
+        }
+
+        for (var n = 1; n <= 5; n++) (function (n) {
+            var star = $('<div class="ss-star selector" aria-label="' + n + '">' + ICONS.star + '</div>');
+            star.on('hover:focus hover:hover', function () { last = star[0]; if (!busy && opened) paint(n); }).on('hover:enter', function () { send(n); });
+            modal.find('.ss-stars').append(star);
+        })(n);
+
+        var foot = modal.find('.ss-modal__foot');
+        if (mine) foot.append(button('Прибрати оцінку', '', function () { send(0); }));
+        foot.append(button('Закрити', '', close));
+        foot.find('.selector').on('hover:focus', function () { last = this; if (!busy) paint(mine); });
+        modal.on('click', function (e) { if (e.target === modal[0]) close(); });
+        $('body').append(modal);
+
+        Lampa.Controller.add(PLUGIN + '_rate', {
+            toggle: function () {
+                Lampa.Controller.collectionSet(modal);
+                Lampa.Controller.collectionFocus(last || modal.find('.ss-star')[(mine || 3) - 1], modal);
+            },
+            left: function () { if (Navigator.canmove('left')) Navigator.move('left'); },
+            right: function () { if (Navigator.canmove('right')) Navigator.move('right'); },
+            up: function () { if (Navigator.canmove('up')) Navigator.move('up'); },
+            down: function () { if (Navigator.canmove('down')) Navigator.move('down'); },
+            back: close
+        });
+        Lampa.Controller.toggle(PLUGIN + '_rate');
+        paint(mine); // нічого не підказуємо, доки глядач не обрав сам
+        opened = true;
     }
 
     /* ------------------------------ відтворення ------------------------------
@@ -606,7 +806,7 @@
     var metaMem = null;
 
     function loadMeta(ids, done) {
-        if (!metaMem) metaMem = cacheGet('meta2', CACHE_META) || {};
+        if (!metaMem) metaMem = cacheGet('meta3', CACHE_META) || {};
         var need = ids.filter(function (id) { return !metaMem[id]; });
         if (!need.length) return done(metaMem);
 
@@ -619,14 +819,14 @@
                 (json.items || []).forEach(function (p) {
                     var th = p.snippet.thumbnails || {};
                     metaMem[p.id] = {
-                        img: (th.maxres || th.standard || th.high || th.medium || th['default'] || {}).url || '',
+                        img: (th.standard || th.high || th.medium || th['default'] || {}).url || '',
                         count: p.contentDetails.itemCount || 0,
                         channel: p.snippet.channelId || '',
                         channelTitle: decode(p.snippet.channelTitle || '')
                     };
                 });
                 chunk.forEach(function (id) { if (!metaMem[id]) metaMem[id] = { img: '', count: 0 }; });
-                if (--left === 0) { cacheSet('meta2', metaMem); done(metaMem); }
+                if (--left === 0) { cacheSet('meta3', metaMem); done(metaMem); }
             }, function () {
                 if (--left === 0) done(metaMem);
             });
@@ -645,7 +845,7 @@
     }
 
     function loadLogos(meta, done) {
-        if (!logoMem) logoMem = cacheGet('logos', CACHE_META * 7) || {};
+        if (!logoMem) logoMem = cacheGet('logos2', CACHE_META * 7) || {};
         var need = [];
         var want = function (id) { if (id && !logoMem[id] && need.indexOf(id) < 0) need.push(id); };
         STUDIOS.forEach(function (st) { want(studioChannel(st)); });
@@ -657,10 +857,10 @@
         new Lampa.Reguest().silent(ytUrl('channels', { part: 'snippet', id: chunk.join(','), maxResults: 50 }), function (json) {
             (json.items || []).forEach(function (c) {
                 var th = c.snippet.thumbnails || {};
-                logoMem[c.id] = (th.medium || th.high || th['default'] || {}).url || '';
+                logoMem[c.id] = (th.high || th.medium || th['default'] || {}).url || '';
             });
             chunk.forEach(function (id) { if (!logoMem[id]) logoMem[id] = ''; });
-            cacheSet('logos', logoMem);
+            cacheSet('logos2', logoMem);
             if (need.length > 50) loadLogos(meta, done);
             else done();
         }, function () { done(); });
@@ -670,19 +870,6 @@
         loadMeta(ids, function (meta) { loadLogos(meta, function () { done(meta); }); });
     }
 
-    /* Кругле лого студії; якщо картинки немає — короткий напис */
-    function badgeEl(st, cls) {
-        var el = $('<div class="' + cls + '"></div>').css('background', gradient(st.colors)).text(st.short || st.name.charAt(0));
-        var src = logo(studioChannel(st));
-        if (src) {
-            var img = $('<img>');
-            img.on('error', function () { img.remove(); });
-            img.attr('src', src);
-            el.append(img);
-        }
-        return el;
-    }
-
     function parseVideos(json) {
         return (json.items || []).map(function (v) {
             var s = v.snippet || {};
@@ -690,8 +877,9 @@
             return {
                 id: s.resourceId && s.resourceId.videoId,
                 title: decode(s.title || ''),
+                ts: s.publishedAt || '',
                 date: (s.publishedAt || '').slice(0, 10).split('-').reverse().join('.'),
-                img: (th.maxres || th.standard || th.high || th.medium || {}).url || ''
+                img: (th.standard || th.high || th.medium || {}).url || ''
             };
         }).filter(function (v) {
             return v.id && v.img && v.title !== 'Private video' && v.title !== 'Deleted video';
@@ -885,28 +1073,22 @@
 
     /* ------------------------------ картки ------------------------------ */
 
-    function tileEl(studio, col, onEnter) {
-        var count = col.items.length;
-        var label = col.kind === 'show' ? plural(count, 'шоу', 'шоу', 'шоу')
-            : col.kind === 'series' ? plural(count, 'серіал', 'серіали', 'серіалів')
-            : col.kind === 'cartoon' ? plural(count, 'мультфільм', 'мультфільми', 'мультфільмів')
-            : (count ? plural(count, 'фільм', 'фільми', 'фільмів') : 'Каталог фільмів');
-        var angle = { show: 135, series: 160, cartoon: 110, movie: 200 }[col.kind] || 135;
-        var el = $('<div class="ss-tile selector">' +
-            '<div class="ss-tile__ico">' + (ICONS[col.kind] || ICONS.show) + '</div>' +
-            '<div class="ss-tile__body"><div class="ss-tile__title">' + esc(col.title) + '</div>' +
-            '<div class="ss-tile__count">' + esc(label) + '</div></div></div>');
-        var shade = { show: 0, series: 0.18, cartoon: 0.32, movie: 0.46 }[col.kind] || 0;
-        el.css('background', 'linear-gradient(rgba(0,0,0,' + shade + '),rgba(0,0,0,' + shade + ')),' + gradient(studio.colors, angle));
-        var src = logo(studioChannel(studio));
-        if (src) {
-            var img = $('<img class="ss-tile__logo">');
-            img.on('error', function () { img.remove(); });
-            img.attr('src', src);
-            el.append(img);
-        }
-        el.on('hover:enter', onEnter);
-        return el;
+    function picture(src, cls, onError) {
+        var img = $('<img loading="lazy" alt="">');
+        if (cls) img.addClass(cls);
+        img.on('error', function () { img.remove(); if (onError) onError(); });
+        /* Замість відсутньої обкладинки YouTube віддає сіру заглушку 120x90 */
+        img.on('load', function () {
+            if (this.naturalWidth !== 120 || !/ytimg\.com/.test(this.src)) return;
+            if (/hqdefault/.test(this.src)) img.trigger('error');
+            else this.src = this.src.replace(/\/[a-z0-9]+\.jpg.*$/, '/hqdefault.jpg');
+        });
+        img.attr('src', src);
+        return img;
+    }
+
+    function button(title, icon, onEnter) {
+        return $('<div class="ss-btn selector">' + (icon || '') + '<span>' + esc(title) + '</span></div>').on('hover:enter', onEnter);
     }
 
     function wideCard(opt) {
@@ -915,38 +1097,12 @@
         el.find('.ss-card__title').text(opt.title);
         el.find('.ss-card__meta').text(opt.meta || '');
         var box = el.find('.ss-card__img');
-        if (opt.colors) box.css('background', gradient(opt.colors, 135));
-        if (opt.img) {
-            var img = $('<img>');
-            img.on('error', function () { img.remove(); box.append('<div class="ss-card__noimg">' + esc(opt.title) + '</div>'); });
-            img.attr('src', opt.img);
-            box.append(img);
-        } else {
-            box.append('<div class="ss-card__noimg">' + esc(opt.title) + '</div>');
-        }
-        if (opt.logo) {
-            var lg = $('<img class="ss-card__logo">');
-            lg.on('error', function () { lg.remove(); });
-            lg.attr('src', opt.logo);
-            el.find('.ss-card__foot').prepend(lg);
-        }
+        var noimg = function () { box.append('<div class="ss-card__noimg">' + esc(opt.title) + '</div>'); };
+        if (opt.img) box.append(picture(opt.img, '', noimg));
+        else noimg();
+        if (opt.logo) el.find('.ss-card__foot').prepend(picture(opt.logo, 'ss-card__logo'));
         if (opt.badge) box.append('<div class="ss-card__badge">' + esc(opt.badge) + '</div>');
         if (opt.onEnter) el.on('hover:enter', opt.onEnter);
-        return el;
-    }
-
-    function posterCard(card, method, fallbackTitle) {
-        var title = card ? (card.title || card.name) : fallbackTitle;
-        var year = card ? ((card.release_date || card.first_air_date || '') + '').slice(0, 4) : '';
-        var el = wideCard({
-            title: title,
-            meta: year + (card && card.vote_average ? '  ★ ' + parseFloat(card.vote_average).toFixed(1) : ''),
-            img: card ? tmdbImg(card.poster_path) : '',
-            onEnter: function () {
-                if (card) openCard(card, method);
-            }
-        });
-        el.addClass('ss-card--poster');
         return el;
     }
 
@@ -954,30 +1110,15 @@
         Lampa.Activity.push({ url: '', component: 'full', id: card.id, method: method, card: card, source: 'tmdb', studio_shows: true });
     }
 
-    function photoEl(comic, people, cls) {
-        var initials = comic.name.split(' ').map(function (w) { return w.charAt(0); }).join('');
-        var el = $('<div class="' + cls + '"><span>' + esc(initials) + '</span></div>');
-        var src = tmdbImg(people[comic.tmdb]) || logo(comic.channel);
-        if (src) {
-            var img = $('<img>');
-            img.on('error', function () { img.remove(); });
-            img.attr('src', src);
-            el.append(img);
-        }
-        return el;
-    }
-
-    function comicCard(comic, people) {
-        var el = $('<div class="ss-comic selector"><div class="ss-comic__name">' + esc(comic.name) + '</div><div class="ss-comic__role">' + esc(comic.role) + '</div></div>');
-        el.prepend(photoEl(comic, people, 'ss-comic__photo'));
-        el.on('hover:enter', function () {
-            Lampa.Activity.push({ url: '', title: comic.name, component: PLUGIN + '_comic', comic: comic.name, page: 1 });
-        });
-        return el;
-    }
-
-    function textChip(title, icon, onEnter) {
-        return $('<div class="ss-chip ss-chip--text selector">' + (icon || '') + '<span>' + esc(title) + '</span></div>').on('hover:enter', onEnter);
+    function posterCard(card, method, fallbackTitle) {
+        var year = card ? ((card.release_date || card.first_air_date || '') + '').slice(0, 4) : '';
+        return wideCard({
+            title: card ? (card.title || card.name) : fallbackTitle,
+            meta: year,
+            badge: card && card.vote_average ? scoreText(parseFloat(card.vote_average)) : '',
+            img: card ? tmdbImg(card.poster_path) : '',
+            onEnter: function () { if (card) openCard(card, method); }
+        }).addClass('ss-card--poster');
     }
 
     /* Картка серіалу / шоу (плейлист або сезони) */
@@ -987,16 +1128,73 @@
         var first = meta[ids[0]] || {};
         var total = 0;
         ids.forEach(function (id) { total += (meta[id] && meta[id].count) || 0; });
-        var badge = it.s ? plural(it.s.length, 'сезон', 'сезони', 'сезонів') : (total ? plural(total, 'відео', 'відео', 'відео') : '');
         return wideCard({
             title: it.t,
-            meta: (it.s && total ? plural(total, 'серія', 'серії', 'серій') + ' · ' : '') + (first.channelTitle || studio.name),
+            meta: first.channelTitle || studio.name,
             img: first.img,
             logo: logo(first.channel),
-            badge: badge,
-            colors: studio.colors,
+            badge: it.s ? plural(it.s.length, 'сезон', 'сезони', 'сезонів') : (total ? total + ' відео' : ''),
             onEnter: function () { openItem(it, studio); }
         }).on('hover:long', function () { if (it.tv) openYoutube(it, studio); });
+    }
+
+    function videoCard(videos, i, opt) {
+        var v = videos[i];
+        return wideCard({ title: v.title, meta: opt.meta || v.date, img: v.img, logo: opt.logo, badge: opt.badge, onEnter: function () { playVideo(videos, i); } });
+    }
+
+    function badgeEl(st) {
+        var el = $('<div class="ss-badge"></div>').text(st.short || st.name.charAt(0));
+        var src = logo(studioChannel(st));
+        if (src) el.append(picture(src));
+        return el;
+    }
+
+    function studioCard(st) {
+        return $('<div class="ss-studio selector"><div><div class="ss-studio__name">' + esc(st.name) + '</div><div class="ss-studio__tag">' + esc(st.tagline) + '</div></div></div>')
+            .prepend(badgeEl(st))
+            .on('hover:enter', function () {
+                Lampa.Activity.push({ url: '', title: st.name, component: PLUGIN + '_studio', studio: st.id, page: 1 });
+            });
+    }
+
+    function initials(name) {
+        return name.split(' ').map(function (w) { return w.charAt(0); }).join('');
+    }
+
+    function comicCard(comic, people) {
+        var el = $('<div class="ss-comic selector"><div class="ss-comic__photo"><span>' + esc(initials(comic.name)) + '</span></div>' +
+            '<div class="ss-comic__name">' + esc(comic.name) + '</div><div class="ss-comic__role">' + esc(comic.role) + '</div>' +
+            '<div class="ss-rate" data-ss-rate="' + comic.id + '">' + rateHtml(comic.id) + '</div></div>');
+        var src = tmdbImg(people[comic.tmdb]) || logo(comic.channel);
+        if (src) el.find('.ss-comic__photo').append(picture(src));
+        return el.on('hover:enter', function () { openComic(comic); }).on('hover:long', function () { openRate(comic); });
+    }
+
+    function openComic(comic) {
+        Lampa.Activity.push({ url: '', title: comic.name, component: PLUGIN + '_comic', comic: comic.name, page: 1 });
+    }
+
+    /* Афіша коміка: на головній — «Комік дня», на його сторінці — заголовок */
+    function comicHero(comic, people, label, buttons) {
+        var photo = tmdbImg(people[comic.tmdb], 'w500'), avatar = logo(comic.channel);
+        var el = $('<div class="ss-hero ss-hero--enter"><div class="ss-hero__photo"></div><div class="ss-hero__body">' +
+            (label ? '<div class="ss-hero__label">' + esc(label) + '</div>' : '') +
+            '<div class="ss-hero__name">' + esc(comic.name) + '</div><div class="ss-hero__role">' + esc(comic.role) + '</div>' +
+            '<div class="ss-score" data-ss-score="' + comic.id + '">' + scoreHtml(comic.id) + '</div><div class="ss-actions"></div></div></div>');
+        if (!photo) el.addClass('ss-hero--avatar');
+        var box = el.find('.ss-hero__photo');
+        var letters = function () { el.addClass('ss-hero--avatar'); box.append('<div class="ss-hero__initials">' + esc(initials(comic.name)) + '</div>'); };
+        if (photo || avatar) box.append(picture(photo || avatar, '', letters));
+        else letters();
+        buttons.forEach(function (b) { el.find('.ss-actions').append(b); });
+        return el;
+    }
+
+    function rateButton(comic, main) {
+        var b = button('Оцінити коміка', ICONS.star, function () { openRate(comic); });
+        b.find('span').attr('data-ss-vote', comic.id).text(myVotes()[comic.id] ? 'Змінити оцінку' : 'Оцінити коміка');
+        return main ? b.addClass('ss-btn--main') : b;
     }
 
     function openItem(it, studio) {
@@ -1032,7 +1230,7 @@
     }
 
     /* Умовна «студія» для відео поза каталогом */
-    var YT_STUDIO = { id: '', name: 'YouTube', short: 'YT', tagline: '', colors: ['#ff3b30', '#8b0000'], collections: [] };
+    var YT_STUDIO = { id: '', name: 'YouTube', short: 'YT', tagline: '', collections: [] };
 
     /* Кнопка YouTube на картці Lampa: серіали з каталогу — одразу до серій,
      * інші картки, відкриті з плагіна, — пошук по YouTube */
@@ -1040,7 +1238,7 @@
         if (e.type !== 'complite' || !e.data || !e.data.movie || !e.object) return;
         var movie = e.data.movie, isTv = e.object.method === 'tv' || !!movie.first_air_date, found = [];
         if (isTv) STUDIOS.forEach(function (st) {
-            st.collections.forEach(function (c) { c.items.forEach(function (it) { if (it.tv === movie.id) found.push({ title: it.t + ' · ' + st.name, it: it, st: st }); }); });
+            st.collections.forEach(function (c) { c.items.forEach(function (it) { if (it.tv === movie.id) found.push({ title: it.t + ', ' + st.name, it: it, st: st }); }); });
         });
         if (!found.length && !e.object.studio_shows) return;
 
@@ -1068,326 +1266,431 @@
         return STUDIOS[0];
     }
 
-    /* ------------------------- базовий компонент ------------------------- */
+    /* ------------------------- базова сторінка ------------------------- */
 
-    function bindController(ctx, scroll) {
-        Lampa.Controller.add('content', {
-            toggle: function () {
-                Lampa.Controller.collectionSet(scroll.render());
-                Lampa.Controller.collectionFocus(ctx.last || false, scroll.render());
-            },
-            left: function () {
-                if (Navigator.canmove('left')) Navigator.move('left');
-                else Lampa.Controller.toggle('menu');
-            },
-            right: function () { Navigator.move('right'); },
-            up: function () {
-                if (Navigator.canmove('up')) Navigator.move('up');
-                else Lampa.Controller.toggle('head');
-            },
-            down: function () { Navigator.move('down'); },
-            back: function () { Lampa.Activity.backward(); }
-        });
-        Lampa.Controller.toggle('content');
-    }
-
-    function refreshController(ctx, scroll) {
-        var a = Lampa.Activity.active();
-        if (a && a.activity === ctx.activity && Lampa.Controller.enabled().name === 'content') {
-            Lampa.Controller.collectionSet(scroll.render());
-            Lampa.Controller.collectionFocus(ctx.last || false, scroll.render()); // collectionSet скидає фокус
-        }
-    }
-
-    /* Горизонтальний ряд карток */
-    function makeLine(self, scroll, rowScrolls, title, parent) {
-        var line = $('<div class="ss-line">' + (title ? '<div class="ss-line__title">' + esc(title) + '</div>' : '') + '</div>');
-        var rs = new Lampa.Scroll({ horizontal: true, step: 300 });
-        rowScrolls.push(rs);
-        line.append(rs.render());
-        parent.append(line);
-        var bind = function (card) {
-            card.on('hover:focus', function () {
-                self.last = card[0];
-                rs.update(card, true);
-                scroll.update(line, true);
-            });
-            return card;
-        };
-        return {
-            el: line,
-            add: function (card) { rs.append(bind(card)); },
-            replace: function (old, card) { old.replaceWith(bind(card)); }
-        };
-    }
-
-    /* ======================= ГОЛОВНА СТОРІНКА ======================= */
-
-    function MainPage() {
-        var self = this;
-        var scroll = new Lampa.Scroll({ mask: true, over: true, step: 300 });
-        var html = $('<div></div>');
+    /* Дві зони керування: вкладки (якщо є) та вміст. Кожна тримає свій фокус. */
+    function basePage(self) {
+        var scroll = new Lampa.Scroll({ mask: true, over: true, step: 300, end_ratio: 2 });
+        var html = $('<div class="ss-root"></div>');
         var page = $('<div class="ss-page"></div>');
-        var rowScrolls = [];
-        this.last = null;
+        var rows = [];
+        self.last = null;
+        self.lastTab = null;
+        self.zone = 'body';
+        self.tabs = null;
+        self.scroll = scroll;
+        self.page = page;
+        self.html = html;
 
-        this.create = function () {
-            this.activity.loader(true);
-            scroll.minus();
+        self.mount = function () {
+            self.activity.loader(true);
+            if (self.tabs) html.append(self.tabs);
+            if (self.tabs) scroll.minus(self.tabs); else scroll.minus();
             html.append(scroll.render());
             scroll.append(page);
-
-            page.append('<div class="ss-hero"><div class="ss-hero__title">Студії гумору</div>' +
-                '<div class="ss-hero__sub">Коміки, шоу, серіали, мультфільми та фільми України в одному місці</div>' +
-                '<div class="ss-hero__chips"></div></div>');
-
-            var allIds = [];
-            STUDIOS.forEach(function (st) {
-                st.collections.forEach(function (c) {
-                    c.items.forEach(function (it) { allIds = allIds.concat(itemPlaylists(it)); });
-                });
-            });
-
-            loadAll(allIds, function (meta) {
-                loadLogos(comicChannels(), function () { loadPeople(function (people) {
-                    self.buildHero();
-                    var comics = self.line('Найпопулярніші коміки України', page);
-                    COMICS.forEach(function (c) { comics.add(comicCard(c, people)); });
-                    var top = self.line('Топ шоу', page);
-                    TOP_SHOWS.forEach(function (ref) {
-                        var r = resolveItem(ref);
-                        if (r) top.add(seriesCard(r.it, r.st, meta));
-                    });
-                    STUDIOS.forEach(function (st) { self.buildStudio(st, meta); });
-                    self.activity.loader(false);
-                    self.activity.toggle();
-                }); });
-            });
-
-            return this.render();
+            return html;
         };
 
-        /* Логотипи студій у шапці: OK переносить до блоку студії */
-        this.buildHero = function () {
-            var chips = page.find('.ss-hero__chips');
-            [textChip('Коміки України', ICONS.show.replace('#fff', 'currentColor'), function () {
-                Lampa.Activity.push({ url: '', title: 'Коміки України', component: PLUGIN + '_comics', page: 1 });
-            }), textChip('Пошук на YouTube', ICONS.search, askSearch)].forEach(function (chip) {
-                chip.on('hover:focus', function () { self.last = chip[0]; scroll.update(page.find('.ss-hero'), true); });
-                chips.append(chip);
-            });
-            STUDIOS.forEach(function (st) {
-                var chip = $('<div class="ss-chip selector"></div>').append(badgeEl(st, 'ss-chip__logo')).append($('<span></span>').text(st.name));
-                chip.on('hover:focus', function () {
-                    self.last = chip[0];
-                    scroll.update(page.find('.ss-hero'), true);
-                }).on('hover:enter', function () {
-                    var target = page.find('.ss-studio[data-id="' + st.id + '"] .selector')[0];
-                    if (target) Lampa.Controller.collectionFocus(target, scroll.render());
-                });
-                chips.append(chip);
+        self.ready = function () {
+            if (self.dead) return;
+            self.activity.loader(false);
+            self.activity.toggle();
+        };
+
+        /* Елемент, до якого можна дійти пультом; target — що саме прокрутити у видиму зону */
+        self.bind = function (el, target) {
+            return el.on('hover:focus', function () {
+                self.last = el[0];
+                self.zone = 'body';
+                scroll.update(target || el, true);
             });
         };
 
-        this.line = function (title, parent) { return makeLine(self, scroll, rowScrolls, title, parent); };
-
-        this.buildStudio = function (st, meta) {
-            var block = $('<div class="ss-studio" data-id="' + st.id + '"><div class="ss-studio__head">' +
-                '<div><div class="ss-studio__name">' + esc(st.name) + '</div><div class="ss-studio__tag">' + esc(st.tagline) + '</div></div>' +
-                '</div></div>');
-            block.find('.ss-studio__head').prepend(badgeEl(st, 'ss-studio__badge'));
-            page.append(block);
-
-            // 1) плитки підбірок
-            if (st.collections.length > 1 || st.collections[0].tmdb) {
-                var tiles = this.line('', block);
-                st.collections.forEach(function (col, i) {
-                    tiles.add(tileEl(st, col, function () {
-                        Lampa.Activity.push({ url: '', title: st.name + ' — ' + col.title, component: PLUGIN + '_collection', studio: st.id, col: i, page: 1 });
-                    }));
+        self.line = function (parent, title, src) {
+            var line = $('<div class="ss-line"><div class="ss-line__head"><div class="ss-line__title">' + esc(title) + '</div></div></div>');
+            if (src) line.find('.ss-line__head').prepend(picture(src, 'ss-line__logo'));
+            var rs = new Lampa.Scroll({ horizontal: true, step: 300 });
+            rows.push(rs);
+            line.append(rs.render());
+            parent.append(line);
+            var bind = function (card) {
+                return card.on('hover:focus', function () {
+                    self.last = card[0];
+                    self.zone = 'body';
+                    rs.update(card, true);
+                    scroll.update(line, true);
                 });
-            }
-
-            // 2) ряди підбірок з картками (серіали, шоу, мультфільми)
-            st.collections.forEach(function (col) {
-                if (!col.items.length) return;
-                var row = self.line(col.title, block);
-                col.items.forEach(function (it) {
-                    if (it.q) {
-                        var ph = posterCard(null, it.m, it.t);
-                        row.add(ph);
-                        tmdbSearch(it, function (card) {
-                            if (!card) return;
-                            row.replace(ph, posterCard(card, it.m));
-                            refreshController(self, scroll);
-                        });
-                    } else {
-                        row.add(seriesCard(it, st, meta));
-                    }
-                });
-            });
-
-            // 3) новинки студії
-            if (st.news) {
-                var news = this.line('Нові відео', block);
-                news.el.hide();
-                var render = function (videos) {
-                    if (!videos.length) return news.el.remove();
-                    videos.forEach(function (v, i) {
-                        news.add(wideCard({ title: v.title, meta: v.date, img: v.img, logo: logo(studioChannel(st)), colors: st.colors, onEnter: function () { playVideo(videos, i); } }));
-                    });
-                    news.el.show();
-                    refreshController(self, scroll);
-                };
-                var c = cacheGet('new2_' + st.id, CACHE_NEW);
-                if (c) render(c);
-                else fetchPlaylist(new Lampa.Reguest(), st.news, '', 50, function (v) { v = v.slice(0, 15); cacheSet('new2_' + st.id, v); render(v); }, function () { news.el.remove(); });
-            }
+            };
+            return {
+                el: line,
+                add: function (card) { rs.append(bind(card)); },
+                replace: function (old, card) { old.replaceWith(bind(card)); }
+            };
         };
 
-        this.start = function () { bindController(self, scroll); };
-        this.pause = function () {};
-        this.stop = function () {};
-        this.render = function () { return html; };
-        this.destroy = function () {
-            rowScrolls.forEach(function (r) { r.destroy(); });
+        self.focusZone = function (zone) {
+            if (zone === 'tabs' && !self.tabs) zone = 'body';
+            if (zone === 'body' && !page.find('.selector').length && self.tabs) zone = 'tabs';
+            self.zone = zone;
+            var box = zone === 'tabs' ? self.tabs : scroll.render();
+            var target = zone === 'tabs' ? self.tabs.find('.ss-tab--on')[0] : self.last;
+            Lampa.Controller.collectionSet(box);
+            Lampa.Controller.collectionFocus(target || false, box);
+        };
+
+        /* Коли прямо над чи під елементом порожньо: перейти до сусіднього ряду */
+        self.jump = function (dir) {
+            var blocks = page.find('.ss-hero,.ss-line,.ss-tools,.ss-grid').filter(function () { return $(this).is(':visible') && $(this).find('.selector').length; });
+            var i = blocks.index($(self.last).closest('.ss-hero,.ss-line,.ss-tools,.ss-grid'));
+            var next = i < 0 ? null : blocks[i + dir];
+            if (!next || i + dir < 0) return false;
+            Lampa.Controller.collectionFocus($(next).find('.selector')[0], scroll.render());
+            return true;
+        };
+
+        /* Після зміни вмісту: оновити список елементів, не гублячи фокус */
+        self.refresh = function () {
+            if (self.dead) return;
+            var a = Lampa.Activity.active();
+            if (a && a.activity === self.activity && Lampa.Controller.enabled().name === 'content') self.focusZone(self.zone);
+        };
+
+        self.start = function () {
+            Lampa.Controller.add('content', {
+                toggle: function () { self.focusZone(self.zone); },
+                left: function () {
+                    if (Navigator.canmove('left')) Navigator.move('left');
+                    else Lampa.Controller.toggle('menu');
+                },
+                right: function () { if (Navigator.canmove('right')) Navigator.move('right'); },
+                up: function () {
+                    if (Navigator.canmove('up')) Navigator.move('up');
+                    else if (self.zone === 'body' && self.jump(-1)) return;
+                    else if (self.zone === 'body' && self.tabs) self.focusZone('tabs');
+                    else Lampa.Controller.toggle('head');
+                },
+                down: function () {
+                    if (self.zone === 'tabs') self.focusZone('body');
+                    else if (Navigator.canmove('down')) Navigator.move('down');
+                    else self.jump(1);
+                },
+                back: function () { Lampa.Activity.backward(); }
+            });
+            Lampa.Controller.toggle('content');
+            paintRatings();
+        };
+        self.pause = function () {};
+        self.stop = function () {};
+        self.render = function () { return html; };
+        self.destroy = function () {
+            self.dead = true;
+            if (self.net) self.net.clear();
+            rows.forEach(function (r) { r.destroy(); });
             scroll.destroy();
             html.remove();
         };
     }
 
-    /* ==================== ПІДБІРКА (усі серіали / шоу / фільми) ==================== */
+    /* Ряд карток підбірки: плейлисти, серіали та фільми з каталогу */
+    function fillLine(self, line, list, meta) {
+        list.forEach(function (x) {
+            if (!x.it.q) return line.add(seriesCard(x.it, x.st, meta));
+            var ph = posterCard(null, x.it.m, x.it.t);
+            line.add(ph);
+            tmdbSearch(x.it, function (card) {
+                if (!card || self.dead) return;
+                line.replace(ph, posterCard(card, x.it.m));
+                self.refresh();
+            });
+        });
+    }
 
-    function CollectionPage(object) {
-        var self = this;
-        var st = findStudio(object.studio);
-        var col = st.collections[object.col] || st.collections[0];
-        var scroll = new Lampa.Scroll({ mask: true, over: true, step: 300 });
-        var html = $('<div></div>');
-        var grid = $('<div class="ss-grid"></div>');
-        var shown = {}; // щоб фільм не показувався двічі
-        this.last = null;
+    /* Усі елементи каталогу певного виду */
+    function pick(test) {
+        var out = [];
+        STUDIOS.forEach(function (st) {
+            st.collections.forEach(function (col) {
+                col.items.forEach(function (it) { if (test(it, col, st)) out.push({ it: it, st: st, col: col }); });
+            });
+        });
+        return out;
+    }
 
-        function add(card) {
-            card.on('hover:focus', function () { self.last = card[0]; scroll.update(card, true); });
-            grid.append(card);
+    function genreOf(x) { return x.it.g || x.col.genre || 'comedy'; }
+
+    /* Нові відео студії */
+    function loadNews(st, done) {
+        var c = cacheGet('new3_' + st.id, CACHE_NEW);
+        if (c) return done(c);
+        fetchPlaylist(new Lampa.Reguest(), st.news, '', 50, function (v) {
+            v = v.slice(0, 15);
+            cacheSet('new3_' + st.id, v);
+            done(v);
+        }, function () { done([]); });
+    }
+
+    /* Фільми студії з каталогу TMDB */
+    function companyLine(self, parent, st, t, skip) {
+        var line = self.line(parent, 'Фільми: ' + st.name, logo(studioChannel(st)));
+        line.el.hide();
+        companyIds(t.company, function (ids) {
+            if (!ids || self.dead) return line.el.remove();
+            new Lampa.Reguest().silent(tmdbUrl(companyDiscoverUrl(ids, t)), function (json) {
+                var list = (json.results || []).filter(function (c) { return c.poster_path && !(skip && skip.indexOf(c.title || c.name) > -1); });
+                if (!list.length || self.dead) return line.el.remove();
+                list.forEach(function (card) { line.add(posterCard(card, t.method)); });
+                line.el.show();
+                self.refresh();
+            }, function () { line.el.remove(); });
+        });
+    }
+
+    /* ======================= ГОЛОВНА: ВКЛАДКИ ======================= */
+
+    var TABS = [['home', 'Головна'], ['comics', 'Коміки'], ['shows', 'Шоу'], ['series', 'Серіали'], ['movies', 'Фільми'], ['cartoons', 'Мультфільми'], ['studios', 'Студії']];
+
+    function MainPage(object) {
+        var self = this, panes = {}, meta = {}, people = {};
+        basePage(self);
+        self.tabs = $('<div class="ss-tabs"></div>');
+
+        function addTab(title, onEnter) {
+            var el = $('<div class="ss-tab selector"></div>').text(title);
+            el.on('hover:focus', function () { self.zone = 'tabs'; }).on('hover:enter', onEnter);
+            self.tabs.append(el);
+            return el;
         }
+        TABS.forEach(function (t) { addTab(t[1], function () { self.open(t[0]); self.zone = 'tabs'; self.refresh(); }).attr('data-tab', t[0]); });
+        addTab('Пошук на YouTube', askSearch);
 
         this.create = function () {
-            this.activity.loader(true);
-            scroll.minus();
-            html.append(scroll.render());
-            scroll.append(grid);
-
-            var head = $('<div class="ss-grid__head"><div><div class="ss-grid__title"></div><div class="ss-grid__sub"></div></div></div>');
-            head.find('.ss-grid__title').text(col.title + ' · ' + st.name);
-            head.find('.ss-grid__sub').text(st.tagline);
-            grid.append(head);
-
-            var ids = [];
-            col.items.forEach(function (it) { ids = ids.concat(itemPlaylists(it)); });
-
-            loadAll(ids, function (meta) {
-                head.prepend(badgeEl(st, 'ss-studio__badge'));
-                col.items.forEach(function (it) {
-                    if (it.q) {
-                        var ph = posterCard(null, it.m, it.t);
-                        add(ph);
-                        tmdbSearch(it, function (card) {
-                            if (!card) return;
-                            if (shown[card.id]) shown[card.id].remove();
-                            var real = posterCard(card, it.m);
-                            shown[card.id] = real;
-                            real.on('hover:focus', function () { self.last = real[0]; scroll.update(real, true); });
-                            ph.replaceWith(real);
-                            refreshController(self, scroll);
-                        });
-                    } else {
-                        add(seriesCard(it, st, meta));
-                    }
-                });
-
-                if (col.tmdb) self.loadTmdb(col.tmdb);
-
-                self.activity.loader(false);
-                self.activity.toggle();
-            });
-
-            return this.render();
-        };
-
-        this.loadTmdb = function (t) {
-            companyIds(t.company, function (ids) {
-                if (!ids) return;
-                new Lampa.Reguest().silent(tmdbUrl(companyDiscoverUrl(ids, t)), function (json) {
-                    var list = json.results || [];
-                    if (!list.length) return;
-                    grid.append('<div class="ss-grid__section">З каталогу</div>');
-                    list.forEach(function (card) {
-                        if (shown[card.id]) return;
-                        add(shown[card.id] = posterCard(card, t.method));
+            var html = self.mount(), ids = [];
+            pick(function () { return true; }).forEach(function (x) { ids = ids.concat(itemPlaylists(x.it)); });
+            loadAll(ids, function (m) {
+                meta = m;
+                loadLogos(comicChannels(), function () {
+                    loadPeople(function (p) {
+                        if (self.dead) return;
+                        people = p;
+                        self.open(object.tab || 'home');
+                        self.ready();
+                        loadRatings();
                     });
-                    refreshController(self, scroll);
                 });
             });
+            return html;
         };
 
-        this.start = function () { bindController(self, scroll); };
-        this.pause = function () {};
-        this.stop = function () {};
-        this.render = function () { return html; };
-        this.destroy = function () { scroll.destroy(); html.remove(); };
+        this.open = function (id) {
+            var old = panes[self.tab];
+            if (old) { old.last = self.last; old.el.detach(); }
+            self.tab = object.tab = id; // повернення назад відкриє ту саму вкладку
+            self.tabs.find('.ss-tab').each(function () { $(this).toggleClass('ss-tab--on', this.getAttribute('data-tab') === id); });
+            var isNew = !panes[id];
+            if (isNew) panes[id] = { el: $('<div class="ss-pane"></div>'), last: null };
+            self.last = panes[id].last;
+            self.page.append(panes[id].el);
+            if (isNew) BUILD[id](panes[id].el);
+            self.scroll.reset();
+            if (self.last) self.scroll.immediate($(self.last), true);
+        };
+
+        var BUILD = {
+            home: function (pane) {
+                var withPhoto = COMICS.filter(function (c) { return people[c.tmdb]; });
+                var star = withPhoto[Math.floor(Date.now() / 86400000) % (withPhoto.length || 1)] || COMICS[0];
+                var hero = comicHero(star, people, 'Комік дня', [
+                    button('Шоу та фільми', ICONS.open, function () { openComic(star); }).addClass('ss-btn--main'),
+                    rateButton(star)
+                ]);
+                hero.find('.selector').each(function () { self.bind($(this), hero); });
+                pane.append(hero);
+
+                var comics = self.line(pane, 'Популярні коміки');
+                COMICS.forEach(function (c) { comics.add(comicCard(c, people)); });
+
+                fillLine(self, self.line(pane, 'Топ шоу'), TOP_SHOWS.map(resolveItem).filter(Boolean), meta);
+
+                var series = pick(function (it, col) { return col.kind === 'series'; });
+                fillLine(self, self.line(pane, 'Комедійні серіали'), series.filter(function (x) { return genreOf(x) === 'comedy'; }).slice(0, 16), meta);
+
+                var news = self.line(pane, 'Нові відео');
+                news.el.hide();
+                var from = ['kvartal', 'diesel', 'mama', 'standup'].map(findStudio), left = from.length, all = [];
+                from.forEach(function (st) {
+                    loadNews(st, function (v) {
+                        v.forEach(function (x) { all.push({ v: x, st: st }); });
+                        if (--left || self.dead) return;
+                        if (!all.length) return news.el.remove();
+                        all.sort(function (a, b) { return (b.v.ts || '') < (a.v.ts || '') ? -1 : 1; });
+                        all = all.slice(0, 20);
+                        var videos = all.map(function (x) { return x.v; });
+                        all.forEach(function (x, i) { news.add(videoCard(videos, i, { logo: logo(studioChannel(x.st)) })); });
+                        news.el.show();
+                        self.refresh();
+                    });
+                });
+            },
+
+            comics: function (pane) {
+                var tools = $('<div class="ss-tools"></div>'), grid = $('<div class="ss-grid"></div>');
+                var cards = COMICS.map(function (c) { return { c: c, el: self.bind(comicCard(c, people)) }; });
+                var modes = [
+                    ['За популярністю', function () { return cards; }],
+                    ['За оцінкою глядачів', function () {
+                        return cards.map(function (x, i) { return { x: x, i: i, w: rateWeight(x.c.id) }; })
+                            .sort(function (a, b) { return b.w - a.w || a.i - b.i; }).map(function (y) { return y.x; });
+                    }]
+                ].map(function (m) {
+                    var b = button(m[0], '', function () {
+                        loadRatings(function () {
+                            modes.forEach(function (o) { o.toggleClass('ss-btn--on', o === b); });
+                            m[1]().forEach(function (x) { grid.append(x.el); });
+                            self.refresh();
+                        });
+                    });
+                    tools.append(self.bind(b, tools));
+                    return b;
+                });
+                modes[0].addClass('ss-btn--on');
+                cards.forEach(function (x) { grid.append(x.el); });
+                pane.append(tools).append(grid);
+            },
+
+            shows: function (pane) {
+                STUDIOS.forEach(function (st) {
+                    var list = pick(function (it, col, s) { return s === st && col.kind === 'show'; });
+                    if (list.length) fillLine(self, self.line(pane, st.name, logo(studioChannel(st))), list, meta);
+                });
+            },
+
+            series: function (pane) {
+                var tools = $('<div class="ss-tools"></div>'), grid = $('<div class="ss-grid"></div>');
+                var all = pick(function (it, col) { return col.kind === 'series'; });
+                var chips = [['comedy', 'Комедії'], ['drama', 'Драми та мелодрами'], ['detective', 'Детективи'], ['world', 'Світові хіти']].map(function (g) {
+                    var b = button(g[1], '', function () { show(g[0]); self.refresh(); });
+                    b.genre = g[0];
+                    tools.append(self.bind(b, tools));
+                    return b;
+                });
+                function show(genre) {
+                    chips.forEach(function (b) { b.toggleClass('ss-btn--on', b.genre === genre); });
+                    grid.empty();
+                    var add = function (card) { grid.append(self.bind(card)); return card; };
+                    all.filter(function (x) { return genreOf(x) === genre; }).forEach(function (x) {
+                        if (!x.it.q) return add(seriesCard(x.it, x.st, meta));
+                        var ph = add(posterCard(null, x.it.m, x.it.t).addClass('ss-card--catalog'));
+                        tmdbSearch(x.it, function (card) {
+                            if (!card || self.dead || !$.contains(grid[0], ph[0])) return;
+                            ph.replaceWith(self.bind(posterCard(card, x.it.m)));
+                            self.refresh();
+                        });
+                    });
+                }
+                pane.append(tools).append(grid);
+                show('comedy');
+            },
+
+            movies: function (pane) {
+                fillLine(self, self.line(pane, 'Повнометражні на YouTube'), pick(function (it, col) { return col.kind === 'movie' && !it.q; }), meta);
+                var kv = pick(function (it, col, st) { return col.kind === 'movie' && it.q; });
+                fillLine(self, self.line(pane, 'Кінокомедії Кварталу 95'), kv, meta);
+                STUDIOS.forEach(function (st) {
+                    st.collections.forEach(function (col) { if (col.tmdb && col.kind === 'movie') companyLine(self, pane, st, col.tmdb, col.items.map(function (it) { return it.t; })); });
+                });
+            },
+
+            cartoons: function (pane) {
+                STUDIOS.forEach(function (st) {
+                    var list = pick(function (it, col, s) { return s === st && col.kind === 'cartoon'; });
+                    if (list.length) fillLine(self, self.line(pane, st.name, logo(studioChannel(st))), list, meta);
+                });
+            },
+
+            studios: function (pane) {
+                var grid = $('<div class="ss-grid"></div>');
+                STUDIOS.forEach(function (st) { if (st.news) grid.append(self.bind(studioCard(st))); });
+                pane.append(grid);
+            }
+        };
+    }
+
+    function headEl(title, sub, badge) {
+        var head = $('<div class="ss-head"><div style="min-width:0"><div class="ss-head__title"></div><div class="ss-head__sub"></div></div></div>');
+        head.find('.ss-head__title').text(title);
+        head.find('.ss-head__sub').text(sub || '');
+        if (badge) head.prepend(badge);
+        return head;
+    }
+
+    /* ==================== СТУДІЯ ==================== */
+
+    function StudioPage(object) {
+        var self = this, st = findStudio(object.studio);
+        basePage(self);
+
+        this.create = function () {
+            var html = self.mount(), ids = [];
+            pick(function (it, col, s) { return s === st; }).forEach(function (x) { ids = ids.concat(itemPlaylists(x.it)); });
+            loadAll(ids, function (meta) {
+                if (self.dead) return;
+                self.page.append(headEl(st.name, st.tagline, badgeEl(st)));
+                var news = self.line(self.page, 'Нові відео');
+                news.el.hide();
+                loadNews(st, function (videos) {
+                    if (self.dead) return;
+                    if (!videos.length) return news.el.remove();
+                    videos.forEach(function (v, i) { news.add(videoCard(videos, i, {})); });
+                    news.el.show();
+                    self.refresh();
+                });
+                st.collections.forEach(function (col) {
+                    if (col.items.length) fillLine(self, self.line(self.page, col.title), col.items.map(function (it) { return { it: it, st: st, col: col }; }), meta);
+                    if (col.tmdb) companyLine(self, self.page, st, col.tmdb, col.items.map(function (it) { return it.t; }));
+                });
+                self.ready();
+            });
+            return html;
+        };
     }
 
     /* ==================== УСІ ВИПУСКИ / СЕРІЇ ==================== */
 
     function VideoList(object) {
-        var self = this;
-        var st = findStudio(object.studio);
-        var net = new Lampa.Reguest();
-        var scroll = new Lampa.Scroll({ mask: true, over: true, step: 300, end_ratio: 2 });
-        var html = $('<div></div>');
+        var self = this, st = findStudio(object.studio);
         var grid = $('<div class="ss-grid"></div>');
-        var token = '', loading = false, finished = false, number = 0, all = [];
-        this.last = null;
+        var token = '', loading = false, finished = false, all = [];
+        basePage(self);
+        self.net = new Lampa.Reguest();
 
         this.create = function () {
-            this.activity.loader(true);
-            scroll.minus();
-            html.append(scroll.render());
-            scroll.append(grid);
-            var head = $('<div class="ss-grid__head"><div><div class="ss-grid__title">' + esc(object.title || '') + '</div>' +
-                '<div class="ss-grid__sub">' + esc(object.channel_title || st.name) + '</div></div></div>');
-            grid.append(head);
+            var html = self.mount();
+            var head = headEl(object.title || '', object.channel_title || st.name);
+            self.page.append(head).append(grid);
             var ch = object.channel;
             loadLogos(ch ? { x: { channel: ch } } : {}, function () {
-                head.prepend(badgeEl(ch ? { name: object.channel_title, colors: st.colors, news: 'UU' + ch.slice(2) } : st, 'ss-studio__badge'));
+                head.prepend(badgeEl(ch ? { name: object.channel_title || 'YouTube', news: 'UU' + ch.slice(2) } : st));
             });
-            scroll.onEnd = function () { self.next(); };
-            this.next(true);
-            return this.render();
+            self.scroll.onEnd = function () { self.next(); };
+            self.next(true);
+            return html;
         };
 
         this.next = function (first) {
             if (loading || finished) return;
             loading = true;
-            fetchPlaylist(net, object.playlist, token, 50, function (videos, next) {
+            fetchPlaylist(self.net, object.playlist, token, 50, function (videos, next) {
+                if (self.dead) return;
                 loading = false;
                 token = next;
                 if (!next) finished = true;
-                if (first && !videos.length) return self.empty('Немає відео');
                 videos.forEach(function (v) {
-                    number++;
-                    var pos = all.length;
                     all.push(v);
-                    var card = wideCard({ title: v.title, meta: v.date, img: v.img, badge: '#' + number, colors: st.colors, onEnter: function () { playVideo(all, pos); } });
-                    card.on('hover:focus', function () { self.last = card[0]; scroll.update(card, true); });
-                    grid.append(card);
+                    grid.append(self.bind(videoCard(all, all.length - 1, { badge: v.duration ? clock(v.duration) : '' })));
                 });
-                if (first) {
-                    self.activity.loader(false);
-                    self.activity.toggle();
-                } else refreshController(self, scroll);
+                if (!videos.length && next) return self.next(first); // на сторінці були лише Shorts
+                if (first && !all.length) return self.empty('У цьому плейлисті немає відео');
+                if (first) self.ready(); else self.refresh();
             }, function (err) {
                 loading = false;
                 if (first) self.empty(err);
@@ -1396,53 +1699,10 @@
 
         this.empty = function (text) {
             var empty = new Lampa.Empty({ descr: text });
-            html.empty().append(empty.render());
+            self.html.empty().append(empty.render());
             this.start = empty.start;
-            this.activity.loader(false);
-            this.activity.toggle();
+            self.ready();
         };
-
-        this.start = function () { bindController(self, scroll); };
-        this.pause = function () {};
-        this.stop = function () {};
-        this.render = function () { return html; };
-        this.destroy = function () { net.clear(); scroll.destroy(); html.remove(); };
-    }
-
-    /* ==================== УСІ КОМІКИ ==================== */
-
-    function ComicsPage() {
-        var self = this;
-        var scroll = new Lampa.Scroll({ mask: true, over: true, step: 300 });
-        var html = $('<div></div>');
-        var grid = $('<div class="ss-grid"><div class="ss-grid__head"><div><div class="ss-grid__title">Найпопулярніші коміки України</div>' +
-            '<div class="ss-grid__sub">Їхні шоу, фільми та серіали</div></div></div></div>');
-        this.last = null;
-
-        this.create = function () {
-            this.activity.loader(true);
-            scroll.minus();
-            html.append(scroll.render());
-            scroll.append(grid);
-            loadLogos(comicChannels(), function () {
-                loadPeople(function (people) {
-                    COMICS.forEach(function (c) {
-                        var card = comicCard(c, people);
-                        card.on('hover:focus', function () { self.last = card[0]; scroll.update(card, true); });
-                        grid.append(card);
-                    });
-                    self.activity.loader(false);
-                    self.activity.toggle();
-                });
-            });
-            return this.render();
-        };
-
-        this.start = function () { bindController(self, scroll); };
-        this.pause = function () {};
-        this.stop = function () {};
-        this.render = function () { return html; };
-        this.destroy = function () { scroll.destroy(); html.remove(); };
     }
 
     /* ==================== СТОРІНКА КОМІКА ==================== */
@@ -1450,62 +1710,39 @@
     function ComicPage(object) {
         var self = this;
         var comic = COMICS.filter(function (c) { return c.name === object.comic; })[0] || COMICS[0];
-        var scroll = new Lampa.Scroll({ mask: true, over: true, step: 300 });
-        var html = $('<div></div>');
-        var page = $('<div class="ss-page"></div>');
-        var rowScrolls = [];
-        this.last = null;
+        basePage(self);
 
         this.create = function () {
-            this.activity.loader(true);
-            scroll.minus();
-            html.append(scroll.render());
-            scroll.append(page);
-
-            var shows = comic.shows.map(resolveItem).filter(function (r) { return r; });
+            var html = self.mount();
+            var shows = comic.shows.map(resolveItem).filter(Boolean);
             var ids = [];
             shows.forEach(function (r) { ids = ids.concat(itemPlaylists(r.it)); });
 
             loadAll(ids, function (meta) {
-                loadPeople(function (people) {
-                    loadCredits(comic, function (credits) {
-                        var head = $('<div class="ss-person"><div><div class="ss-person__name">' + esc(comic.name) + '</div>' +
-                            '<div class="ss-person__role">' + esc(comic.role) + '</div><div class="ss-person__chips"></div></div></div>');
-                        head.prepend(photoEl(comic, people, 'ss-person__photo'));
-                        page.append(head);
+                loadLogos(comicChannels(), function () {
+                    loadPeople(function (people) {
+                        loadCredits(comic, function (credits) {
+                            if (self.dead) return;
+                            var buttons = [rateButton(comic, true)];
+                            if (comic.channel) buttons.push(button('Канал на YouTube', ICONS.youtube, function () { openChannel(comic.channel, comic.name); }));
+                            buttons.push(button('Усі відео', ICONS.search, function () { openSearch(comic.name); }));
+                            var hero = comicHero(comic, people, '', buttons);
+                            buttons.forEach(function (b) { self.bind(b, hero); });
+                            self.page.append(hero);
 
-                        var chips = [textChip('Знайти всі відео на YouTube', ICONS.search, function () { openSearch(comic.name); })];
-                        if (comic.channel) chips.unshift(textChip('Власний канал', ICONS.youtube, function () { openChannel(comic.channel, comic.name); }));
-                        chips.forEach(function (chip) {
-                            chip.on('hover:focus', function () { self.last = chip[0]; scroll.update(head, true); });
-                            head.find('.ss-person__chips').append(chip);
+                            if (shows.length) fillLine(self, self.line(self.page, 'Шоу та серіали на YouTube'), shows, meta);
+                            [['movie', 'Фільми', 'movie'], ['tv', 'Серіали', 'tv'], ['show', 'Участь у телешоу', 'tv']].forEach(function (g) {
+                                if (!credits[g[0]].length) return;
+                                var line = self.line(self.page, g[1]);
+                                credits[g[0]].forEach(function (card) { line.add(posterCard(card, g[2])); });
+                            });
+                            self.ready();
+                            loadRatings();
                         });
-
-                        if (shows.length) {
-                            var row = makeLine(self, scroll, rowScrolls, 'Шоу та серіали на YouTube', page);
-                            shows.forEach(function (r) { row.add(seriesCard(r.it, r.st, meta)); });
-                        }
-                        [['movie', 'Фільми', 'movie'], ['tv', 'Серіали', 'tv'], ['show', 'Участь у телешоу', 'tv']].forEach(function (g) {
-                            if (!credits[g[0]].length) return;
-                            var line = makeLine(self, scroll, rowScrolls, g[1], page);
-                            credits[g[0]].forEach(function (card) { line.add(posterCard(card, g[2])); });
-                        });
-                        self.activity.loader(false);
-                        self.activity.toggle();
                     });
                 });
             });
-            return this.render();
-        };
-
-        this.start = function () { bindController(self, scroll); };
-        this.pause = function () {};
-        this.stop = function () {};
-        this.render = function () { return html; };
-        this.destroy = function () {
-            rowScrolls.forEach(function (r) { r.destroy(); });
-            scroll.destroy();
-            html.remove();
+            return html;
         };
     }
 
@@ -1524,56 +1761,32 @@
     function SearchPage(object) {
         var self = this;
         var kind = KINDS.filter(function (k) { return k.id === object.kind; })[0] || KINDS[0];
-        var net = new Lampa.Reguest();
-        var scroll = new Lampa.Scroll({ mask: true, over: true, step: 300 });
-        var html = $('<div></div>');
-        var page = $('<div class="ss-page"></div>');
-        var rowScrolls = [], all = [], grid = null, more = null, loading = false;
-        this.last = null;
+        var all = [], grid = null, more = null, loading = false;
+        basePage(self);
+        self.net = new Lampa.Reguest();
 
         this.create = function () {
-            this.activity.loader(true);
-            scroll.minus();
-            html.append(scroll.render());
-            scroll.append(page);
-
-            var head = $('<div class="ss-person"><div><div class="ss-person__name">' + esc(object.query) + '</div>' +
-                '<div class="ss-person__role">Результати з усього YouTube</div><div class="ss-person__chips"></div></div></div>');
+            var html = self.mount();
+            var tools = $('<div class="ss-tools"></div>');
             KINDS.forEach(function (k) {
-                var chip = textChip(k.title, '', function () {
-                    if (k.id !== kind.id) Lampa.Activity.replace({ kind: k.id });
-                });
-                if (k.id === kind.id) chip.addClass('ss-chip--on');
-                focus(chip, head);
-                head.find('.ss-person__chips').append(chip);
+                var b = button(k.title, '', function () { if (k.id !== kind.id) Lampa.Activity.replace({ kind: k.id }); });
+                tools.append(self.bind(b.toggleClass('ss-btn--on', k.id === kind.id), tools));
             });
-            var again = textChip('Новий пошук', ICONS.search, askSearch);
-            focus(again, head);
-            head.find('.ss-person__chips').append(again);
-            page.append(head);
+            tools.append(self.bind(button('Новий пошук', ICONS.search, askSearch), tools));
+            self.page.append(headEl(object.query, 'Результати з усього YouTube')).append(tools);
 
-            self.catalog(function () {
-                self.load('', function () {
-                    self.activity.loader(false);
-                    self.activity.toggle();
-                });
-            });
-            return this.render();
+            self.catalog(function () { self.load('', self.ready); });
+            return html;
         };
-
-        function focus(el, target) {
-            el.on('hover:focus', function () { self.last = el[0]; scroll.update(target || el, true); });
-            return el;
-        }
 
         /* Те саме з каталогу Lampa: фільм або серіал відкриється карткою */
         this.catalog = function (done) {
-            net.silent(tmdbUrl('search/multi?query=' + encodeURIComponent(object.query)), function (json) {
+            self.net.silent(tmdbUrl('search/multi?query=' + encodeURIComponent(object.query)), function (json) {
                 var list = (json.results || []).filter(function (r) {
                     return r.poster_path && (r.media_type === 'movie' && kind.id !== 'series' || r.media_type === 'tv' && kind.id !== 'movie');
                 }).slice(0, 12);
                 if (list.length) {
-                    var line = makeLine(self, scroll, rowScrolls, 'Є в Lampa', page);
+                    var line = self.line(self.page, 'Є в Lampa');
                     list.forEach(function (r) { line.add(posterCard(r, r.media_type)); });
                 }
                 done();
@@ -1583,83 +1796,67 @@
         this.load = function (token, done) {
             if (loading) return;
             loading = true;
-            searchYoutube(net, object.query, kind, token, function (res) {
+            searchYoutube(self.net, object.query, kind, token, function (res) {
                 var meta = {};
                 res.channels.concat(res.playlists, res.videos).forEach(function (v) { if (v.channel) meta[v.channel] = { channel: v.channel }; });
                 loadLogos(meta, function () {
                     loading = false;
+                    if (self.dead) return;
                     self.show(res);
                     done();
                 });
             }, function (err) {
                 loading = false;
                 if (more) { more.find('span').text('Показати ще'); Lampa.Noty.show(err); }
-                else page.append($('<div class="ss-note"></div>').text(err));
+                else self.page.append($('<div class="ss-note"></div>').text(err));
                 done();
             });
         };
 
         this.show = function (res) {
+            var added = null, again = !!grid;
             if (more) { more.remove(); more = null; }
-            var firstNew = null;
 
             if (!grid) {
                 if (res.channels.length) {
-                    var ch = makeLine(self, scroll, rowScrolls, 'Канали', page);
+                    var ch = self.line(self.page, 'Канали');
                     res.channels.forEach(function (c) {
-                        ch.add(wideCard({ title: c.title, meta: 'Канал YouTube', img: c.img, colors: YT_STUDIO.colors, onEnter: function () { openChannel(c.id, c.title); } }));
+                        ch.add(wideCard({ title: c.title, meta: 'Канал YouTube', img: c.img, onEnter: function () { openChannel(c.id, c.title); } }));
                     });
                 }
                 if (res.playlists.length) {
-                    var pl = makeLine(self, scroll, rowScrolls, 'Серіали та добірки', page);
+                    var pl = self.line(self.page, 'Серіали та добірки');
                     res.playlists.forEach(function (p) {
                         pl.add(wideCard({
-                            title: p.title, meta: p.channelTitle, img: p.img, logo: logo(p.channel), badge: 'плейлист', colors: YT_STUDIO.colors,
+                            title: p.title, meta: p.channelTitle, img: p.img, logo: logo(p.channel), badge: 'Плейлист',
                             onEnter: function () {
                                 Lampa.Activity.push({ url: '', title: p.title, component: PLUGIN + '_videos', playlist: p.id, studio: '', channel: p.channel, channel_title: p.channelTitle, page: 1 });
                             }
                         }));
                     });
                 }
-                if (res.videos.length) page.append('<div class="ss-line__title">Відео</div>');
+                if (res.videos.length) self.page.append('<div class="ss-line__head"><div class="ss-line__title">Відео</div></div>');
                 grid = $('<div class="ss-grid"></div>');
-                page.append(grid);
-                if (!res.videos.length && !res.playlists.length && !res.channels.length) page.append('<div class="ss-note">На YouTube нічого не знайдено</div>');
+                self.page.append(grid);
+                if (!res.videos.length && !res.playlists.length && !res.channels.length) self.page.append('<div class="ss-note">На YouTube нічого не знайдено. Спробуйте коротший запит</div>');
             }
 
             res.videos.forEach(function (v) {
-                var pos = all.length;
                 all.push(v);
-                var card = focus(wideCard({
-                    title: v.title, meta: v.channelTitle + ' · ' + v.date, img: v.img, logo: logo(v.channel),
-                    badge: v.duration ? clock(v.duration) : '', colors: YT_STUDIO.colors,
-                    onEnter: function () { playVideo(all, pos); }
-                }));
-                if (!firstNew) firstNew = card[0];
+                var card = self.bind(videoCard(all, all.length - 1, { meta: v.channelTitle, logo: logo(v.channel), badge: v.duration ? clock(v.duration) : '' }));
+                if (!added) added = card[0];
                 grid.append(card);
             });
 
             if (res.next) {
-                more = focus(textChip('Показати ще', ICONS.search, function () {
+                more = self.bind(button('Показати ще', '', function () {
                     if (loading) return;
-                    more.find('span').text('Завантаження…');
-                    self.last = null;
-                    self.load(res.next, function () { refreshController(self, scroll); });
+                    more.find('span').text('Завантаження');
+                    self.load(res.next, self.refresh);
                 }));
-                page.append($('<div style="padding:0 1.5em"></div>').append(more));
+                self.page.append($('<div class="ss-tools"></div>').append(more));
             }
-            if (firstNew && all.length > res.videos.length) self.last = firstNew;
-        };
-
-        this.start = function () { bindController(self, scroll); };
-        this.pause = function () {};
-        this.stop = function () {};
-        this.render = function () { return html; };
-        this.destroy = function () {
-            net.clear();
-            rowScrolls.forEach(function (r) { r.destroy(); });
-            scroll.destroy();
-            html.remove();
+            if (again) self.last = added;
         };
     }
 
@@ -1706,9 +1903,8 @@
     function start() {
         $('head').append('<style id="' + PLUGIN + '-css">' + CSS + '</style>');
         Lampa.Component.add(PLUGIN + '_main', MainPage);
-        Lampa.Component.add(PLUGIN + '_collection', CollectionPage);
+        Lampa.Component.add(PLUGIN + '_studio', StudioPage);
         Lampa.Component.add(PLUGIN + '_videos', VideoList);
-        Lampa.Component.add(PLUGIN + '_comics', ComicsPage);
         Lampa.Component.add(PLUGIN + '_comic', ComicPage);
         Lampa.Component.add(PLUGIN + '_search', SearchPage);
         Lampa.Listener.follow('full', addCardButton);

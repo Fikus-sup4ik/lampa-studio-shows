@@ -1,0 +1,15 @@
+name = "lampa-comic-rating"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lampa-comic-rating"
+database_id = "5e45b7b7-1c82-4877-883a-d33b75176f36"
+
+# Не більше 20 оцінок за хвилину з однієї адреси
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "9501"
+simple = { limit = 20, period = 60 }
