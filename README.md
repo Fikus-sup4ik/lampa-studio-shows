@@ -118,7 +118,9 @@ ID плейлиста видно в адресі на YouTube: `youtube.com/play
 
 Шрифти — [Unbounded](fonts/OFL-unbounded.txt) і [Rubik](fonts/OFL-rubik.txt), ліцензія OFL.
 
-Фото в теці `photos` узято з Вікісховища й обрізано до портрета:
+Смішні фото коміків — кадри з їхніх відео на YouTube. Їх задає поле `fun` у масиві `COMICS`: `'відео/кадр x y сторона'`, де числа — центр і сторона квадрата навколо обличчя на кадрі 1280×720. Плагін бере кадр прямо з YouTube, а якщо він не відкрився, показує звичайний портрет.
+
+Запасні портрети в теці `photos` узято з Вікісховища й обрізано до портрета:
 
 - Степан Казанін: [Міністерство оборони України](https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8%D0%BD.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Євген Сморигін: [Цветікова](https://commons.wikimedia.org/wiki/File:Evgeniy_Smorigin_01.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
