@@ -449,7 +449,7 @@
     ];
 
     /* Ряд «Топ шоу» на початку сторінки */
-    var TOP_SHOWS = ['kvartal:Ігри Приколів', 'kvartal:Вечірній Квартал — повні випуски', 'kvartal:Розсміши коміка', 'diesel:Дизель Шоу — найкращі номери', 'mama:Мамахохотала Шоу', 'standup:Країна У', 'novyi:Вар\'яти', 'kvartal:Ліга Сміху', 'novyi:VIP Тернопіль 2025', 'diesel:На трьох', 'kvartal:Чисто News', 'standup:Improv Live Show'];
+    var TOP_SHOWS = ['kvartal:Ігри Приколів', 'kvartal:Вечірній Квартал — повні випуски', 'diesel:Дизель Шоу — найкращі номери', 'mama:Мамахохотала Шоу', 'standup:Країна У', 'novyi:Вар\'яти', 'kvartal:Ліга Сміху', 'novyi:VIP Тернопіль 2025', 'diesel:На трьох', 'kvartal:Чисто News', 'standup:Improv Live Show'];
 
     /* Ряд «Український стендап» на головній */
     var STANDUP = ['standup:Підпільний Стендап', 'standup:Бродячий Стендап', 'standup:STAND UP Battle Club — концерти', 'standup:Андрій Бережко', 'standup:Славік Мартинюк', 'standup:Стендап в укритті', 'standup:Паша Пінчук', 'standup:Вєста Гунченко', 'standup:Розгони', 'standup:Standup UA', 'standup:Джейхун Сафаров', 'standup:Бодя Богаченко', 'standup:Ольга Кропива', 'standup:Тарас Яремій'];
@@ -841,7 +841,7 @@
     }
 
     function loadRatings(done) {
-        if (Date.now() - ratingsTime < 60000) return done && done();
+        if (Date.now() - ratingsTime < 50000) return done && done();
         rateRequest('GET', '/ratings', null, function (data) {
             ratings = data.ratings || {};
             ratingsTime = Date.now();
@@ -867,6 +867,7 @@
 
     /* Оновити всі видимі оцінки */
     function paintRatings() {
+        $('.ss-votes').trigger('ss:paint');
         $('[data-ss-rate]').each(function () { $(this).html(rateHtml(this.getAttribute('data-ss-rate'))); });
         $('[data-ss-score]').each(function () { $(this).html(scoreHtml(this.getAttribute('data-ss-score'))); });
         var votes = myVotes();
@@ -1025,7 +1026,7 @@
     var VOTE_QR = '1fc19fb7f 1049f0041 175ba7f5d 17585a45d 175ba725d 1052f9c41 1fd55557f 1263c00 17c0aa67c 1bb51e66d 96229896 18c5281e fd70a598 e1afbbcb 17da450de 1d0dd3eec 1ae6486b9 131f8366d 13636d4b6 d2ac0fbc 1d5a7e79b 1519a7e45 16e671c86 1609e7d5c 144eea7f1 1bdfd15 1fc2f8756 105e31f1f 1755e45fb 175e3ef97 175d4586c 104456894 1fde19322'.split(' ');
 
     function openVotePage() {
-        openQr({ id: '_vote', title: 'Голосування для чату', url: VOTE_URL, qr: VOTE_QR, open: 'Відкрити сторінку',
+        openQr({ id: '_vote', title: 'Голосувати може кожен', url: VOTE_URL, qr: VOTE_QR, open: 'Відкрити сторінку',
             tv: 'Наведіть камеру телефона на код і надішліть сторінку друзям', touch: 'Відкрийте сторінку й надішліть її в чат' });
     }
 
@@ -1926,6 +1927,32 @@
         };
     }
 
+    /* Ряд «Голоси глядачів»: усі коміки, яких уже оцінили; оновлюється разом з оцінками */
+    function votesLine(self, pane, people) {
+        var line = self.line(pane, 'Голоси глядачів'), shown = null;
+
+        function paint() {
+            var list = COMICS.filter(function (c) { return rateWeight(c.id); });
+            list.sort(function (a, b) { return rateWeight(b.id) - rateWeight(a.id) || COMICS.indexOf(a) - COMICS.indexOf(b); });
+            var sign = list.map(function (c) { return c.id + ratings[c.id].count + ratings[c.id].avg; }).join();
+            if (self.dead || sign === shown) return;
+            shown = sign;
+            var old = line.el.find('.selector'), at = old.index(self.last), id = at < 0 ? '' : self.last.getAttribute('data-id');
+            line.clear();
+            list.forEach(function (c) {
+                var card = comicCard(c, people).attr('data-id', c.id);
+                card.find('.ss-comic__role').text(plural(ratings[c.id].count, 'голос', 'голоси', 'голосів'));
+                line.add(card);
+            });
+            line.el.toggle(!!list.length);
+            if (at >= 0) self.last = line.el.find('[data-id="' + id + '"]')[0] || line.el.find('.selector')[0] || pane.find('.selector')[0];
+            self.refresh();
+        }
+
+        line.el.addClass('ss-votes').on('ss:paint', paint);
+        paint();
+    }
+
     /* Ряд «Продовжити перегляд»: перемальовується після плеєра, без записів схований */
     function historyLine(self, pane) {
         var line = self.line(pane, 'Продовжити перегляд'), shown = null;
@@ -2080,6 +2107,13 @@
                 pane.append(hero);
                 historyLine(self, pane);
 
+                /* «Розсміши коміка» окремим рядом: кожен сезон своєю карткою */
+                var laugh = resolveItem('kvartal:Розсміши коміка'), seasons = self.line(pane, 'Розсміши коміка');
+                laugh.it.s.forEach(function (x) { seasons.add(seriesCard({ t: laugh.it.t + ' — ' + x[0], p: x[1] }, laugh.st, meta)); });
+                fillLine(self, seasons, [resolveItem('kvartal:Розсміши коміка. Діти')], meta);
+
+                votesLine(self, pane, people);
+
                 var comics = self.line(pane, 'Популярні коміки');
                 COMICS.forEach(function (c) { comics.add(comicCard(c, people)); });
 
@@ -2130,7 +2164,7 @@
                     tools.append(self.bind(b, tools));
                     return b;
                 });
-                tools.append(self.bind(button('Голосування для чату', face(5), openVotePage), tools));
+                tools.append(self.bind(button('Голосувати з телефона', face(5), openVotePage), tools));
                 modes[0].addClass('ss-btn--on');
                 cards.forEach(function (x) { grid.append(x.el); });
                 pane.append(tools).append(grid);
@@ -2495,11 +2529,11 @@
         });
     }
 
-    /* Поки сторінка плагіна відкрита, раз на дві хвилини підтягуємо нові оцінки */
+    /* Поки сторінка плагіна відкрита, раз на хвилину підтягуємо нові оцінки */
     function watchRatings() {
         setInterval(function () {
             if ($('body').hasClass('ss-open') && !document.hidden && !$('body').hasClass('player--viewing')) loadRatings();
-        }, 120000);
+        }, 60000);
     }
 
     function start() {

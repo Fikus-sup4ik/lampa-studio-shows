@@ -64,7 +64,7 @@ footer a{color:inherit}
 <main>
 <header>
   <h1>Хто найсмішніший?</h1>
-  <p>Натисніть на обличчя під коміком. Оцінку одразу видно всім: і тут, і в плагіні «Студії гумору» для Lampa.</p>
+  <p>Просто натисніть на обличчя під коміком, без реєстрації. Оцінку одразу видно всім: і тут, і в плагіні «Студії гумору» для Lampa.</p>
   <p class="total" id="total" aria-live="polite">Завантажую оцінки</p>
   <button class="send" id="send" type="button">Надіслати в чат</button>
 </header>
@@ -253,10 +253,26 @@ footer a{color:inherit}
     };
   });
 
+  /* На комп'ютері просто копіюємо посилання: воно підходить до будь-якого чату */
+  function copy(url) {
+    function old() {
+      var t = document.createElement('textarea');
+      t.value = url;
+      document.body.appendChild(t);
+      t.select();
+      var ok = document.execCommand('copy');
+      t.remove();
+      toast(ok ? 'Посилання скопійовано. Вставте його в чат' : url);
+    }
+    if (!navigator.clipboard) return old();
+    navigator.clipboard.writeText(url).then(function () { toast('Посилання скопійовано. Вставте його в чат'); }, old);
+  }
+  if (!navigator.share || !matchMedia('(pointer:coarse)').matches) $('send').textContent = 'Скопіювати посилання';
+
   $('send').onclick = function () {
     var url = location.href.split(/[?#]/)[0], text = 'Хто найсмішніший? Голосуємо за українських коміків';
-    if (navigator.share) return navigator.share({ title: text, text: text, url: url }).catch(function () {});
-    window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) return navigator.share({ title: text, text: text, url: url }).catch(function () {});
+    copy(url);
   };
 
   fetch('comics.json').then(function (r) { return r.json(); }).then(function (list) {
