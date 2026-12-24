@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хто найсмішніший? Голосування за українських коміків</title>
+<meta name="description" content="Оцініть коміків від «Не моє» до «До сліз». Голоси одразу видно всім.">
+<meta property="og:title" content="Хто найсмішніший?">
+<meta property="og:description" content="Оцініть українських коміків. Голоси одразу видно всім.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fikus-sup4ik.github.io/lampa-studio-shows/golos/">
+<meta name="theme-color" content="#ff9ed2">
+<style>
+@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(../fonts/unbounded-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(../fonts/unbounded-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BC,U+2000-206F}
+@font-face{font-family:Rubik;font-weight:500 700;font-display:swap;src:url(../fonts/rubik-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;font-weight:500 700;font-display:swap;src:url(../fonts/rubik-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BC,U+2000-206F}
+:root{--ink:#2a1452;--pink:#ff9ed2;--violet:#8a5cff;--lime:#c8f031;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pink);color:var(--ink);font:500 16px/1.4 Rubik,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1120px;margin:0 auto;padding:16px 16px 96px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+header{position:relative;padding:28px 24px;border-radius:32px;background:var(--violet);color:#fff}
+h1{margin:0;font:800 clamp(28px,7vw,52px)/1.1 Unbounded,Rubik,sans-serif;text-wrap:balance}
+header p{margin:12px 0 0;max-width:34em;font-size:17px}
+.total{font-weight:700}
+.send{margin-top:20px;padding:12px 22px;border-radius:32px;background:var(--lime);color:var(--ink);font-weight:700}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+nav button{padding:10px 18px;border-radius:32px;background:#fff;font-weight:700}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:active{transform:scale(.97)}
+
+ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+li{padding:16px;border-radius:28px;background:#fff;box-shadow:0 6px 0 rgba(42,20,82,.2)}
+.who{display:flex;align-items:center;gap:14px}
+.pic{position:relative;flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:#efe4ff;display:grid;place-items:center;font:800 24px Unbounded,Rubik,sans-serif}
+li:nth-child(3n+2) .pic{border-radius:24px}
+li:nth-child(3n) .pic{border-radius:58% 42% 55% 45%/45% 58% 42% 55%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.name{font-size:19px;font-weight:700;line-height:1.2}
+.role{font-size:14px}
+.info{flex:1;min-width:0}
+.avg{display:flex;align-items:center;gap:6px;min-height:28px;margin-top:4px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.avg svg{width:24px;height:24px;flex:none}
+.faces{display:flex;justify-content:space-between;margin-top:12px}
+.faces button{width:52px;height:52px;padding:4px;border-radius:50%;transition:transform 160ms var(--ease)}
+.faces svg{display:block;width:100%;height:100%}
+.faces.voted button:not([aria-pressed=true]){opacity:.4}
+.faces button[aria-pressed=true]{background:var(--lime);transform:scale(1.12);box-shadow:0 0 0 3px var(--ink)}
+.word{min-height:22px;margin-top:8px;text-align:center;font-size:14px;font-weight:700}
+
+#toast{position:fixed;left:50%;bottom:20px;z-index:2;width:max-content;max-width:calc(100% - 32px);padding:12px 20px;border-radius:24px;background:var(--ink);color:#fff;font-weight:700;text-align:center;opacity:0;transform:translate(-50%,12px);transition:opacity 180ms ease,transform 180ms var(--ease);pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:28px;font-size:14px;max-width:44em}
+footer a{color:inherit}
+@media (hover:hover) and (pointer:fine){.faces button:hover{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Хто найсмішніший?</h1>
+  <p>Натисніть на обличчя під коміком. Оцінку одразу видно всім: і тут, і в плагіні «Студії гумору» для Lampa.</p>
+  <p class="total" id="total" aria-live="polite">Завантажую оцінки</p>
+  <button class="send" id="send" type="button">Надіслати в чат</button>
+</header>
+<nav aria-label="Порядок">
+  <button type="button" data-sort="list" aria-pressed="true">За популярністю</button>
+  <button type="button" data-sort="top" aria-pressed="false">За оцінкою</button>
+  <button type="button" data-sort="rest" aria-pressed="false">Ще не оцінені мною</button>
+</nav>
+<ul id="list"></ul>
+<footer>Голосування анонімне: зберігаються лише комік, оцінка, час і випадковий код браузера. Один браузер має один голос за коміка, оцінку можна змінити або прибрати повторним натисканням. Фото: TMDB, Вікісховище, канали коміків на YouTube. <a href="https://github.com/Fikus-sup4ik/lampa-studio-shows">Про плагін</a></footer>
+</main>
+<div id="toast" role="status"></div>
+<script>
+(function () {
+  var API = 'https://lampa-comic-rating.historylampic.workers.dev';
+  var WORDS = ['', 'Не моє', 'Слабко', 'Нормально', 'Смішно', 'До сліз'];
+  var INK = '#2a1452';
+  var ratings = {}, comics = [], cards = {}, sort = 'list', queue = [], sending = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function store(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, value);
+    } catch (e) { return null; }
+  }
+  var votes = {};
+  try { votes = JSON.parse(store('golos_votes')) || {}; } catch (e) {}
+  var device = store('golos_device');
+  if (!/^[a-z0-9]{24}$/.test(device || '')) {
+    device = '';
+    while (device.length < 24) device += Math.random().toString(36).slice(2);
+    device = device.slice(0, 24);
+    store('golos_device', device);
+  }
+
+  /* Ті самі обличчя, що в сміхометрі плагіна */
+  function face(n) {
+    var line = ' fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
+    var eyes = '<circle cx="33" cy="42" r="6" fill="' + INK + '"/><circle cx="67" cy="42" r="6" fill="' + INK + '"/>';
+    var laugh = '<path d="M20 54h60a30 30 0 0 1-60 0Z" fill="' + INK + '"/><path d="M34 77a19 13 0 0 1 32 0 30 30 0 0 1-32 0Z" fill="#ff5a6e"/>';
+    var inner = [
+      '<path d="M25 42h16M59 42h16M34 68h32"' + line + '/>',
+      eyes + '<path d="M34 69q14 2 30-7"' + line + '/>',
+      eyes + '<path d="M29 60q21 21 42 0"' + line + '/>',
+      '<path d="M23 42q9-12 18 0M59 42q9-12 18 0"' + line + '/>' + laugh,
+      '<path d="M22 32l17 8-17 7M78 32l-17 8 17 7"' + line + '/>' + laugh + '<path d="M13 50q-12 16-3 22 10 2 11-9ZM87 50q12 16 3 22-10 2-11-9Z" fill="#4cc9ff" stroke="' + INK + '" stroke-width="4"/>'
+    ][n - 1];
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="' + ['#a9d8ff', '#d5ec7d', '#ffd91a', '#ffc21f', '#ffa53c'][n - 1] + '" stroke="' + INK + '" stroke-width="6"/>' + inner + '</svg>';
+  }
+
+  function plural(n, a, b, c) {
+    var d = n % 10, h = n % 100;
+    return n + ' ' + (d === 1 && h !== 11 ? a : d > 1 && d < 5 && (h < 12 || h > 14) ? b : c);
+  }
+
+  var toastTimer;
+  function toast(text) {
+    $('toast').textContent = text;
+    $('toast').className = 'on';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $('toast').className = ''; }, 3500);
+  }
+
+  function make(c) {
+    var li = document.createElement('li');
+    li.innerHTML = '<div class="who"><div class="pic"><span></span></div><div class="info"><div class="name"></div><div class="role"></div><div class="avg"></div></div></div><div class="faces" role="group"></div><div class="word"></div>';
+    var q = function (s) { return li.querySelector(s); };
+    q('.pic span').textContent = c.name.split(' ').map(function (w) { return w.charAt(0); }).join('');
+    q('.name').textContent = c.name;
+    q('.role').textContent = c.role;
+    q('.faces').setAttribute('aria-label', 'Оцінка: ' + c.name);
+
+    var img = new Image(), tries = 0;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    if (c.crop) img.style.objectPosition = c.crop;
+    img.onerror = function () {
+      img.style.visibility = 'hidden';
+      if (tries++ < 4) setTimeout(function () { img.src = c.img + '?' + tries; }, 900 * Math.pow(2.2, tries) + Math.random() * 900);
+    };
+    img.onload = function () { img.style.visibility = ''; };
+    img.src = c.img;
+    q('.pic').appendChild(img);
+
+    for (var n = 1; n <= 5; n++) (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = face(n);
+      b.title = WORDS[n];
+      b.setAttribute('aria-label', WORDS[n]);
+      b.onclick = function () { vote(c.id, votes[c.id] === n ? 0 : n); };
+      q('.faces').appendChild(b);
+    })(n);
+    cards[c.id] = { el: li, avg: q('.avg'), faces: q('.faces'), word: q('.word') };
+    paint(c.id);
+  }
+
+  function paint(id) {
+    var card = cards[id], r = ratings[id], mine = votes[id] || 0;
+    card.avg.innerHTML = r && r.count ? face(Math.max(1, Math.round(r.avg))) + '<span>' + r.avg.toFixed(1).replace('.', ',') + ', ' + plural(r.count, 'оцінка', 'оцінки', 'оцінок') + '</span>' : 'Оцінок ще немає';
+    card.faces.className = 'faces' + (mine ? ' voted' : '');
+    [].forEach.call(card.faces.children, function (b, i) { b.setAttribute('aria-pressed', i + 1 === mine); });
+    card.word.textContent = mine ? 'Ваша оцінка: ' + WORDS[mine] : '';
+  }
+
+  function paintTotal() {
+    var n = 0;
+    for (var id in ratings) n += ratings[id].count;
+    $('total').textContent = n ? 'Уже ' + plural(n, 'оцінка', 'оцінки', 'оцінок') : 'Будьте першими';
+  }
+
+  /* Як у плагіні: одна п'ятірка не виводить на перше місце */
+  function weight(id) {
+    var r = ratings[id];
+    return r && r.count ? (r.avg * r.count + 17.5) / (r.count + 5) : 0;
+  }
+
+  function order() {
+    var list = comics.slice();
+    if (sort === 'top') list.sort(function (a, b) { return weight(b.id) - weight(a.id) || comics.indexOf(a) - comics.indexOf(b); });
+    if (sort === 'rest') list = list.filter(function (c) { return !votes[c.id]; });
+    $('list').textContent = '';
+    list.forEach(function (c) { $('list').appendChild(cards[c.id].el); });
+    if (!list.length) toast('Ви оцінили всіх. Дякуємо!');
+  }
+
+  function load() {
+    return fetch(API + '/ratings').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) {
+      if (sending || queue.length) return; // не перемалювати поверх голосу, що ще надсилається
+      ratings = d.ratings || {};
+      comics.forEach(function (c) { paint(c.id); });
+      paintTotal();
+    });
+  }
+
+  /* Голоси надсилаються по черзі; коли сервер просить зачекати, чекаємо й повторюємо */
+  function vote(id, score) {
+    var before = votes[id] || 0;
+    queue.forEach(function (q) { if (q.id === id) before = q.before; });
+    queue = queue.filter(function (q) { return q.id !== id; });
+    queue.push({ id: id, score: score, before: before, tries: 0 });
+    set(id, score);
+    send();
+  }
+
+  function set(id, score) {
+    if (score) votes[id] = score; else delete votes[id];
+    store('golos_votes', JSON.stringify(votes));
+    paint(id);
+  }
+
+  function send() {
+    if (sending || !queue.length) return;
+    var q = queue.shift();
+    sending = true;
+    fetch(API + '/rate', { method: 'POST', body: JSON.stringify({ comic: q.id, device: device, score: q.score }) }).then(function (r) {
+      if (!r.ok) throw r.status;
+      return r.json();
+    }).then(function (r) {
+      ratings[q.id] = r;
+      paint(q.id);
+      paintTotal();
+      sending = false;
+      send();
+    }).catch(function (e) {
+      var newer = queue.some(function (x) { return x.id === q.id; });
+      if (e === 429 && q.tries++ < 8) {
+        if (!newer) queue.unshift(q);
+        toast('Багато голосів одразу. Надішлю за кілька секунд');
+        return setTimeout(function () { sending = false; send(); }, 10000);
+      }
+      sending = false;
+      if (!newer) set(q.id, q.before);
+      toast('Оцінка не збереглася. Перевірте інтернет і спробуйте ще раз');
+      send();
+    });
+  }
+
+  [].forEach.call(document.querySelectorAll('nav button'), function (b) {
+    b.onclick = function () {
+      sort = b.getAttribute('data-sort');
+      [].forEach.call(document.querySelectorAll('nav button'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      order();
+    };
+  });
+
+  $('send').onclick = function () {
+    var url = location.href.split(/[?#]/)[0], text = 'Хто найсмішніший? Голосуємо за українських коміків';
+    if (navigator.share) return navigator.share({ title: text, text: text, url: url }).catch(function () {});
+    window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
+  };
+
+  fetch('comics.json').then(function (r) { return r.json(); }).then(function (list) {
+    comics = list;
+    comics.forEach(make);
+    order();
+    load().catch(function () { $('total').textContent = 'Оцінки зараз недоступні. Оновіть сторінку трохи згодом'; });
+    setInterval(function () { if (!document.hidden) load().catch(function () {}); }, 20000);
+  }).catch(function () { $('total').textContent = 'Сторінка не завантажилася. Оновіть її'; });
+})();
+</script>
+</body>
+</html>

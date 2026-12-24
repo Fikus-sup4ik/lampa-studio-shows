@@ -42,6 +42,8 @@
                 {
                     title: 'Шоу', kind: 'show', items: [
                         { t: 'Вечірній Квартал — повні випуски', p: 'PL58H4uS5fMRzV7nPb-plAadLKf5uA6wu3' },
+                        { t: 'Розсміши коміка', s: [['По-новому, 2024', 'PLVgj_ENHZ-jUaycwclEp5kyp78SE5pCfK'], ['18 сезон українською', 'PLD-rQ2nBHMXA'], ['17 сезон', 'PLLGHMzpQwubU'], ['16 сезон', 'PLVgj_ENHZ-jUWJVKBum9n4mshwPnUfWWj'], ['15 сезон', 'PLVgj_ENHZ-jXrlh6cjQq4E_1RykCyyTb8'], ['14 сезон', 'PLVgj_ENHZ-jWr18s6dZEFze4QKJJ2ISKh'], ['13 сезон', 'PLVgj_ENHZ-jXFBTfrpvnmjRKSfIZU7etF'], ['12 сезон', 'PL58H4uS5fMRwZ8GdgccbwzPzBLdZvj39t'], ['11 сезон', 'PL58H4uS5fMRzoT0XCopGbpbQNBuafcuM1'], ['10 сезон', 'PL58H4uS5fMRyPxOKxvOEIq4XMhTcpb8Wb'], ['9 сезон', 'PL58H4uS5fMRx412LFkO_9SUqIdGRDb-Ie'], ['8 сезон', 'PL58H4uS5fMRz_QTWHsElRpX8os08GOIR3'], ['7 сезон', 'PL58H4uS5fMRxkhfwHWRI5jIQKITIClzhn'], ['6 сезон', 'PL58H4uS5fMRxFN8AlnR-B_1PQCqWdBpZy'], ['5 сезон', 'PL58H4uS5fMRz0DV5CnJHvDaT0Cc7w7tdG'], ['4 сезон', 'PL58H4uS5fMRy2FSyKIg2OhLthAFJ9Ze-Z'], ['3 сезон', 'PLKzTUWWwUWBY'], ['2 сезон', 'PLWSF26pyi1KE'], ['1 сезон', 'PL58H4uS5fMRylWiUxIcr8iG_H8VStufwg']] },
+                        { t: 'Розсміши коміка. Діти', s: [['1 сезон', 'PL58H4uS5fMRwtMXKiFi_99N8a-8hAOJm4'], ['2 сезон', 'PLVgj_ENHZ-jWWXnGYa0x7CZpZi7yqzuHs'], ['3 сезон', 'PLVgj_ENHZ-jWFmmNQHtSxHltTMGMuAirE'], ['4 сезон', 'PLVgj_ENHZ-jXr_5haviZKKhFiftZkYLWm']] },
                         { t: 'Квартал 95 — усі випуски', p: 'PL58H4uS5fMRzXJBVgYeOoD1mgik06YOjG' },
                         { t: 'Вечірній Квартал — найкраще', p: 'PL58H4uS5fMRyM2up412FV3-279cQe2Apn' },
                         { t: 'Жіночий Квартал', p: 'PL58H4uS5fMRx04uRHZfwelFyOH-IfVZB9' },
@@ -447,7 +449,7 @@
     ];
 
     /* Ряд «Топ шоу» на початку сторінки */
-    var TOP_SHOWS = ['kvartal:Ігри Приколів', 'kvartal:Вечірній Квартал — повні випуски', 'diesel:Дизель Шоу — найкращі номери', 'mama:Мамахохотала Шоу', 'standup:Країна У', 'novyi:Вар\'яти', 'kvartal:Ліга Сміху', 'novyi:VIP Тернопіль 2025', 'diesel:На трьох', 'novyi:Розсміши коміка по-новому', 'kvartal:Чисто News', 'standup:Improv Live Show'];
+    var TOP_SHOWS = ['kvartal:Ігри Приколів', 'kvartal:Вечірній Квартал — повні випуски', 'kvartal:Розсміши коміка', 'diesel:Дизель Шоу — найкращі номери', 'mama:Мамахохотала Шоу', 'standup:Країна У', 'novyi:Вар\'яти', 'kvartal:Ліга Сміху', 'novyi:VIP Тернопіль 2025', 'diesel:На трьох', 'kvartal:Чисто News', 'standup:Improv Live Show'];
 
     /* Ряд «Український стендап» на головній */
     var STANDUP = ['standup:Підпільний Стендап', 'standup:Бродячий Стендап', 'standup:STAND UP Battle Club — концерти', 'standup:Андрій Бережко', 'standup:Славік Мартинюк', 'standup:Стендап в укритті', 'standup:Паша Пінчук', 'standup:Вєста Гунченко', 'standup:Розгони', 'standup:Standup UA', 'standup:Джейхун Сафаров', 'standup:Бодя Богаченко', 'standup:Ольга Кропива', 'standup:Тарас Яремій'];
@@ -982,15 +984,15 @@
      * Змінюєте SUPPORT_URL — згенеруйте код наново */
     var SUPPORT_QR = '1fcc337f 104d0041 1750535d 17520a5d 175ae65d 105af541 1fd5557f 1a8200 17cf7e7c 1e293fd1 1a5f3850 53443fa 1d503e0c 13b0d3f1 156f94c 63ea022 ad5780c 1a8133f5 14ed2c74 132a4272 166819f7 13d11f 1fceeb5c 1053b711 175e79f6 1755b30f 175463fe 1047216a 1fd45adc'.split(' ');
 
-    function supportCode() {
-        var n = SUPPORT_QR.length, d = '';
-        SUPPORT_QR.forEach(function (hex, y) {
+    function qrCode(rows, label) {
+        var n = rows.length, d = '';
+        rows.forEach(function (hex, y) {
             var bits = parseInt(hex, 16).toString(2);
             while (bits.length < n) bits = '0' + bits;
             bits.replace(/1+/g, function (run, x) { d += 'M' + x + ' ' + y + 'h' + run.length + 'v1h-' + run.length + 'z'; return run; });
         });
         var line = ' fill="#fff" stroke="#000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"';
-        return '<svg viewBox="0 0 600 640" role="img" aria-label="QR-код monobank">' +
+        return '<svg viewBox="0 0 600 640" role="img" aria-label="' + label + '">' +
             '<g' + line + '><path d="M150 90Q178 8 192 12Q212 20 240 90M192 12L186 90M330 90Q420 34 436 46Q444 56 440 90M436 46L412 90"/>' +
             '<rect x="45" y="85" width="510" height="520" rx="75"/>' +
             '<path d="M58 190Q10 160 24 118Q44 64 92 70Q118 78 108 102Q120 122 98 138Q96 160 68 166Q70 184 58 190ZM108 102Q100 94 90 98M98 138Q92 126 82 128"/>' +
@@ -998,18 +1000,33 @@
             '<path transform="translate(110 155) scale(' + (380 / n) + ')" shape-rendering="crispEdges" d="' + d + '"/></svg>';
     }
 
-    function openSupport() {
+    /* Вікно з QR-кодом; на телефоні ще й кнопка, бо власний екран не відскануєш */
+    function openQr(o) {
         var touch = Lampa.Storage.field('navigation_type') === 'touch' || Lampa.Platform.screen('mobile');
-        var m = openModal('_support', '<div class="ss-modal__title">Підтримати автора</div><div class="ss-modal__sub">' +
-            (touch ? 'Подобається плагін? Можна віддячити через monobank' : 'Подобається плагін? Наведіть камеру телефона на код') +
-            '</div><div class="ss-qr">' + supportCode() + '</div><div class="ss-link">' + SUPPORT_URL.replace('https://', '') + '</div><div class="ss-modal__foot"></div>');
-        if (touch) m.find('.ss-modal__foot').append(button('Відкрити monobank', '', function () {
-            if (Lampa.Platform.is('android') && Lampa.Android && Lampa.Android.openBrowser) Lampa.Android.openBrowser(SUPPORT_URL);
-            else window.open(SUPPORT_URL, '_blank');
+        var m = openModal(o.id, '<div class="ss-modal__title">' + o.title + '</div><div class="ss-modal__sub">' + (touch ? o.touch : o.tv) +
+            '</div><div class="ss-qr">' + qrCode(o.qr, 'QR-код: ' + o.title) + '</div><div class="ss-link">' + o.url.replace('https://', '').replace(/\/$/, '') + '</div><div class="ss-modal__foot"></div>');
+        var foot = m.find('.ss-modal__foot');
+        if (touch) foot.append(button(o.open, '', function () {
+            if (Lampa.Platform.is('android') && Lampa.Android && Lampa.Android.openBrowser) Lampa.Android.openBrowser(o.url);
+            else window.open(o.url, '_blank');
         }).addClass('ss-btn--main'));
-        m.find('.ss-modal__foot').append(button('Закрити', '', m.close));
+        foot.append(button('Закрити', '', m.close));
         m.find('.ss-btn').on('hover:focus', function () { m.last = this; });
         m.focus(m.find('.ss-btn')[0]);
+    }
+
+    function openSupport() {
+        openQr({ id: '_support', title: 'Підтримати автора', url: SUPPORT_URL, qr: SUPPORT_QR, open: 'Відкрити monobank',
+            tv: 'Подобається плагін? Наведіть камеру телефона на код', touch: 'Подобається плагін? Можна віддячити через monobank' });
+    }
+
+    /* Сторінка голосування (тека golos): її можна надіслати в будь-який чат, оцінки спільні з плагіном */
+    var VOTE_URL = 'https://fikus-sup4ik.github.io/lampa-studio-shows/golos/';
+    var VOTE_QR = '1fc19fb7f 1049f0041 175ba7f5d 17585a45d 175ba725d 1052f9c41 1fd55557f 1263c00 17c0aa67c 1bb51e66d 96229896 18c5281e fd70a598 e1afbbcb 17da450de 1d0dd3eec 1ae6486b9 131f8366d 13636d4b6 d2ac0fbc 1d5a7e79b 1519a7e45 16e671c86 1609e7d5c 144eea7f1 1bdfd15 1fc2f8756 105e31f1f 1755e45fb 175e3ef97 175d4586c 104456894 1fde19322'.split(' ');
+
+    function openVotePage() {
+        openQr({ id: '_vote', title: 'Голосування для чату', url: VOTE_URL, qr: VOTE_QR, open: 'Відкрити сторінку',
+            tv: 'Наведіть камеру телефона на код і надішліть сторінку друзям', touch: 'Відкрийте сторінку й надішліть її в чат' });
     }
 
     /* Чого барабан не пропонує: випуски пам'яті, збори, трагічні новини */
@@ -2113,6 +2130,7 @@
                     tools.append(self.bind(b, tools));
                     return b;
                 });
+                tools.append(self.bind(button('Голосування для чату', face(5), openVotePage), tools));
                 modes[0].addClass('ss-btn--on');
                 cards.forEach(function (x) { grid.append(x.el); });
                 pane.append(tools).append(grid);
@@ -2477,7 +2495,15 @@
         });
     }
 
+    /* Поки сторінка плагіна відкрита, раз на дві хвилини підтягуємо нові оцінки */
+    function watchRatings() {
+        setInterval(function () {
+            if ($('body').hasClass('ss-open') && !document.hidden && !$('body').hasClass('player--viewing')) loadRatings();
+        }, 120000);
+    }
+
     function start() {
+        watchRatings();
         $('head').append('<style id="' + PLUGIN + '-css">' + CSS + '</style>');
         followPlayer();
         Lampa.Component.add(PLUGIN + '_main', MainPage);
