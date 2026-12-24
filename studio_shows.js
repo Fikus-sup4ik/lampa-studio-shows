@@ -604,6 +604,10 @@
         '.ss-comic__photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}',
         '.ss-comic__info{margin-top:.75em;padding:.3em .3em .4em;border-radius:1.2em}',
         '.ss-comic__name{font-size:1.15em;font-weight:700;line-height:1.25}',
+        '.ss-comic--voted .ss-comic__role{font-weight:700}',
+        '.ss-voted{align-self:center;font-size:1.15em;font-weight:700;margin-left:.4em}',
+        '.ss-modal__photo{position:relative;width:7em;height:7em;margin:0 auto .6em;border-radius:50%;overflow:hidden;border:.3em solid #fff;background:#efe4ff}',
+        '.ss-modal__photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}',
         '.ss-comic__role{font-size:.95em;margin-top:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
         '.ss-rate{position:absolute;z-index:1;right:-.3em;top:-.2em;display:flex;align-items:center;padding:.2em .6em .2em .3em;border-radius:2em;background:' + LIME + ';font-size:1.05em;font-weight:700;font-variant-numeric:tabular-nums;transform:rotate(5deg)}',
         '.ss-rate:empty{display:none}',
@@ -868,10 +872,21 @@
     /* Оновити всі видимі оцінки */
     function paintRatings() {
         $('.ss-votes').trigger('ss:paint');
+        paintMine();
         $('[data-ss-rate]').each(function () { $(this).html(rateHtml(this.getAttribute('data-ss-rate'))); });
         $('[data-ss-score]').each(function () { $(this).html(scoreHtml(this.getAttribute('data-ss-score'))); });
         var votes = myVotes();
         $('[data-ss-vote]').each(function () { $(this).text(votes[this.getAttribute('data-ss-vote')] ? 'Змінити оцінку' : 'Оцінити коміка'); });
+    }
+
+    /* Вкладка «Голосування»: підпис під коміком і скільки вже оцінено */
+    function paintMine() {
+        var votes = myVotes(), done = COMICS.filter(function (c) { return votes[c.id]; }).length;
+        $('[data-ss-mine]').each(function () {
+            var n = votes[this.getAttribute('data-ss-mine')];
+            $(this).text(n ? 'Ваш голос: ' + RATE_WORDS[n] : 'Натисніть і оцініть').closest('.ss-comic').toggleClass('ss-comic--voted', !!n);
+        });
+        $('.ss-voted').text(done === COMICS.length ? 'Ви оцінили всіх. Дякуємо!' : done ? 'Ви оцінили ' + done + ' з ' + COMICS.length : 'Оцініть коміків. Голоси видно всім');
     }
 
     /* Порядок за оцінкою: коміки з кількома голосами не обганяють тих, у кого їх багато */
@@ -930,11 +945,21 @@
         }
     }
 
-    function openRate(comic) {
+    /* opt.photo — портрет у вікні; opt.next — наступний комік у голосуванні підряд */
+    function openRate(comic, opt) {
+        opt = opt || {};
         var mine = myVotes()[comic.id] || 0, busy = false, opened = false;
-        var m = openModal('_rate', '<div class="ss-modal__title">' + esc(comic.name) + '</div><div class="ss-modal__sub">Сміхометр</div><div class="ss-faces"></div><div class="ss-modal__word"></div><div class="ss-modal__foot"></div>');
+        var m = openModal('_rate', (opt.photo ? '<div class="ss-modal__photo"></div>' : '') + '<div class="ss-modal__title">' + esc(comic.name) + '</div><div class="ss-modal__sub">' + esc(opt.sub || 'Сміхометр') + '</div><div class="ss-faces"></div><div class="ss-modal__word"></div><div class="ss-modal__foot"></div>');
 
         function say(text, small) { m.find('.ss-modal__word').toggleClass('ss-modal__word--small', !!small).text(text); }
+
+        if (opt.photo) m.find('.ss-modal__photo').append(picture(opt.photo).css('object-position', comic.crop || ''));
+
+        function step() {
+            var open = !m.closed;
+            m.close();
+            if (open && opt.next) opt.next();
+        }
 
         function paint(n) {
             m.find('.ss-pick').each(function (i) { $(this).toggleClass('ss-pick--on', i + 1 === n); });
@@ -953,7 +978,7 @@
                 paintRatings();
                 say(score ? 'Оцінку враховано' : 'Оцінку прибрано');
                 if (score > 2) throwLaughs(m.find('.ss-modal__box'), [5, 10, 18][score - 3]);
-                setTimeout(m.close, score > 2 && !still() ? 1350 : 900);
+                setTimeout(step, score > 2 && !still() ? 1350 : 900);
             }, function (code) {
                 busy = false;
                 paint(mine);
@@ -968,6 +993,7 @@
         })(n);
 
         var foot = m.find('.ss-modal__foot');
+        if (opt.next) foot.append(button('Пропустити', '', function () { if (!busy) step(); }));
         if (mine) foot.append(button('Прибрати оцінку', '', function () { send(0); }));
         foot.append(button('Закрити', '', m.close));
         foot.find('.selector').on('hover:focus', function () { m.last = this; if (!busy) paint(mine); });
@@ -1940,7 +1966,8 @@
             var old = line.el.find('.selector'), at = old.index(self.last), id = at < 0 ? '' : self.last.getAttribute('data-id');
             line.clear();
             list.forEach(function (c) {
-                var card = comicCard(c, people).attr('data-id', c.id);
+                var card = comicCard(c, people).attr('data-id', c.id).off('hover:enter hover:long')
+                    .on('hover:enter', function () { openRate(c, { photo: comicPhoto(c, people) }); }).on('hover:long', function () { openComic(c); });
                 card.find('.ss-comic__role').text(plural(ratings[c.id].count, 'голос', 'голоси', 'голосів'));
                 line.add(card);
             });
@@ -2040,7 +2067,7 @@
 
     /* ======================= ГОЛОВНА: ВКЛАДКИ ======================= */
 
-    var TABS = [['home', 'Головна'], ['comics', 'Коміки'], ['shows', 'Шоу'], ['series', 'Серіали'], ['movies', 'Фільми'], ['cartoons', 'Мультфільми'], ['studios', 'Студії']];
+    var TABS = [['home', 'Головна'], ['vote', 'Голосування'], ['comics', 'Коміки'], ['shows', 'Шоу'], ['series', 'Серіали'], ['movies', 'Фільми'], ['cartoons', 'Мультфільми'], ['studios', 'Студії']];
 
     function MainPage(object) {
         var self = this, panes = {}, meta = {}, people = {};
@@ -2144,6 +2171,36 @@
                 });
             },
 
+            /* Голосування просто в плагіні: натиснули коміка, вибрали обличчя */
+            vote: function (pane) {
+                var tools = $('<div class="ss-tools"></div>'), grid = $('<div class="ss-grid"></div>');
+
+                function rate(c, next, sub) { openRate(c, { photo: comicPhoto(c, people), next: next, sub: sub }); }
+
+                /* Підряд: усі, кого ще не оцінили; пропущені не повертаються */
+                function run() {
+                    var votes = myVotes(), queue = COMICS.filter(function (c) { return !votes[c.id]; }), total = queue.length;
+                    if (!total) return Lampa.Noty.show('Ви оцінили всіх. Щоб змінити оцінку, натисніть на коміка');
+                    (function next() {
+                        var c = queue.shift();
+                        if (c && !self.dead) rate(c, next, 'Комік ' + (total - queue.length) + ' з ' + total);
+                    })();
+                }
+
+                tools.append(self.bind(button('Голосувати підряд', face(5), run).addClass('ss-btn--main'), tools));
+                tools.append(self.bind(button('Для друзів без Lampa', '', openVotePage), tools));
+                tools.append('<div class="ss-voted"></div>');
+                COMICS.forEach(function (c) {
+                    var card = comicCard(c, people).off('hover:enter hover:long')
+                        .on('hover:enter', function () { rate(c); }).on('hover:long', function () { openComic(c); });
+                    card.find('.ss-comic__role').attr('data-ss-mine', c.id);
+                    grid.append(self.bind(card));
+                });
+                pane.append(tools).append(grid);
+                paintMine();
+                loadRatings();
+            },
+
             comics: function (pane) {
                 var tools = $('<div class="ss-tools"></div>'), grid = $('<div class="ss-grid"></div>');
                 var cards = COMICS.map(function (c) { return { c: c, el: self.bind(comicCard(c, people)) }; });
@@ -2164,7 +2221,6 @@
                     tools.append(self.bind(b, tools));
                     return b;
                 });
-                tools.append(self.bind(button('Голосувати з телефона', face(5), openVotePage), tools));
                 modes[0].addClass('ss-btn--on');
                 cards.forEach(function (x) { grid.append(x.el); });
                 pane.append(tools).append(grid);
