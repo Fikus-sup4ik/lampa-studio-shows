@@ -124,7 +124,7 @@
                         { t: 'На трьох', s: [['1 сезон', 'PL6fbakGE22P8x4gEt0SSK88E5RWK7wHaI'], ['2 сезон', 'PL6fbakGE22P_FA0qMX44FbRu8FcWpfVez'], ['3 сезон', 'PL6fbakGE22P8boP3OSb4rN02hjJAn2iIV'], ['5 сезон', 'PL6fbakGE22P-6wKlIos5M7NHAKC8VSJ3L'], ['6 сезон', 'PL6fbakGE22P8olmIlzDQ3ZT-ca_8qqfPb'], ['7 сезон', 'PLegxPLa2fca71b_BkmdUYl4r19jwsFFa4'], ['8 сезон', 'PL6fbakGE22P_fjLH_PQp_hY6lbWSkvrh-'], ['9 сезон', 'PL6fbakGE22P8plkr0c-yMayV4FMtNiqnj'], ['10 сезон', 'PL6fbakGE22P-t5R9S14lmiCC5o2WTO6Lf'], ['11 сезон', 'PL6fbakGE22P9UWTKF3RYLHxYzAR7PQGZA'], ['12 сезон', 'PL6fbakGE22P8mnJl6nqdd8W_uD0HwgCrM']] },
                         { t: 'Вижити за будь-яку ціну', s: [['1 сезон', 'PLegxPLa2fca777w4xAG5vPym_PyXZZk4l'], ['2 сезон', 'PLegxPLa2fca5DFwjYerDYdyWYo-o6jPmG'], ['3 сезон', 'PLegxPLa2fca42vk_o4oUCfl6KtBUqNXuv'], ['4 сезон', 'PL6fbakGE22P_NUV5PBvzSpg2TAfroyX7Z']] },
                         { t: 'МедФак', p: 'PLegxPLa2fca5YVPcQ3sjNe8RpocBpz8kA' },
-                        { t: 'Папаньки', tv: 292490, p: 'PLegxPLa2fca7wwjHPftt1ns6HbRIJwVm_' },
+                        { t: 'Папаньки', tv: 292490, n: 4, s: [['1 сезон українською', 'PLwZhl1zHLbXfrgKlThdvZO8XcamCT3S0U'], ['2 сезон українською', 'PLwZhl1zHLbXemoQW4q-49wX_w-UU63jT6'], ['3 сезон українською', 'PLwZhl1zHLbXdbBupEfThGiJohJ-f_b7ZC'], ['4 сезон', 'PLZZwBr-za6mGOwNkpSMTPNXGqCyOcO6sR'], ['1 сезон, окремі серії', 'PLwZhl1zHLbXcwhAAQOfs-zNpprEr6EEx4'], ['2 сезон, окремі серії', 'PLwZhl1zHLbXeCpTNtRUuo4v-zJtN1qdov'], ['3 сезон, окремі серії', 'PLwZhl1zHLbXfDERQ_u8k20DnekHPtPCG0']] },
                         { t: 'Очевидець', p: 'PLegxPLa2fca4iskiLAX36O2TL64Gir1L8' },
                         { t: 'На трьох — СТО приколи', p: 'PL6fbakGE22P8WlgUXhV6DHXDucmt1GAyv' }
                     ]
@@ -438,11 +438,11 @@
         { id: 'zadniprovskyi', name: 'Назар Задніпровський', role: 'Комедійний актор', tmdb: 2143247, shows: [] },
         { id: 'zhohlo', name: 'Володимир Жогло', role: 'Вар\'яти', tmdb: 6603811, shows: ['novyi:Вар\'яти', { t: 'Володимир Жогло у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUhOy22a4vVY5-hK906RIau9' }] },
         { id: 'velykyi', name: 'Юрій Великий', role: 'Пародист', tmdb: 5846777, channel: 'UCwDF_86MbmsQp7cBtgIflJg', shows: [{ t: 'Сміємось — отже, не здаємось', p: 'PLxo5kyp72KUST4KsYrdGJyHEC_1HA9HNX' }, { t: 'Легендарні пародії', p: 'PLxo5kyp72KUQs6-HZcVsJn9rDX__-EqoP' }] },
-        { id: 'kazanin', name: 'Степан Казанін', role: 'Квартал 95', tmdb: 5125545, shows: ['kvartal:Вечірній Квартал — повні випуски', 'standup:Improv Live Show'] },
-        { id: 'smoryhin', name: 'Євген Сморигін', role: 'Дизель Шоу', tmdb: 6676459, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
-        { id: 'berezhok', name: 'Олександр Бережок', role: 'Дизель Шоу', tmdb: 6679846, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
-        { id: 'hashenko', name: 'Євген Гашенко', role: 'Дизель Шоу', tmdb: 6679958, shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { id: 'poplavska', name: 'Марина Поплавська', role: 'Дизель Шоу, 1970–2018', tmdb: 6680767, shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'kazanin', name: 'Степан Казанін', role: 'Квартал 95', tmdb: 5125545, photo: 'Міністерство оборони України, CC BY 4.0', shows: ['kvartal:Вечірній Квартал — повні випуски', 'standup:Improv Live Show'] },
+        { id: 'smoryhin', name: 'Євген Сморигін', role: 'Дизель Шоу', tmdb: 6676459, photo: 'Цветікова, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
+        { id: 'berezhok', name: 'Олександр Бережок', role: 'Дизель Шоу', tmdb: 6679846, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
+        { id: 'hashenko', name: 'Євген Гашенко', role: 'Дизель Шоу', tmdb: 6679958, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'poplavska', name: 'Марина Поплавська', role: 'Дизель Шоу, 1970–2018', tmdb: 6680767, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
         { id: 'zelenskyi', name: 'Володимир Зеленський', role: 'Квартал 95 до 2019 року', tmdb: 139459, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] }
     ];
 
@@ -535,6 +535,19 @@
         '.ss-smile span{display:block;position:relative;margin:-.35em -.6em 0;padding:.3em .3em;border-radius:2em;background:#fff;color:' + INK + ';font-size:1.05em;font-weight:700;line-height:1.3;text-align:center;white-space:nowrap}',
         '.ss-smile.focus .ss-face{transform:rotate(8deg) scale(1.14)}',
         '.ss-smile.focus span{background:' + LIME + ';box-shadow:0 0 0 .2em #fff,0 0 0 .45em ' + INK + '}',
+
+        '.ss-credit{padding:1em 2.4em 0;font-size:.95em;font-weight:500}',
+        /* анекдот */
+        '.ss-joke{position:relative;display:flex;align-items:center;min-height:9.4em;box-sizing:border-box;margin:.4em 2em 2.2em;padding:1.1em 1.8em;border-radius:2.4em;background:#fff;box-shadow:0 .45em 0 rgba(42,20,82,.2)}',
+        '.ss-joke__face{position:relative;flex-shrink:0;width:6.4em;height:6.4em;margin-right:1.6em}',
+        '.ss-joke__face .ss-face{width:100%;height:100%;transform:rotate(-8deg)}',
+        '.ss-joke__text{flex:1;min-width:0}',
+        '.ss-joke__start{font-size:1.45em;font-weight:700;line-height:1.3}',
+        '.ss-joke__end{' + FONT + 'visibility:hidden;opacity:0;transform:translateY(.4em);margin-top:.3em;color:#6a35e0;font-size:1.45em;line-height:1.3}',
+        '.ss-joke--open .ss-joke__end{visibility:visible;opacity:1;transform:none;transition:opacity 200ms ease 420ms,transform 200ms ' + EASE + ' 420ms}',
+        '.ss-joke__more{flex-shrink:0;margin-left:1.4em;padding:.55em 1.1em;border-radius:2em;background:' + INK + ';color:#fff;font-size:1.15em;font-weight:700;line-height:1.3;white-space:nowrap}',
+        '.ss-joke.focus{box-shadow:0 0 0 .4em ' + INK + '}',
+        '.ss-joke.focus .ss-joke__more{background:' + LIME + ';color:' + INK + '}',
 
         '.ss-score{display:flex;align-items:center;margin:.3em 0 .7em;min-height:2.8em}',
         '.ss-score__face{width:2.8em;height:2.8em;margin-right:.6em;flex-shrink:0}',
@@ -665,6 +678,11 @@
         '.ss-flower--sky{display:none}',
         '.ss-smile{left:auto;right:1.6em;bottom:auto;top:18em;margin:0;width:7.4em}',
         '.ss-smile .ss-face{width:5.4em;height:5.4em}',
+        '.ss-joke{flex-wrap:wrap;align-content:center;min-height:17em;margin:.4em 1.3em 2em;padding:1.2em 1.3em}',
+        '.ss-joke__text{flex:0 0 calc(100% - 5.2em)}',
+        '.ss-joke__start,.ss-joke__end{font-size:1.25em}',
+        '.ss-joke__face{width:4.2em;height:4.2em;margin-right:1em}',
+        '.ss-joke__more{margin:.8em 0 0 4.6em}',
         '.ss-line__head{padding:0 1.3em}',
         '.ss-hero + .ss-line .ss-line__head{padding-left:5em}',
         '.ss-line .scroll__body{padding-left:0}',
@@ -689,7 +707,8 @@
         '}',
 
         'body.no--animation .ss-pane,body.no--animation .ss-modal,body.no--animation .ss-modal__box,body.no--animation .ss-hero__photo,body.no--animation .ss-bub,body.no--animation .ss-drum--win{animation:none}',
-        '@media (prefers-reduced-motion:reduce){.ss-modal__box,.ss-hero__photo,.ss-bub{animation-name:ss-fade;animation-delay:0ms}.ss-drum--win{animation:none}.ss-card,.ss-comic,.ss-studio,.ss-pick,.ss-btn,.ss-smile .ss-face{transition:none}}'
+        'body.no--animation .ss-joke--open .ss-joke__end{transition:none}',
+        '@media (prefers-reduced-motion:reduce){.ss-modal__box,.ss-hero__photo,.ss-bub{animation-name:ss-fade;animation-delay:0ms}.ss-drum--win{animation:none}.ss-card,.ss-comic,.ss-studio,.ss-pick,.ss-btn,.ss-smile .ss-face,.ss-joke--open .ss-joke__end{transition:none}}'
     ].join('\n');
 
     /* Обличчя сміхометра: 1 — не смішно, 5 — до сліз */
@@ -749,6 +768,11 @@
     function tmdbUrl(path) {
         var url = path + (path.indexOf('?') >= 0 ? '&' : '?') + 'api_key=' + Lampa.TMDB.key() + '&language=' + Lampa.Storage.get('language', 'uk');
         return Lampa.TMDB.api(url);
+    }
+
+    /* Фото коміка: TMDB, потім власне з теки photos (поле photo — автор і ліцензія), потім аватар каналу */
+    function comicPhoto(c, people, size) {
+        return tmdbImg(people[c.tmdb], size) || (c.photo ? BASE + 'photos/' + c.id + '.jpg' : '') || logo(c.channel);
     }
 
     function tmdbImg(path, size) {
@@ -973,17 +997,107 @@
     /* Чого барабан не пропонує: випуски пам'яті, збори, трагічні новини */
     var SAD = /пам.?ят|памят|загин|загиб|помер|умер|жалоб|скорбот|похорон|траг[іе]д|некролог/i;
 
+    /* Анекдоти для головної: [початок, кінцівка] */
+    var JOKES = [
+        ['Чому кіт дивиться футбол стоячи на телевізорі?', 'Бо звідти найкраще видно, як ви нервуєте.'],
+        ['Купив розумний годинник.', 'Тепер нас у родині двоє розумних, і обидва сідаємо до обіду.'],
+        ['Записався в спортзал на рік.', 'Дорога вийшла екскурсія.'],
+        ['Дружина сказала: «Обери: я або рибалка».', 'Сиджу на березі, думаю. Клює.'],
+        ['Бабусю, я не голодний!', 'Добре, тоді тільки перше, друге, третє й пиріжки в дорогу.'],
+        ['Лікарю, я все забуваю!', 'І давно це у вас? — Що саме?'],
+        ['Почав вставати о п\'ятій ранку.', 'Холодильник сам себе не перевірить.'],
+        ['Сусід учиться грати на трубі.', 'Увесь під\'їзд теж учиться: терпіння.'],
+        ['Мамо, я одружуюся!', 'Добре, синку. Шапку вдягни.'],
+        ['Навігатор сказав: «Ви приїхали».', 'Теща з вікна підтвердила.'],
+        ['Сів на дієту.', 'Дієта не витримала.'],
+        ['Кум обіцяв зайти на п\'ять хвилин.', 'Уже третій день шукає взуття.'],
+        ['Чому програміст не любить природу?', 'Там забагато жуків і нема кому їх виправляти.'],
+        ['Купив книжку «Як перестати відкладати справи».', 'Почну читати з понеділка.'],
+        ['Тату, а що таке лінь?', 'Синку, спитай у мами, мені далеко повертатися.'],
+        ['Дитина прибрала в кімнаті без нагадувань.', 'Батьки тихо перевіряють, чи вціліла ваза.'],
+        ['Зварив борщ за рецептом з інтернету.', 'Бабуся подивилася й подзвонила в інтернет.'],
+        ['Чому бухгалтер спить спокійно?', 'Бо рахує не овець, а чужі гроші.'],
+        ['Подарував дружині абонемент у спортзал.', 'Тепер сам там і живу.'],
+        ['Кіт приніс мишу й поклав біля ноутбука.', 'Каже: тримай, твоя ж не працює.'],
+        ['На співбесіді спитали про мою слабкість.', 'Кажу: чесність. — Це не слабкість. — А мені байдуже, що ви думаєте.'],
+        ['Вирішив заощаджувати й перестав пити каву в кав\'ярнях.', 'Тепер п\'ю там чай.'],
+        ['Чому рибалка не вміє показувати маленьке?', 'Руки ближче не сходяться.'],
+        ['Купили квартиру з видом на море.', 'Море намальоване, зате квартира в кредит справжня.'],
+        ['Учителька питає: «Чому запізнився?»', 'Бо ви почали без мене.'],
+        ['Робот-пилосос утік з дому.', 'Залишив записку: «Шкарпетки прибирайте самі».'],
+        ['Дід уперше поговорив з розумною колонкою.', 'Тепер колонка знає, як було за його часів.'],
+        ['Сказав дружині, що вона погано паркується.', 'Тепер ходжу пішки. Паркується чудово.'],
+        ['Кум, ти чого такий сумний?', 'Знайшов у зимовій куртці двісті гривень. — То радій! — Куртка дружини.'],
+        ['Дочекався тиші в домі.', 'Пішов перевіряти, що діти зламали.'],
+        ['Пес пройшов курси слухняності.', 'Тепер я сідаю за першою командою.'],
+        ['Чому сир у холодильнику найсміливіший?', 'Уночі залишається з татом сам на сам.'],
+        ['Запитав в екстрасенса, що мене чекає.', 'Каже: рахунок.'],
+        ['Вивчив англійську за місяць.', 'Англійці поки не знають.'],
+        ['Бабуся завела сторінку в інтернеті.', 'Уже нагодувала три тисячі підписників.'],
+        ['Збирав шафу за інструкцією.', 'Вийшов чудовий стіл.']
+    ];
+
+    var audio = null;
+
+    /* «Ба-дум-тсс»: два удари й тарілка. Звук синтезується, файлів не потрібно */
+    function rimshot() {
+        try {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audio = audio || new Ctx();
+            if (audio.resume) audio.resume();
+            var t = audio.currentTime + .03;
+            [[0, 190], [.17, 130]].forEach(function (d) {
+                var o = audio.createOscillator(), g = audio.createGain();
+                o.frequency.setValueAtTime(d[1], t + d[0]);
+                o.frequency.exponentialRampToValueAtTime(d[1] / 2.4, t + d[0] + .13);
+                g.gain.setValueAtTime(.4, t + d[0]);
+                g.gain.exponentialRampToValueAtTime(.001, t + d[0] + .16);
+                o.connect(g); g.connect(audio.destination);
+                o.start(t + d[0]); o.stop(t + d[0] + .18);
+            });
+            var len = Math.floor(audio.sampleRate * .7), buf = audio.createBuffer(1, len, audio.sampleRate), data = buf.getChannelData(0);
+            for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+            var n = audio.createBufferSource(), f = audio.createBiquadFilter(), v = audio.createGain();
+            n.buffer = buf; f.type = 'highpass'; f.frequency.value = 6000; v.gain.value = .22;
+            n.connect(f); f.connect(v); v.connect(audio.destination);
+            n.start(t + .42);
+        } catch (e) {}
+    }
+
+    /* Смуга «Анекдот»: перше натискання відкриває кінцівку, друге дає новий жарт */
+    function jokeBand() {
+        var order = JOKES.map(function (j) { return { j: j, w: Math.random() }; }).sort(function (a, b) { return a.w - b.w; });
+        var at = 0, open = false;
+        var el = $('<div class="ss-joke selector"><div class="ss-joke__face"></div><div class="ss-joke__text"><div class="ss-joke__start"></div><div class="ss-joke__end"></div></div><div class="ss-joke__more"></div></div>');
+
+        function paint() {
+            var j = order[at].j;
+            el.toggleClass('ss-joke--open', open);
+            el.find('.ss-joke__face').html(face(open ? 5 : 3, '#ffd91a'));
+            el.find('.ss-joke__start').text(j[0]);
+            el.find('.ss-joke__end').text(j[1]);
+            el.find('.ss-joke__more').text(open ? 'Ще анекдот' : 'І що далі?');
+        }
+        paint();
+        return el.on('hover:enter', function () {
+            open = !open;
+            if (!open) at = (at + 1) % order.length;
+            else rimshot();
+            paint();
+            if (open) throwLaughs(el.find('.ss-joke__face'), 7);
+        });
+    }
+
     /* «Розсміши мене»: барабан коміків зупиняється на випадковому відео */
     function openLaugh(people) {
         var m = openModal('_laugh', '<div class="ss-modal__title">Розсміши мене</div><div class="ss-drum"><img alt=""></div><div class="ss-modal__word"></div><div class="ss-modal__foot"></div>');
         var net = new Lampa.Reguest(), run = 0, prev = null;
 
-        function photo(c) { return tmdbImg(people[c.tmdb]) || logo(c.channel); }
-
         var pool = COMICS.map(function (c) {
             var ids = c.channel ? ['UU' + c.channel.slice(2)] : [];
             c.shows.map(resolveItem).forEach(function (r) { if (r) ids = ids.concat(itemPlaylists(r.it)); });
-            return { c: c, ids: ids, img: photo(c) };
+            return { c: c, ids: ids, img: comicPhoto(c, people) };
         }).filter(function (x) { return x.ids.length && x.img; });
 
         function any(list) { return list[Math.floor(Math.random() * list.length)]; }
@@ -1437,10 +1551,12 @@
     function picture(src, cls, onError) {
         var img = $('<img loading="lazy" alt="">');
         if (cls) img.addClass(cls);
-        /* Сервер аватарок YouTube інколи обриває запит: дві повторні спроби */
-        var tries = /ggpht|googleusercontent/.test(src) ? 2 : 0;
+        /* Сервер аватарок YouTube відмовляє, коли запитів багато: беремо менший розмір
+         * і пробуємо ще чотири рази з дедалі довшою паузою */
+        var avatar = /ggpht|googleusercontent/.test(src), tries = 0;
+        if (avatar) src = src.replace(/=s\d+/, '=s400');
         img.on('error', function () {
-            if (tries-- > 0) return void setTimeout(function () { img.attr('src', src + '?' + tries); }, 900);
+            if (avatar && tries < 4) return void setTimeout(function () { img.attr('src', src + '?' + tries); }, 900 * Math.pow(2.2, tries++) + Math.random() * 900);
             img.remove();
             if (onError) onError();
         });
@@ -1504,7 +1620,7 @@
             meta: first.channelTitle || studio.name,
             img: first.img,
             logo: logo(first.channel),
-            badge: it.s ? plural(it.s.length, 'сезон', 'сезони', 'сезонів') : (total ? total + ' відео' : ''),
+            badge: it.s ? plural(it.n || it.s.length, 'сезон', 'сезони', 'сезонів') : (total ? total + ' відео' : ''),
             onEnter: function () { openItem(it, studio); }
         }).on('hover:long', function () { if (it.tv) openYoutube(it, studio); });
     }
@@ -1537,7 +1653,7 @@
         var el = $('<div class="ss-comic selector"><div class="ss-comic__photo"><span>' + esc(initials(comic.name)) + '</span></div>' +
             '<div class="ss-comic__info"><div class="ss-comic__name">' + esc(comic.name) + '</div><div class="ss-comic__role">' + esc(comic.role) + '</div></div>' +
             '<div class="ss-rate" data-ss-rate="' + comic.id + '">' + rateHtml(comic.id) + '</div></div>');
-        var src = tmdbImg(people[comic.tmdb]) || logo(comic.channel);
+        var src = comicPhoto(comic, people);
         if (src) el.find('.ss-comic__photo').append(picture(src).css('object-position', comic.crop || ''));
         return el.on('hover:enter', function () { openComic(comic); }).on('hover:long', function () { openRate(comic); });
     }
@@ -1550,7 +1666,7 @@
 
     /* Афіша коміка: на головній — «Комік дня», на його сторінці — заголовок */
     function comicHero(comic, people, label, buttons) {
-        var photo = tmdbImg(people[comic.tmdb], 'w500'), avatar = logo(comic.channel);
+        var photo = comicPhoto(comic, people, 'w500');
         var el = $('<div class="ss-hero">' + flower('ss-flower--orange', ORANGE) + '<div class="ss-hero__photo"></div>' + flower('ss-flower--lime', LIME) +
             '<div class="ss-bub">' + LAUGHS[COMICS.indexOf(comic) % LAUGHS.length] + '</div><div class="ss-hero__body">' +
             (label ? '<div class="ss-hero__label">' + esc(label) + '</div>' : '') + '<div class="ss-hero__role">' + esc(comic.role) + '</div>' +
@@ -1558,7 +1674,7 @@
             '<div class="ss-score" data-ss-score="' + comic.id + '">' + scoreHtml(comic.id) + '</div><div class="ss-actions"></div></div></div>');
         var box = el.find('.ss-hero__photo');
         var letters = function () { box.append('<div class="ss-hero__initials">' + esc(initials(comic.name)) + '</div>'); };
-        if (photo || avatar) box.append(picture(photo || avatar, '', letters).css('object-position', comic.crop || ''));
+        if (photo) box.append(picture(photo, '', letters).css('object-position', comic.crop || ''));
         else letters();
         buttons.forEach(function (b) { el.find('.ss-actions').append(b); });
         return el;
@@ -1918,7 +2034,7 @@
 
         var BUILD = {
             home: function (pane) {
-                var withPhoto = COMICS.filter(function (c) { return people[c.tmdb] || logo(c.channel); });
+                var withPhoto = COMICS.filter(function (c) { return comicPhoto(c, people); });
                 var star = withPhoto[Math.floor(Date.now() / 86400000) % (withPhoto.length || 1)] || COMICS[0];
                 var hero = comicHero(star, people, 'Комік дня', [
                     button('Дивитися шоу', '', function () { openComic(star); }).addClass('ss-btn--main'),
@@ -1931,6 +2047,8 @@
 
                 var comics = self.line(pane, 'Популярні коміки');
                 COMICS.forEach(function (c) { comics.add(comicCard(c, people)); });
+
+                pane.append(self.bind(jokeBand()));
 
                 fillLine(self, self.line(pane, 'Топ шоу'), TOP_SHOWS.map(resolveItem).filter(Boolean), meta);
 
@@ -2176,6 +2294,7 @@
                                 var line = self.line(self.page, g[1]);
                                 credits[g[0]].forEach(function (card) { line.add(posterCard(card, g[2])); });
                             });
+                            if (comic.photo && !people[comic.tmdb]) self.page.append($('<div class="ss-credit"></div>').text('Фото: ' + comic.photo + ', Вікісховище, обрізано'));
                             self.ready();
                             loadRatings();
                         });
