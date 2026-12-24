@@ -1047,15 +1047,6 @@
             tv: 'Подобається плагін? Наведіть камеру телефона на код', touch: 'Подобається плагін? Можна віддячити через monobank' });
     }
 
-    /* Сторінка голосування (тека golos): її можна надіслати в будь-який чат, оцінки спільні з плагіном */
-    var VOTE_URL = 'https://fikus-sup4ik.github.io/lampa-studio-shows/golos/';
-    var VOTE_QR = '1fc19fb7f 1049f0041 175ba7f5d 17585a45d 175ba725d 1052f9c41 1fd55557f 1263c00 17c0aa67c 1bb51e66d 96229896 18c5281e fd70a598 e1afbbcb 17da450de 1d0dd3eec 1ae6486b9 131f8366d 13636d4b6 d2ac0fbc 1d5a7e79b 1519a7e45 16e671c86 1609e7d5c 144eea7f1 1bdfd15 1fc2f8756 105e31f1f 1755e45fb 175e3ef97 175d4586c 104456894 1fde19322'.split(' ');
-
-    function openVotePage() {
-        openQr({ id: '_vote', title: 'Голосувати може кожен', url: VOTE_URL, qr: VOTE_QR, open: 'Відкрити сторінку',
-            tv: 'Наведіть камеру телефона на код і надішліть сторінку друзям', touch: 'Відкрийте сторінку й надішліть її в чат' });
-    }
-
     /* Чого барабан не пропонує: випуски пам'яті, збори, трагічні новини */
     var SAD = /пам.?ят|памят|загин|загиб|помер|умер|жалоб|скорбот|похорон|траг[іе]д|некролог/i;
 
@@ -2188,7 +2179,6 @@
                 }
 
                 tools.append(self.bind(button('Голосувати підряд', face(5), run).addClass('ss-btn--main'), tools));
-                tools.append(self.bind(button('Для друзів без Lampa', '', openVotePage), tools));
                 tools.append('<div class="ss-voted"></div>');
                 COMICS.forEach(function (c) {
                     var card = comicCard(c, people).off('hover:enter hover:long')
