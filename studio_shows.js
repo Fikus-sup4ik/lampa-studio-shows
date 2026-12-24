@@ -406,46 +406,46 @@
      * channel — власний YouTube-канал (логотип, якщо немає фото)
      * ================================================================== */
     var COMICS = [
-        { id: 'zhydkov', fun: '4lqG_mzznl8/default 496 302 457', name: 'Валерій Жидков', role: 'Стендап, Квартал 95', channel: 'UCPwW19wBoUxYb5VOXOrw14w', shows: [{ t: 'Стендап на дивані', p: 'PLDLDOQwUMD3yCOR7c3SInoAlRDEw1III4' }, { t: 'Виступи у «Вечірньому Кварталі»', p: 'PLDLDOQwUMD3zKe2Gw_1v8R8TGsJkXz5_I' }, { t: 'Гуднайтшоу', p: 'PLDLDOQwUMD3wH955HK-1Z4ncPsoQRZgzS' }, 'kvartal:Чисто News'] },
-        { id: 'mandziuk', fun: 'h8iK6aYMdH8/default 904 173 346', name: 'Лєра Мандзюк', role: 'Стендап, Жіночий Квартал', tmdb: 6603953, channel: 'UCEsaVhg_yEhXW_H0BcMBnaw', shows: [{ t: 'Стендап Лєри Мандзюк', p: 'PLqxvhkkVGjnHYt_hxrSWayK5muPIoA3CA' }, { t: 'Жіночий Квартал — повні випуски', p: 'PLL9jC0Fs2ExnaSJfqlvokriRfJZKKrG5E' }] },
-        { id: 'koshovyi', fun: 'ta_2VLzDKmI/default 722 230 457', name: 'Євген Кошовий', role: 'Квартал 95', tmdb: 1018835, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Чисто News', 'kvartal:Слуга народу'] },
-        { id: 'tkach', fun: '9mslftCG6cg/default 288 240 457', name: 'Юрій Ткач', role: 'Квартал 95', tmdb: 1688973, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У', 'kvartal:Вечірній Квартал — повні випуски'] },
-        { id: 'shumko', fun: 'HSpyuM8cUOs/default 640 201 346', name: 'Володимир Шумко', role: 'Стендап, імпровізація', tmdb: 3359244, shows: [{ t: 'Дуже Серйозна Розмова', p: 'PLVrhQ2lEtHFs' }, { t: 'Територіальна освіта', p: 'PLdY0gE3qXtODt8SdzPzLJLM0K5j9_AYwa' }, { t: 'Шоу історій', p: 'PLL7-GqOPKeYP17DIW_a0RX8KvWxt9M_Ww' }, 'standup:Improv Live Show'] },
-        { id: 'pikalov', fun: 'VSYatW6xNWg/1 770 312 529', name: 'Олександр Пікалов', role: 'Квартал 95', tmdb: 1722874, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] },
-        { id: 'lastochkin', fun: 'yzpRHWHPe5I/default 1068 268 423', name: 'Ігор Ласточкін', role: 'Ліга Сміху, Країна У', tmdb: 2099894, shows: ['kvartal:Ліга Сміху', 'standup:Країна У', 'kvartal:Готель Галіція'] },
-        { id: 'astafieva', fun: 'WTbgQyTU3yQ/default 750 288 505', name: 'Даша Астаф\'єва', role: 'Акторка комедій, співачка', tmdb: 1706417, crop: '50% 50%', shows: [] },
-        { id: 'tymoshenko', fun: 'd6cQZpuKmkQ/default 640 240 375', name: 'Антон Тимошенко', role: 'Стендап', tmdb: 3656713, shows: ['standup:Підпільний Стендап'] },
-        { id: 'baidak', fun: 'ZVCGskpVCoc/default 374 278 528', name: 'Василь Байдак', role: 'Стендап', tmdb: 4151700, channel: 'UCDJv3_4ptPjgHSWJ_f30KaA', shows: [{ t: 'Український стендап', p: 'PLkblArNzUTlxRq-Ah6Wte_FLDSeok9jtV' }, { t: 'Цейво подкаст', s: [['1 сезон', 'PLkblArNzUTly2eE84BwRU7xDNbgd9AyEB'], ['2 сезон', 'PLkblArNzUTlyt9mHKjdvJm31m1vmL8KY5']] }] },
-        { id: 'shchehel', fun: 'xG5alj6zii8/default 1073 202 404', name: 'Андрій Щегель', role: 'Стендап', channel: 'UCE3bpZGD2cuyETsGM02p5cA', shows: [] },
-        { id: 'berezhko', fun: 'SmBalueN8Dc/default 394 230 404', name: 'Андрій Бережко', role: 'Стендап', channel: 'UC8AmKDLGaWrkJqflv7ZEsPQ', shows: [{ t: 'Сольний стендап', p: 'PLijSGtivwxGgq6YbbHlS7z6So1-p2uHGg' }, 'standup:Рофли', 'standup:Я знаю, де ти живеш'] },
-        { id: 'martyniuk', fun: 'Qn9oBhmICgM/default 1024 230 433', name: 'Славік Мартинюк', role: 'Стендап', channel: 'UC8e827ZUNj7vDESIUV2u_sg', shows: [{ t: 'Сольний стендап', p: 'PLZzqhYlpLmxc' }, 'standup:Медичні історії', 'standup:Злучка'] },
-        { id: 'pinchuk', fun: 'xuCOZ6wFvuE/default 904 220 394', name: 'Паша Пінчук', role: 'Стендап', channel: 'UCb5z8rkQv3jTo14UTC4__dA', shows: [{ t: 'Імпровізація з глядачами', p: 'PLd-_4v4GJqSamcau6y1EulLG1R62tJiaj' }, 'standup:Рофли', 'standup:Не проблема'] },
-        { id: 'hunchenko', fun: 'zklXBqbR2Fg/default 278 216 423', name: 'Вєста Гунченко', role: 'Стендап', channel: 'UCpCgvBz-V0OveQheWWSfqJQ', shows: [{ t: 'Сольний стендап', p: 'PLjEPJNTFcfyyicZGir5uVdwnAvcrrz0hG' }, { t: 'Подкаст «Я спитаю в мами»', p: 'PLjEPJNTFcfywobj6KYs-KTkl0HXOrJBPe' }] },
-        { id: 'safarov', fun: 'i0-0kYRDxa4/default 1048 258 457', name: 'Джейхун Сафаров', role: 'Стендап', channel: 'UC9UvHrpt-kwqEgq3oaRaRBw', shows: [{ t: 'Імпровізація з глядачами', p: 'PL7MDKyUKi81qjoMSysYPGQqL8lOhEE7xn' }, 'standup:Розгони'] },
-        { id: 'bohachenko', fun: 'SgYr0NhhkK0/default 615 230 404', name: 'Бодя Богаченко', role: 'Стендап', channel: 'UCmCVgE6T545XRs5Rb2ZXU5g', shows: [{ t: 'Сольний стендап', p: 'PLrkYsk2oFJK2vX5jltZ6y0k5qP4w0KsL0' }, { t: 'Імпровізація з глядачами', p: 'PLrkYsk2oFJK0dpeoLUrUe0QVvznPDKD1X' }] },
-        { id: 'boiaryn', fun: 'fdaVDaMuTHc/default 934 258 433', name: 'Богдан Боярин', role: 'Стендап', channel: 'UCnsYJDIxSzeenzeaDIQ4GxQ', shows: [{ t: 'Імпровізація з глядачами', p: 'PL2CWEot52Bktj6gUpy8qoagFfTPlYVSIM' }, { t: 'Стендап', p: 'PL2CWEot52BkvVisMbUjmrKqhH34LkSWYL' }] },
-        { id: 'yaremii', fun: 'AxyzP2CZUy8/default 798 240 327', name: 'Тарас Яремій', role: 'Стендап', channel: 'UCvky-YRPQLMErSGGRdJcr3A', shows: [{ t: 'Усі відео', p: 'UUvky-YRPQLMErSGGRdJcr3A' }] },
-        { id: 'kropyva', fun: '9vuoDcflXko/default 274 220 423', name: 'Ольга Кропива', role: 'Стендап', channel: 'UC3cA8r0fYIJRIVThkbuC_GA', shows: [{ t: 'Сольний стендап', p: 'PLdrNm4G0mxwm5wTMcKLGA_g_2ujD328fo' }] },
-        { id: 'vyshynskyi', fun: 'B2ncecayy8w/default 1034 249 442', name: 'Макс Вишинський', role: 'Стендап', channel: 'UCOP4dYMfODUEykh_JkXW9sQ', shows: [{ t: 'Стендап-концерти', p: 'PLMIEYpyn2-oj4bmkhhxtw1a--N1ddHn2S' }, { t: 'Моя тобі порада', p: 'PLMIEYpyn2-oj1Gqg-q-GXSuztlcTvg0yk' }] },
-        { id: 'kravets', fun: 'MFOoELBlqDY/default 986 258 471', name: 'Олена Кравець', role: 'Квартал 95', tmdb: 1722846, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Жіночий Квартал', 'kvartal:Слуга народу'] },
-        { id: 'bulitko', fun: 'mx7fiRJGXiY/default 495 222 340', name: 'Вікторія Булітко', role: 'Дизель Шоу', tmdb: 2463733, shows: ['diesel:Дизель Шоу — найкращі номери', 'kvartal:Байки Митяя'] },
-        { id: 'prytula', fun: 'KsfpyUjVYic/default 616 240 457', name: 'Сергій Притула', role: 'Вар\'яти', tmdb: 1261201, shows: ['novyi:Вар\'яти', { t: 'Сергій Притула у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUjndJUpiKjRnyR7sY8R8DNx' }, 'novyi:Хто зверху?'] },
-        { id: 'danylko', fun: 'I8LCNEQQjI8/default 698 288 505', name: 'Андрій Данилко', role: 'Вєрка Сердючка', tmdb: 813882, shows: [] },
-        { id: 'krutoholov', fun: '2Bu8924AO6Q/default 769 246 372', name: 'Єгор Крутоголов', role: 'Дизель Шоу', tmdb: 4335388, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох', 'diesel:Папаньки'] },
-        { id: 'soponaru', fun: '1RX7MjKesio/2 730 264 433', name: 'Ірина Сопонару', role: 'Країна У', tmdb: 1688972, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У'] },
-        { id: 'hevko', fun: 'ZjKHHBusnxE/default 308 298 481', name: 'Віктор Гевко', role: 'Країна У', tmdb: 1688974, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Танька і Володька', 'kvartal:Готель Галіція', 'standup:Країна У'] },
-        { id: 'stadnytskyi', fun: '3llC9TDNHok/default 962 297 442', name: 'Тарас Стадницький', role: 'Країна У', tmdb: 2977484, shows: ['standup:Країна У', 'kvartal:Готель Галіція'] },
-        { id: 'ivanytsia', fun: 'zH5lhJgBJks/default 552 220 423', name: 'Олег Іваниця', role: 'Дизель Шоу', tmdb: 1314502, shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { id: 'hlushchenko', fun: 'R4Q2_2QxPvc/default 702 240 423', name: 'Яна Глущенко', role: 'Дизель Шоу', tmdb: 2379515, shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { id: 'zadniprovskyi', fun: 'BX_EhXUgQYM/1 602 264 457', name: 'Назар Задніпровський', role: 'Комедійний актор', tmdb: 2143247, shows: [] },
-        { id: 'zhohlo', fun: 'IYtWYBDX71Y/default 327 249 442', name: 'Володимир Жогло', role: 'Вар\'яти', tmdb: 6603811, shows: ['novyi:Вар\'яти', { t: 'Володимир Жогло у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUhOy22a4vVY5-hK906RIau9' }] },
-        { id: 'velykyi', fun: 'aJFV2imKNQY/default 620 336 529', name: 'Юрій Великий', role: 'Пародист', tmdb: 5846777, channel: 'UCwDF_86MbmsQp7cBtgIflJg', shows: [{ t: 'Сміємось — отже, не здаємось', p: 'PLxo5kyp72KUST4KsYrdGJyHEC_1HA9HNX' }, { t: 'Легендарні пародії', p: 'PLxo5kyp72KUQs6-HZcVsJn9rDX__-EqoP' }] },
-        { id: 'kazanin', fun: 'W8vLzukNhQU/1 528 264 481', name: 'Степан Казанін', role: 'Квартал 95', tmdb: 5125545, photo: 'Міністерство оборони України, CC BY 4.0', shows: ['kvartal:Вечірній Квартал — повні випуски', 'standup:Improv Live Show'] },
-        { id: 'smoryhin', fun: 'nRU5GLjzoK0/default 846 274 334', name: 'Євген Сморигін', role: 'Дизель Шоу', tmdb: 6676459, photo: 'Цветікова, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
-        { id: 'berezhok', fun: 'OOfxnMWCOWE/default 510 298 471', name: 'Олександр Бережок', role: 'Дизель Шоу', tmdb: 6679846, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
-        { id: 'hashenko', fun: 'uvrPiPu4J08/default 457 307 442', name: 'Євген Гашенко', role: 'Дизель Шоу', tmdb: 6679958, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { id: 'poplavska', fun: 'HmC0GWLei0c/default 914 202 404', name: 'Марина Поплавська', role: 'Дизель Шоу, 1970–2018', tmdb: 6680767, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { id: 'zelenskyi', fun: 'gJ47k5a1Pew/default 519 240 442', name: 'Володимир Зеленський', role: 'Квартал 95 до 2019 року', tmdb: 139459, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] }
+        { id: 'zhydkov', fun: '4lqG_mzznl8/default 496 302 457', face: '07U7d4MIOQU/default 45.1 33.3 58.7', name: 'Валерій Жидков', role: 'Стендап, Квартал 95', channel: 'UCPwW19wBoUxYb5VOXOrw14w', shows: [{ t: 'Стендап на дивані', p: 'PLDLDOQwUMD3yCOR7c3SInoAlRDEw1III4' }, { t: 'Виступи у «Вечірньому Кварталі»', p: 'PLDLDOQwUMD3zKe2Gw_1v8R8TGsJkXz5_I' }, { t: 'Гуднайтшоу', p: 'PLDLDOQwUMD3wH955HK-1Z4ncPsoQRZgzS' }, 'kvartal:Чисто News'] },
+        { id: 'mandziuk', fun: 'h8iK6aYMdH8/default 904 173 346', face: 'qGxLfR22mWc/default 76.3 32.0 61.3', name: 'Лєра Мандзюк', role: 'Стендап, Жіночий Квартал', tmdb: 6603953, channel: 'UCEsaVhg_yEhXW_H0BcMBnaw', shows: [{ t: 'Стендап Лєри Мандзюк', p: 'PLqxvhkkVGjnHYt_hxrSWayK5muPIoA3CA' }, { t: 'Жіночий Квартал — повні випуски', p: 'PLL9jC0Fs2ExnaSJfqlvokriRfJZKKrG5E' }] },
+        { id: 'koshovyi', fun: 'ta_2VLzDKmI/default 722 230 457', face: '/bCkWBMKUdzpaKyiNp9SywPDclzP.jpg 48.5 33.6 56.8', name: 'Євген Кошовий', role: 'Квартал 95', tmdb: 1018835, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Чисто News', 'kvartal:Слуга народу'] },
+        { id: 'tkach', fun: '9mslftCG6cg/default 288 240 457', face: '/7x9rVjnFoYSexFuHnvRODvNkguc.jpg 49.1 40.0 63.2', name: 'Юрій Ткач', role: 'Квартал 95', tmdb: 1688973, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У', 'kvartal:Вечірній Квартал — повні випуски'] },
+        { id: 'shumko', fun: 'HSpyuM8cUOs/default 640 201 346', face: '/8kl4MxoQI96uNE9HgQt4MI0SRsh.jpg 52.7 32.0 44.8', name: 'Володимир Шумко', role: 'Стендап, імпровізація', tmdb: 3359244, shows: [{ t: 'Дуже Серйозна Розмова', p: 'PLVrhQ2lEtHFs' }, { t: 'Територіальна освіта', p: 'PLdY0gE3qXtODt8SdzPzLJLM0K5j9_AYwa' }, { t: 'Шоу історій', p: 'PLL7-GqOPKeYP17DIW_a0RX8KvWxt9M_Ww' }, 'standup:Improv Live Show'] },
+        { id: 'pikalov', fun: 'VSYatW6xNWg/1 770 312 529', face: '/k8xz04upL5HLhS5G8s4ZH4HUPf3.jpg 43.1 32.8 51.2', name: 'Олександр Пікалов', role: 'Квартал 95', tmdb: 1722874, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] },
+        { id: 'lastochkin', fun: 'yzpRHWHPe5I/default 1068 268 423', face: '/zL5x2ahsz2YJCkLNip7akM6pPBK.jpg 47.9 41.6 60.0', name: 'Ігор Ласточкін', role: 'Ліга Сміху, Країна У', tmdb: 2099894, shows: ['kvartal:Ліга Сміху', 'standup:Країна У', 'kvartal:Готель Галіція'] },
+        { id: 'astafieva', fun: 'WTbgQyTU3yQ/default 750 288 505', face: '/gLVSdSpCiuSavg5e5LhVNKC5CZL.jpg 49.1 48.0 65.6', name: 'Даша Астаф\'єва', role: 'Акторка комедій, співачка', tmdb: 1706417, crop: '50% 50%', shows: [] },
+        { id: 'tymoshenko', fun: 'd6cQZpuKmkQ/default 640 240 375', face: '/79gsOecdEZ0D3ioBgFla26ROzfi.jpg 46.7 25.6 42.4', name: 'Антон Тимошенко', role: 'Стендап', tmdb: 3656713, shows: ['standup:Підпільний Стендап'] },
+        { id: 'baidak', fun: 'ZVCGskpVCoc/default 374 278 528', face: '/fG7IppnKni1EHX8hkbA9mjSGNOA.jpg 37.1 40.0 48.8', name: 'Василь Байдак', role: 'Стендап', tmdb: 4151700, channel: 'UCDJv3_4ptPjgHSWJ_f30KaA', shows: [{ t: 'Український стендап', p: 'PLkblArNzUTlxRq-Ah6Wte_FLDSeok9jtV' }, { t: 'Цейво подкаст', s: [['1 сезон', 'PLkblArNzUTly2eE84BwRU7xDNbgd9AyEB'], ['2 сезон', 'PLkblArNzUTlyt9mHKjdvJm31m1vmL8KY5']] }] },
+        { id: 'shchehel', fun: 'xG5alj6zii8/default 1073 202 404', face: 'WxPbH7bY0Eo/default 49.2 32.0 61.3', name: 'Андрій Щегель', role: 'Стендап', channel: 'UCE3bpZGD2cuyETsGM02p5cA', shows: [] },
+        { id: 'berezhko', fun: 'SmBalueN8Dc/default 394 230 404', face: 'SfMdXzrrX_g/default 69.9 32.0 62.7', name: 'Андрій Бережко', role: 'Стендап', channel: 'UC8AmKDLGaWrkJqflv7ZEsPQ', shows: [{ t: 'Сольний стендап', p: 'PLijSGtivwxGgq6YbbHlS7z6So1-p2uHGg' }, 'standup:Рофли', 'standup:Я знаю, де ти живеш'] },
+        { id: 'martyniuk', fun: 'Qn9oBhmICgM/default 1024 230 433', face: 'EsrKpBWUlUM/default 73.3 29.3 53.3', name: 'Славік Мартинюк', role: 'Стендап', channel: 'UC8e827ZUNj7vDESIUV2u_sg', shows: [{ t: 'Сольний стендап', p: 'PLZzqhYlpLmxc' }, 'standup:Медичні історії', 'standup:Злучка'] },
+        { id: 'pinchuk', fun: 'xuCOZ6wFvuE/default 904 220 394', face: '5LpIH2i2xVw/default 68.8 24.0 44.0', name: 'Паша Пінчук', role: 'Стендап', channel: 'UCb5z8rkQv3jTo14UTC4__dA', shows: [{ t: 'Імпровізація з глядачами', p: 'PLd-_4v4GJqSamcau6y1EulLG1R62tJiaj' }, 'standup:Рофли', 'standup:Не проблема'] },
+        { id: 'hunchenko', fun: 'zklXBqbR2Fg/default 278 216 423', face: 'AJIZC5Hg5LM/default 75.6 30.7 54.7', name: 'Вєста Гунченко', role: 'Стендап', channel: 'UCpCgvBz-V0OveQheWWSfqJQ', shows: [{ t: 'Сольний стендап', p: 'PLjEPJNTFcfyyicZGir5uVdwnAvcrrz0hG' }, { t: 'Подкаст «Я спитаю в мами»', p: 'PLjEPJNTFcfywobj6KYs-KTkl0HXOrJBPe' }] },
+        { id: 'safarov', fun: 'i0-0kYRDxa4/default 1048 258 457', face: 'FgCBEQBw6tE/default 42.1 34.7 56.0', name: 'Джейхун Сафаров', role: 'Стендап', channel: 'UC9UvHrpt-kwqEgq3oaRaRBw', shows: [{ t: 'Імпровізація з глядачами', p: 'PL7MDKyUKi81qjoMSysYPGQqL8lOhEE7xn' }, 'standup:Розгони'] },
+        { id: 'bohachenko', fun: 'SgYr0NhhkK0/default 615 230 404', face: 'Nv5jHo33a3I/default 73.3 36.0 61.3', name: 'Бодя Богаченко', role: 'Стендап', channel: 'UCmCVgE6T545XRs5Rb2ZXU5g', shows: [{ t: 'Сольний стендап', p: 'PLrkYsk2oFJK2vX5jltZ6y0k5qP4w0KsL0' }, { t: 'Імпровізація з глядачами', p: 'PLrkYsk2oFJK0dpeoLUrUe0QVvznPDKD1X' }] },
+        { id: 'boiaryn', fun: 'fdaVDaMuTHc/default 934 258 433', face: 'ipDwhg29zJM/default 77.4 33.3 50.7', name: 'Богдан Боярин', role: 'Стендап', channel: 'UCnsYJDIxSzeenzeaDIQ4GxQ', shows: [{ t: 'Імпровізація з глядачами', p: 'PL2CWEot52Bktj6gUpy8qoagFfTPlYVSIM' }, { t: 'Стендап', p: 'PL2CWEot52BkvVisMbUjmrKqhH34LkSWYL' }] },
+        { id: 'yaremii', fun: 'AxyzP2CZUy8/default 798 240 327', face: 'OzB99-G8sw8/default 38.7 34.7 49.3', name: 'Тарас Яремій', role: 'Стендап', channel: 'UCvky-YRPQLMErSGGRdJcr3A', shows: [{ t: 'Усі відео', p: 'UUvky-YRPQLMErSGGRdJcr3A' }] },
+        { id: 'kropyva', fun: '9vuoDcflXko/default 274 220 423', face: 'HRDdjCBAV6Y/default 72.2 26.7 46.7', name: 'Ольга Кропива', role: 'Стендап', channel: 'UC3cA8r0fYIJRIVThkbuC_GA', shows: [{ t: 'Сольний стендап', p: 'PLdrNm4G0mxwm5wTMcKLGA_g_2ujD328fo' }] },
+        { id: 'vyshynskyi', fun: 'B2ncecayy8w/default 1034 249 442', face: 'hyIoM2dHKiU/default 69.5 33.3 57.3', name: 'Макс Вишинський', role: 'Стендап', channel: 'UCOP4dYMfODUEykh_JkXW9sQ', shows: [{ t: 'Стендап-концерти', p: 'PLMIEYpyn2-oj4bmkhhxtw1a--N1ddHn2S' }, { t: 'Моя тобі порада', p: 'PLMIEYpyn2-oj1Gqg-q-GXSuztlcTvg0yk' }] },
+        { id: 'kravets', fun: 'MFOoELBlqDY/default 986 258 471', face: '/z3YPcVr3shmS0GWllcOuw2E8qCq.jpg 50.9 31.2 56.8', name: 'Олена Кравець', role: 'Квартал 95', tmdb: 1722846, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Жіночий Квартал', 'kvartal:Слуга народу'] },
+        { id: 'bulitko', fun: 'mx7fiRJGXiY/default 495 222 340', face: '/uu8wVClRR6zmxUZZcTsAdmXF8rE.jpg 50.3 41.6 64.0', name: 'Вікторія Булітко', role: 'Дизель Шоу', tmdb: 2463733, shows: ['diesel:Дизель Шоу — найкращі номери', 'kvartal:Байки Митяя'] },
+        { id: 'prytula', fun: 'KsfpyUjVYic/default 616 240 457', face: '/xprCQ46uSN6kUvPunKSvgpkpeS3.jpg 50.3 29.6 48.8', name: 'Сергій Притула', role: 'Вар\'яти', tmdb: 1261201, shows: ['novyi:Вар\'яти', { t: 'Сергій Притула у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUjndJUpiKjRnyR7sY8R8DNx' }, 'novyi:Хто зверху?'] },
+        { id: 'danylko', fun: 'I8LCNEQQjI8/default 698 288 505', face: '/xwlfin3sOLPj85Kp8P4sof2vpYm.jpg 49.1 46.4 64.8', name: 'Андрій Данилко', role: 'Вєрка Сердючка', tmdb: 813882, shows: [] },
+        { id: 'krutoholov', fun: '2Bu8924AO6Q/default 769 246 372', face: '/6dSMCDP4voSisf0z5chuTO6l96U.jpg 47.9 34.4 58.4', name: 'Єгор Крутоголов', role: 'Дизель Шоу', tmdb: 4335388, shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох', 'diesel:Папаньки'] },
+        { id: 'soponaru', fun: '1RX7MjKesio/2 730 264 433', face: '/616zygbAM74lbtaxNlBTuTx5773.jpg 50.3 40.8 62.4', name: 'Ірина Сопонару', role: 'Країна У', tmdb: 1688972, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У'] },
+        { id: 'hevko', fun: 'ZjKHHBusnxE/default 308 298 481', face: '/1xiIEg2h1TcLAjmPhcKDWRM4dso.jpg 53.9 32.8 49.6', name: 'Віктор Гевко', role: 'Країна У', tmdb: 1688974, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Танька і Володька', 'kvartal:Готель Галіція', 'standup:Країна У'] },
+        { id: 'stadnytskyi', fun: '3llC9TDNHok/default 962 297 442', face: '/no6wLERIDD8gtrN7lRgQEfG0rQ9.jpg 50.3 44.0 62.4', name: 'Тарас Стадницький', role: 'Країна У', tmdb: 2977484, shows: ['standup:Країна У', 'kvartal:Готель Галіція'] },
+        { id: 'ivanytsia', fun: 'zH5lhJgBJks/default 552 220 423', face: '/hH2W6r9jMqXZ4LEY3AdQKdxXT2t.jpg 47.9 36.8 58.4', name: 'Олег Іваниця', role: 'Дизель Шоу', tmdb: 1314502, shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'hlushchenko', fun: 'R4Q2_2QxPvc/default 702 240 423', face: '/vX0UeEbmTv4Z7kQ46Z54hqI6RGc.jpg 56.9 29.6 47.2', name: 'Яна Глущенко', role: 'Дизель Шоу', tmdb: 2379515, shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'zadniprovskyi', fun: 'BX_EhXUgQYM/1 602 264 457', face: '/tbBYf4afl7qTu2Jwk6onvrSZZZw.jpg 50.3 44.0 64.8', name: 'Назар Задніпровський', role: 'Комедійний актор', tmdb: 2143247, shows: [] },
+        { id: 'zhohlo', fun: 'IYtWYBDX71Y/default 327 249 442', face: '/tGN65aOoIxvhAA7lhGKtxc2k3YR.jpg 49.4 36.0 66.0', name: 'Володимир Жогло', role: 'Вар\'яти', tmdb: 6603811, shows: ['novyi:Вар\'яти', { t: 'Володимир Жогло у «Вар\'яти-шоу»', p: 'PLtaCSRdfmTUhOy22a4vVY5-hK906RIau9' }] },
+        { id: 'velykyi', fun: 'aJFV2imKNQY/default 620 336 529', face: 'oT6N5idSRKk/default 50.4 50.7 85.3', name: 'Юрій Великий', role: 'Пародист', tmdb: 5846777, channel: 'UCwDF_86MbmsQp7cBtgIflJg', shows: [{ t: 'Сміємось — отже, не здаємось', p: 'PLxo5kyp72KUST4KsYrdGJyHEC_1HA9HNX' }, { t: 'Легендарні пародії', p: 'PLxo5kyp72KUQs6-HZcVsJn9rDX__-EqoP' }] },
+        { id: 'kazanin', fun: 'W8vLzukNhQU/1 528 264 481', face: 'photos/kazanin.jpg 40.3 53.1 80.6', name: 'Степан Казанін', role: 'Квартал 95', tmdb: 5125545, photo: 'Міністерство оборони України, CC BY 4.0', shows: ['kvartal:Вечірній Квартал — повні випуски', 'standup:Improv Live Show'] },
+        { id: 'smoryhin', fun: 'nRU5GLjzoK0/default 846 274 334', face: 'photos/smoryhin.jpg 50.0 45.9 74.5', name: 'Євген Сморигін', role: 'Дизель Шоу', tmdb: 6676459, photo: 'Цветікова, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
+        { id: 'berezhok', fun: 'OOfxnMWCOWE/default 510 298 471', face: 'photos/berezhok.jpg 47.4 50.0 94.9', name: 'Олександр Бережок', role: 'Дизель Шоу', tmdb: 6679846, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
+        { id: 'hashenko', fun: 'uvrPiPu4J08/default 457 307 442', face: 'photos/hashenko.jpg 47.4 52.6 94.9', name: 'Євген Гашенко', role: 'Дизель Шоу', tmdb: 6679958, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'poplavska', fun: 'HmC0GWLei0c/default 914 202 404', face: 'photos/poplavska.jpg 55.1 46.9 88.8', name: 'Марина Поплавська', role: 'Дизель Шоу, 1970–2018', tmdb: 6680767, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'zelenskyi', fun: 'gJ47k5a1Pew/default 519 240 442', face: '/jRFhTaLY4QOYPDQCunI3TfhJM7V.jpg 46.1 32.8 55.2', name: 'Володимир Зеленський', role: 'Квартал 95 до 2019 року', tmdb: 139459, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] }
     ];
 
     /* Ряд «Топ шоу» на початку сторінки */
@@ -538,6 +538,9 @@
         '.ss-smile.focus .ss-face{transform:rotate(8deg) scale(1.14)}',
         '.ss-smile.focus span{background:' + LIME + ';box-shadow:0 0 0 .2em #fff,0 0 0 .45em ' + INK + '}',
 
+        '.ss-pop span{display:none}',
+        '.ss-pop img{-webkit-filter:grayscale(1) contrast(1.15) brightness(1.3);filter:grayscale(1) contrast(1.15) brightness(1.3);mix-blend-mode:multiply}',
+        '.ss-pop:after{content:"";border-radius:inherit;position:absolute;left:0;top:0;right:0;bottom:0;background:' + INK + ';box-shadow:0 0 0 .5em ' + INK + ';mix-blend-mode:lighten;pointer-events:none}',
         '.ss-credit{padding:1em 2.4em 0;font-size:.95em;font-weight:500}',
         /* анекдот */
         '.ss-joke{position:relative;display:flex;align-items:center;min-height:9.4em;box-sizing:border-box;margin:.4em 2em 2.2em;padding:1.1em 1.8em;border-radius:2.4em;background:#fff;box-shadow:0 .45em 0 rgba(42,20,82,.2)}',
@@ -953,7 +956,7 @@
 
         function say(text, small) { m.find('.ss-modal__word').toggleClass('ss-modal__word--small', !!small).text(text); }
 
-        if (opt.photo) m.find('.ss-modal__photo').append(comicPicture(comic, opt.photo));
+        if (opt.photo) comicPicture(m.find('.ss-modal__photo'), comic, opt.photo);
 
         function step() {
             var open = !m.closed;
@@ -1173,7 +1176,8 @@
 
         function show(img, x) {
             function plain() { img.attr('style', '').attr('src', x.img); }
-            if (x.c.fun) funFace(img, x.c, false, plain); else { img.off('.fun'); plain(); }
+            popStyle(img.parent(), x.c);
+            placeFace(img, x.c, false, plain);
         }
         function spin() {
             var id = ++run, steps = still() ? [] : [70, 70, 75, 80, 90, 100, 120, 150, 190, 240, 300], k = 0, stopped = false, got;
@@ -1605,31 +1609,84 @@
 
     /* ------------------------------ картки ------------------------------ */
 
-    /* Смішний кадр із виступу: fun = 'відео/кадр x y сторона' — центр і сторона квадрата
-     * навколо обличчя на кадрі 1280x720. Малий розмір має чорні смуги згори й знизу, 4:3 */
-    function funFace(img, comic, big, onError) {
-        var f = comic.fun.split(' '), id = f[0].split('/'), tall = big ? 720 : 960;
-        img.off('.fun').on('error.fun', function () {
-            if (big) return funFace(img, comic, false, onError);
-            img.off('.fun');
-            onError();
-        }).on('load.fun', function () {
-            if (this.naturalWidth === 120) img.triggerHandler('error.fun');
-        }).css({
-            position: 'absolute', left: '50%', top: '50%', width: 'auto', maxWidth: 'none', height: tall / f[3] * 100 + '%',
-            transform: 'translate(-' + f[1] / 12.8 + '%,-' + (+f[2] + (tall - 720) / 2) / tall * 100 + '%)'
-        }).attr('src', 'https://i.ytimg.com/vi/' + id[0] + '/' + (big ? 'maxres' : 'sd') + id[1] + '.jpg');
-        return img;
+    /* Налаштування «Смішні фото коміків» */
+    function funny() {
+        var v = Lampa.Storage.field(PLUGIN + '_funny');
+        return v !== false && v !== 'false';
     }
-    /* Фото коміка: смішний кадр, а якщо він не відкрився — звичайний портрет src */
-    function comicPicture(comic, src, big, onError) {
-        function plain() { return picture(src, '', onError).css('object-position', comic.crop || ''); }
-        if (!comic.fun) return plain();
-        var img = $('<img alt="">');
-        return funFace(img, comic, big, function () {
-            if (src) img.replaceWith(plain());
-            else { img.remove(); if (onError) onError(); }
-        });
+    /* Кадр навколо обличчя.
+     * fun  = 'відео/кадр x y сторона' — смішний кадр з YouTube, числа на кадрі 1280x720.
+     * face = 'адреса x y сторона' — звичайний портрет, числа у відсотках: x від ширини, y і сторона
+     *        від висоти. Адреса: /файл.jpg з TMDB, photos/… або відео/кадр з YouTube.
+     * Малий розмір YouTube має чорні смуги згори й знизу, 4:3 */
+    function comicFrame(comic, big) {
+        var f = ((funny() ? comic.fun : comic.face) || '').split(' '), src = f[0], x, y, size;
+        if (!src) return null;
+        x = +f[1]; y = +f[2]; size = +f[3];
+        if (funny()) { x /= 12.8; y /= 7.2; size /= 7.2; }
+        if (src.charAt(0) === '/') src = tmdbImg(src, big ? 'w500' : 'w300');
+        else if (/^photos\//.test(src)) src = BASE + src;
+        else {
+            src = src.split('/');
+            src = 'https://i.ytimg.com/vi/' + src[0] + '/' + (big ? 'maxres' : 'sd') + src[1] + '.jpg';
+            if (!big) { y = 12.5 + y * 0.75; size *= 0.75; }
+        }
+        return { src: src, x: x, y: y, size: size };
+    }
+    function placeFace(img, comic, big, onError) {
+        var f = comicFrame(comic, big);
+        img.off('.face');
+        if (!f) return onError();
+        img.on('error.face', function () {
+            if (big) return placeFace(img, comic, false, onError);
+            img.off('.face');
+            onError();
+        }).on('load.face', function () {
+            if (this.naturalWidth === 120) img.triggerHandler('error.face');
+        }).css({
+            position: 'absolute', left: '50%', top: '50%', width: 'auto', maxWidth: 'none', height: 10000 / f.size + '%',
+            transform: 'translate(-' + f.x + '%,-' + f.y + '%)'
+        }).attr('src', f.src);
+    }
+    /* Звичайні портрети в одному стилі: чорно-біле фото на кольоровій наліпці */
+    var POP = ['#ffd21f', '#7fdcff', '#c8f031', '#ff9a62', '#c3a8ff', '#8ff0b8'];
+    function popStyle(box, comic) {
+        box.toggleClass('ss-pop', !funny()).css('background-color', funny() ? '' : POP[COMICS.indexOf(comic) % POP.length]);
+    }
+    /* Фото коміка в рамку box; якщо кадр не відкрився — портрет src цілком */
+    function comicPicture(box, comic, src, big, onError) {
+        function none() { // жодне фото не відкрилося — лишаються ініціали
+            box.removeClass('ss-pop').css('background-color', '');
+            if (onError) onError();
+        }
+        function draw() {
+            var img = $('<img alt="">');
+            box.children('img').remove();
+            popStyle(box, comic);
+            box.append(img);
+            placeFace(img, comic, big, function () {
+                img.remove();
+                if (src) box.append(picture(src, '', none).css('object-position', comic.crop || ''));
+                else none();
+            });
+        }
+        box.addClass('ss-photo').data('ssDraw', draw);
+        draw();
+    }
+    function photoCredit(comic, people) {
+        var el = $('<div class="ss-credit ss-photo"></div>');
+        function draw() {
+            var f = funny() ? comic.fun : comic.face || '';
+            el.text('Фото: ' + (/^[\w-]{11}\//.test(f) ? 'кадр із відео на YouTube' :
+                comic.photo && (/^photos/.test(f) || !people[comic.tmdb]) ? comic.photo + ', Вікісховище, обрізано' : comic.tmdb ? 'TMDB' : 'канал коміка на YouTube'));
+        }
+        el.data('ssDraw', draw);
+        draw();
+        return el;
+    }
+    /* Після зміни налаштування перемальовуємо вже відкриті сторінки */
+    function redrawPhotos() {
+        $('.ss-photo').each(function () { var draw = $(this).data('ssDraw'); if (draw) draw(); });
     }
     function picture(src, cls, onError) {
         var img = $('<img loading="lazy" alt="">');
@@ -1737,7 +1794,7 @@
             '<div class="ss-comic__info"><div class="ss-comic__name">' + esc(comic.name) + '</div><div class="ss-comic__role">' + esc(comic.role) + '</div></div>' +
             '<div class="ss-rate" data-ss-rate="' + comic.id + '">' + rateHtml(comic.id) + '</div></div>');
         var src = comicPhoto(comic, people);
-        if (src || comic.fun) el.find('.ss-comic__photo').append(comicPicture(comic, src));
+        comicPicture(el.find('.ss-comic__photo'), comic, src);
         return el.on('hover:enter', function () { openComic(comic); }).on('hover:long', function () { openRate(comic); });
     }
 
@@ -1756,9 +1813,8 @@
             '<div class="ss-hero__name">' + esc(comic.name).replace(' ', '<br>') + '</div>' +
             '<div class="ss-score" data-ss-score="' + comic.id + '">' + scoreHtml(comic.id) + '</div><div class="ss-actions"></div></div></div>');
         var box = el.find('.ss-hero__photo');
-        var letters = function () { box.append('<div class="ss-hero__initials">' + esc(initials(comic.name)) + '</div>'); };
-        if (photo || comic.fun) box.append(comicPicture(comic, photo, true, letters));
-        else letters();
+        var letters = function () { box.find('.ss-hero__initials').remove(); box.append('<div class="ss-hero__initials">' + esc(initials(comic.name)) + '</div>'); };
+        comicPicture(box, comic, photo, true, letters);
         buttons.forEach(function (b) { el.find('.ss-actions').append(b); });
         return el;
     }
@@ -2440,8 +2496,7 @@
                                 var line = self.line(self.page, g[1]);
                                 credits[g[0]].forEach(function (card) { line.add(posterCard(card, g[2])); });
                             });
-                            if (comic.fun) self.page.append($('<div class="ss-credit"></div>').text('Фото: кадр із відео на YouTube'));
-                            else if (comic.photo && !people[comic.tmdb]) self.page.append($('<div class="ss-credit"></div>').text('Фото: ' + comic.photo + ', Вікісховище, обрізано'));
+                            self.page.append(photoCredit(comic, people));
                             self.ready();
                             loadRatings();
                         });
@@ -2582,6 +2637,12 @@
     function addSettings() {
         if (!Lampa.SettingsApi) return;
         Lampa.SettingsApi.addComponent({ component: PLUGIN, name: 'Студії гумору', icon: MENU_ICON });
+        Lampa.SettingsApi.addParam({
+            component: PLUGIN,
+            param: { name: PLUGIN + '_funny', type: 'trigger', 'default': true },
+            field: { name: 'Смішні фото коміків', description: 'Так — смішні кадри з виступів. Ні — звичайні портрети в одному стилі.' },
+            onChange: redrawPhotos
+        });
         Lampa.SettingsApi.addParam({
             component: PLUGIN,
             param: { name: PLUGIN + '_yt_key', type: 'input', values: '', 'default': '', placeholder: 'вбудований ключ' },
