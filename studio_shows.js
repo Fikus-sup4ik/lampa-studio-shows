@@ -454,6 +454,34 @@
     /* Ряд «Український стендап» на головній */
     var STANDUP = ['standup:Підпільний Стендап', 'standup:Бродячий Стендап', 'standup:STAND UP Battle Club — концерти', 'standup:Андрій Бережко', 'standup:Славік Мартинюк', 'standup:Стендап в укритті', 'standup:Паша Пінчук', 'standup:Вєста Гунченко', 'standup:Розгони', 'standup:Standup UA', 'standup:Джейхун Сафаров', 'standup:Бодя Богаченко', 'standup:Ольга Кропива', 'standup:Тарас Яремій'];
 
+    /* Ряд студій одразу після «Коміка дня»: студія цілком або її шоу; name — підпис на картці */
+    var HOME_STUDIOS = [
+        { st: 'diesel', name: 'Дизель Шоу' }, { st: 'kvartal' }, { st: 'mama' }, { item: 'kvartal:Ігри Приколів' },
+        { item: 'kvartal:Ліга Сміху' }, { st: 'standup', name: 'Стендап' }
+    ];
+
+    /* Переможці Ліги Сміху: спершу чемпіони сезонів, далі володарі кубків, від нових до старих.
+     * p — плейлист команди з каналу «Ліга Сміху»; 'ids:…' — перелік відео, якщо плейлиста немає */
+    var WINNERS = [
+        { t: 'Ледве', year: '2025', won: 'Чемпіони 2025', p: 'ids:a3TvUNP9v6o,tJ8xvh3_3LM,RSYLmNqo4Vw,RTIl95fyysc,wfR2zkmJaeI,tEFCwbzQPWM,uDvJJ6rKWzQ,5nstSCE_d2o,VgJnpHoRHPA' },
+        { t: 'Дніпро', year: '2022', won: 'Чемпіони спецсезону 2022', p: 'PLP8qlV2aurYrhpRsbYz6UnxZMdLBtSmp5' },
+        { t: 'В активному пошуку', year: '2021', won: 'Чемпіони 2021, 8 сезон', p: 'PLP8qlV2aurYpZo6lGtHWmz19qDtJiULo8' },
+        { t: 'Горобчик', year: '2021', won: 'Чемпіони 2021, «Битва титанів». Зимовий кубок 2020', p: 'PLP8qlV2aurYpudqZ08C4d8Zy5vLXhf0AZ' },
+        { t: 'СМТ', year: '2020', won: 'Чемпіони 2020', p: 'PLP8qlV2aurYqOQ6QAe-XPzFW4TBCCzFRm' },
+        { t: 'Ветерани Космічних Військ', year: '2019', won: 'Чемпіони 2019', p: 'PLP8qlV2aurYr_GVgaYwSfjZAUvmYyECuI' },
+        { t: 'Стоянівка', year: '2017, 2018', won: 'Чемпіони 2017 і 2018', p: 'PLP8qlV2aurYpUVtVy1K0wpIcBET0vHbLy' },
+        { t: 'Загорецька Людмила Степанівна', year: '2017', won: 'Чемпіони 2017. Літній кубок 2018', p: 'PLP8qlV2aurYolP_webjmuiooTa2EYgBPy' },
+        { t: 'Прозорий Гонщик', year: '2016', won: 'Чемпіони 2016. Кубок чемпіонів 2019', p: 'PLP8qlV2aurYrM_rYTm7IFlOlC3CXnhNqM' },
+        { t: 'Два Капітани 1955', year: '2015', won: 'Чемпіони 2015, перший сезон', p: 'PLP8qlV2aurYrmwzzbxyKEPxsiRBO2BfYi' },
+        { t: 'Тріо різні і ведучі', year: '2015, 2019', won: 'Зимовий кубок 2015, Літній кубок 2019', p: 'PLP8qlV2aurYrdqqOBNaeqSTJv5rEKfs3T' },
+        { t: 'Стадіон Діброва', year: '2018', won: 'Зимовий кубок 2018', p: 'PLP8qlV2aurYo2tFMZxW6iNDzsWwE9gEuM' },
+        { t: 'Ніколь Кідман', year: '2017', won: 'Зимовий кубок 2017', p: 'PLP8qlV2aurYoEiFNKqR7QBfJjFo3OU3Z7' },
+        { t: 'Відпочиваємо разом', year: '2017', won: 'Літній кубок 2017', p: 'PLP8qlV2aurYqLuuEHB3r3BjBBIUgNKzkF' },
+        { t: 'Луганська збірна', year: '2017', won: 'Літній кубок 2017', p: 'PLP8qlV2aurYpa0FGWOXIy3pYBl1Jd9E8j' },
+        { t: 'Улюблене місто', year: '2016', won: 'Зимовий кубок 2016', p: 'PLP8qlV2aurYoM9K89ItDMbbx0-M3aLPUl' },
+        { t: 'VIP Тернопіль', year: '2016', won: 'Літній кубок 2016', p: 'PLP8qlV2aurYp8aysv0UVpWXDK2VntfDoV' }
+    ];
+
     /* 'студія:Назва' → { it, st } */
     function resolveItem(ref) {
         if (typeof ref !== 'string') return { it: ref, st: null };
@@ -623,6 +651,13 @@
         '.ss-badge{position:relative;overflow:hidden;width:5em;height:5em;border-radius:50%;border:.25em solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:' + LIME + ';font-weight:700;margin-right:1em;flex-shrink:0}',
         '.ss-badge img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}',
         '.ss-studio__name{' + FONT + 'font-size:1.15em;line-height:1.25}',
+        '.ss-line .ss-studio{display:inline-flex;width:auto;min-width:15em;padding:.8em 1.6em .8em .8em}',
+        '.ss-line .ss-studio .ss-badge{width:4.4em;height:4.4em}',
+        '.ss-line .ss-studio .ss-studio__name{white-space:nowrap}',
+        '.ss-card--won .ss-card__title{height:auto;min-height:1.3em}',
+        '.ss-card--won .ss-card__meta{white-space:normal;line-height:1.3;height:2.6em}',
+        '.ss-card--won .ss-card__badge{display:flex;align-items:center}',
+        '.ss-card--won .ss-card__badge svg{width:1.25em;height:1.25em;margin-right:.35em}',
         '.ss-studio__tag{font-size:1em;line-height:1.35;margin-top:.3em}',
 
         /* сітка та заголовки сторінок */
@@ -650,6 +685,11 @@
         '.ss-modal__word{' + FONT + 'font-size:1.4em;line-height:1.3;min-height:1.4em;padding-top:.35em}',
         '.ss-modal__word .ss-modal__sub{font-family:"Rubik",sans-serif;font-weight:500;font-size:.82em;line-height:1.35}',
         '.ss-modal__word--small{font-family:inherit;font-weight:700;font-size:1.2em}',
+        '.ss-asks{display:flex;justify-content:center;margin:1.3em 0 .9em}',
+        '.ss-ask{width:15em;margin:0 .7em;padding:1em .8em .9em;box-sizing:border-box;border-radius:2em;background:#fff;color:' + INK + ';transition:transform 140ms ' + EASE + '}',
+        '.ss-ask.focus{transform:scale(1.05);background:' + LIME + ';box-shadow:0 0 0 .4em ' + INK + '}',
+        '.ss-ask .ss-modal__photo{width:10em;height:10em}',
+        '.ss-ask__name{' + FONT + 'font-size:1.25em}',
         '.ss-modal__foot{display:flex;flex-wrap:wrap;justify-content:center;margin-top:1.1em}',
         '.ss-modal__foot .ss-btn{margin:0 .45em .6em}',
         '.ss-drum{width:17em;height:17em;margin:1.1em auto .8em;box-sizing:border-box;overflow:hidden;border:.7em solid #fff;border-radius:46% 54% 42% 58%/55% 45% 57% 43%;background:#fff;transform:rotate(-2deg)}',
@@ -708,6 +748,9 @@
         '.ss-tools--studios .ss-btn{flex-shrink:0;white-space:nowrap}',
         '.ss-modal__box{padding:1.4em .6em 1em;border-radius:2.4em}',
         '.ss-modal__title{font-size:1.5em}',
+        '.ss-ask{width:46%;margin:0 2%;padding:.8em .3em}',
+        '.ss-ask .ss-modal__photo{width:7.4em;height:7.4em}',
+        '.ss-ask__name{font-size:1.05em}',
         '.ss-pick{width:4.1em;height:4.1em;margin:0 .3em}',
         '.ss-drum{width:14em;height:14em}',
         '}',
@@ -733,6 +776,7 @@
     }
 
     var ICONS = {
+        cup: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.900V18h4v3H7v-3h4v-3.100A5 5 0 0 1 7.400 12H7a4 4 0 0 1-4-4V5h3V3Zm0 4H5v1a2 2 0 0 0 1 1.700V7Zm12 0v2.700A2 2 0 0 0 19 8V7h-1Z"/></svg>',
         heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.500S3 15 3 8.800A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9 2.300c0 6.200-9 11.700-9 11.700Z"/></svg>',
         open: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5L7 4.5Z"/></svg>',
         search: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>',
@@ -1002,6 +1046,31 @@
         m.focus(m.find('.ss-pick')[(mine || 3) - 1]);
         opened = true;
         if (Lampa.Storage.field('navigation_type') === 'touch') paint(mine); // на дотик нічого не підказуємо
+    }
+
+    /* Перший запуск: які фото коміків показувати. Далі це міняється в налаштуваннях */
+    function askPhotos(people) {
+        if (Lampa.Storage.get(PLUGIN + '_asked', '') || Lampa.Storage.get(PLUGIN + '_funny', '') !== '') return;
+        var comic = COMICS.filter(function (c) { return c.id === 'koshovyi'; })[0], src = comicPhoto(comic, people);
+        if (!src) return;
+        Lampa.Storage.set(PLUGIN + '_asked', '1');
+        var m = openModal('_ask', '<div class="ss-modal__title">Які фото коміків показувати?</div><div class="ss-asks"></div><div class="ss-modal__sub">Змінити можна в налаштуваннях: «Студії гумору»</div>');
+
+        function option(title, value) {
+            var el = $('<div class="ss-ask selector"><div class="ss-modal__photo"></div><div class="ss-ask__name">' + title + '</div></div>');
+            var box = el.find('.ss-modal__photo'), img = $('<img alt="">');
+            function plain() { img.attr('style', '').css('object-position', comic.crop || '').attr('src', src); }
+            box.append(img);
+            if (value) placeFace(img, comic, false, plain, true); else plain();
+            m.find('.ss-asks').append(el.on('hover:focus', function () { m.last = el[0]; }).on('hover:enter', function () {
+                Lampa.Storage.set(PLUGIN + '_funny', value);
+                m.close();
+                redrawPhotos();
+            }));
+        }
+        option('Смішні', true);
+        option('Звичайні', false);
+        m.focus(m.find('.ss-ask')[0]);
     }
 
     /* «Підтримати автора»: QR-код monobank; на телефоні ще й кнопка, бо власний екран не відскануєш */
@@ -1326,6 +1395,10 @@
         Lampa.Player.playlist(list);
     }
 
+    function videoIds(playlist) {
+        return /^ids:/.test(playlist) ? playlist.slice(4).split(',') : null;
+    }
+
     function itemPlaylists(it) {
         if (it.p) return [it.p];
         if (it.s) return it.s.map(function (x) { return x[1]; });
@@ -1339,6 +1412,10 @@
 
     function loadMeta(ids, done) {
         if (!metaMem) metaMem = cacheGet('meta3', CACHE_META) || {};
+        ids.forEach(function (id) { // перелік відео: обкладинка першого, запит не потрібен
+            var list = videoIds(id);
+            if (list) metaMem[id] = { img: 'https://i.ytimg.com/vi/' + list[0] + '/sddefault.jpg', count: list.length };
+        });
         var need = ids.filter(function (id) { return !metaMem[id]; });
         if (!need.length) return done(metaMem);
 
@@ -1419,6 +1496,11 @@
     }
 
     function fetchPlaylist(net, playlist, token, limit, done, fail) {
+        var list = videoIds(playlist);
+        if (list) return net.silent(ytUrl('videos', { part: 'snippet', id: list.join(','), maxResults: 50 }), function (json) {
+            (json.items || []).forEach(function (v) { v.snippet.resourceId = { videoId: v.id }; });
+            done(parseVideos(json), '');
+        }, function () { fail('Не вдалося завантажити відео'); });
         var p = { part: 'snippet', playlistId: playlist, maxResults: limit };
         if (token) p.pageToken = token;
         net.silent(ytUrl('playlistItems', p), function (json) {
@@ -1612,12 +1694,12 @@
     }
     /* Смішний кадр із виступу: fun = 'відео/кадр x y сторона' — центр і сторона квадрата
      * навколо обличчя на кадрі 1280x720. Малий розмір має чорні смуги згори й знизу, 4:3 */
-    function placeFace(img, comic, big, onError) {
+    function placeFace(img, comic, big, onError, force) {
         img.off('.face');
-        if (!funny() || !comic.fun) return onError();
+        if (!(force || funny()) || !comic.fun) return onError();
         var f = comic.fun.split(' '), id = f[0].split('/'), tall = big ? 720 : 960;
         img.on('error.face', function () {
-            if (big) return placeFace(img, comic, false, onError);
+            if (big) return placeFace(img, comic, false, onError, force);
             img.off('.face');
             onError();
         }).on('load.face', function () {
@@ -1752,6 +1834,29 @@
             .on('hover:enter', function () {
                 Lampa.Activity.push({ url: '', title: st.name, component: PLUGIN + '_studio', studio: st.id, page: 1 });
             });
+    }
+
+    /* Картка в ряду студій на головній */
+    function homeStudio(x, meta) {
+        if (x.st) {
+            var st = findStudio(x.st), card = studioCard(st);
+            card.find('.ss-studio__tag').remove();
+            card.find('.ss-studio__name').text(x.name || st.name);
+            return card;
+        }
+        var r = resolveItem(x.item), img = (meta[r.it.p] || {}).img;
+        var el = $('<div class="ss-studio selector"><div class="ss-badge"></div><div class="ss-studio__name"></div></div>');
+        el.find('.ss-studio__name').text(x.name || r.it.t);
+        el.find('.ss-badge').text(r.it.t.charAt(0));
+        if (img) el.find('.ss-badge').append(picture(img));
+        return el.on('hover:enter', function () { openItem(r.it, r.st); });
+    }
+
+    /* Команда, що виграла кубок Ліги Сміху */
+    function winnerCard(w, meta) {
+        var el = wideCard({ title: w.t, meta: w.won, img: (meta[w.p] || {}).img, badge: w.year, onEnter: function () { openItem(w, findStudio('kvartal')); } });
+        el.addClass('ss-card--won').find('.ss-card__badge').prepend(ICONS.cup);
+        return el;
     }
 
     function initials(name) {
@@ -2135,9 +2240,21 @@
         addTab('Пошук', askSearch);
         addTab('Підтримати автора', openSupport).addClass('ss-tab--heart').prepend(ICONS.heart);
 
+        /* Питаємо, лише коли сторінку вже видно й пульт керує нею */
+        var start = self.start;
+        self.start = function () {
+            start();
+            setTimeout(function () {
+                var now = Lampa.Activity.active();
+                if (self.dead || !self.tab || !now || now.activity !== self.activity) return;
+                if (Lampa.Controller.enabled().name === 'content' && self.html.is(':visible')) askPhotos(people);
+            }, 400);
+        };
+
         this.create = function () {
             var html = self.mount(), ids = [];
             pick(function () { return true; }).forEach(function (x) { ids = ids.concat(itemPlaylists(x.it)); });
+            WINNERS.forEach(function (w) { ids.push(w.p); });
             loadAll(ids, function (m) {
                 meta = m;
                 loadLogos(comicChannels(), function () {
@@ -2178,6 +2295,13 @@
                 hero.append($('<div class="ss-smile selector">' + face(4, '#ffd91a') + '<span>Розсміши мене</span></div>').on('hover:enter', function () { openLaugh(people); }));
                 hero.find('.selector').each(function () { self.bind($(this), hero); });
                 pane.append(hero);
+
+                var studios = self.line(pane, 'Студії та шоу');
+                HOME_STUDIOS.forEach(function (x) { studios.add(homeStudio(x, meta)); });
+
+                var winners = self.line(pane, 'Вони виграли кубок Ліги Сміху');
+                WINNERS.forEach(function (w) { winners.add(winnerCard(w, meta)); });
+
                 historyLine(self, pane);
 
                 /* «Розсміши коміка» окремим рядом: кожен сезон своєю карткою */
