@@ -463,23 +463,23 @@
     /* Переможці Ліги Сміху: спершу чемпіони сезонів, далі володарі кубків, від нових до старих.
      * p — плейлист команди з каналу «Ліга Сміху»; 'ids:…' — перелік відео, якщо плейлиста немає */
     var WINNERS = [
-        { t: 'Ледве', year: '2025', won: 'Чемпіони 2025', p: 'ids:a3TvUNP9v6o,tJ8xvh3_3LM,RSYLmNqo4Vw,RTIl95fyysc,wfR2zkmJaeI,tEFCwbzQPWM,uDvJJ6rKWzQ,5nstSCE_d2o,VgJnpHoRHPA' },
+        { t: 'Ледве', year: '2025', won: 'Чемпіони 2025', coach: 'Тренерка: Маша Єфросиніна', p: 'ids:a3TvUNP9v6o,tJ8xvh3_3LM,RSYLmNqo4Vw,RTIl95fyysc,wfR2zkmJaeI,tEFCwbzQPWM,uDvJJ6rKWzQ,5nstSCE_d2o,VgJnpHoRHPA' },
         { t: 'Дніпро', year: '2022', won: 'Чемпіони спецсезону 2022', p: 'PLP8qlV2aurYrhpRsbYz6UnxZMdLBtSmp5' },
-        { t: 'В активному пошуку', year: '2021', won: 'Чемпіони 2021, 8 сезон', p: 'PLP8qlV2aurYpZo6lGtHWmz19qDtJiULo8' },
-        { t: 'Горобчик', year: '2021', won: 'Чемпіони 2021, «Битва титанів». Зимовий кубок 2020', p: 'PLP8qlV2aurYpudqZ08C4d8Zy5vLXhf0AZ' },
-        { t: 'СМТ', year: '2020', won: 'Чемпіони 2020', p: 'PLP8qlV2aurYqOQ6QAe-XPzFW4TBCCzFRm' },
-        { t: 'Ветерани Космічних Військ', year: '2019', won: 'Чемпіони 2019', p: 'PLP8qlV2aurYr_GVgaYwSfjZAUvmYyECuI' },
-        { t: 'Стоянівка', year: '2017, 2018', won: 'Чемпіони 2017 і 2018', p: 'PLP8qlV2aurYpUVtVy1K0wpIcBET0vHbLy' },
-        { t: 'Загорецька Людмила Степанівна', year: '2017', won: 'Чемпіони 2017. Літній кубок 2018', p: 'PLP8qlV2aurYolP_webjmuiooTa2EYgBPy' },
-        { t: 'Прозорий Гонщик', year: '2016', won: 'Чемпіони 2016. Кубок чемпіонів 2019', p: 'PLP8qlV2aurYrM_rYTm7IFlOlC3CXnhNqM' },
-        { t: 'Два Капітани 1955', year: '2015', won: 'Чемпіони 2015, перший сезон', p: 'PLP8qlV2aurYrmwzzbxyKEPxsiRBO2BfYi' },
-        { t: 'Тріо різні і ведучі', year: '2015, 2019', won: 'Зимовий кубок 2015, Літній кубок 2019', p: 'PLP8qlV2aurYrdqqOBNaeqSTJv5rEKfs3T' },
-        { t: 'Стадіон Діброва', year: '2018', won: 'Зимовий кубок 2018', p: 'PLP8qlV2aurYo2tFMZxW6iNDzsWwE9gEuM' },
-        { t: 'Ніколь Кідман', year: '2017', won: 'Зимовий кубок 2017', p: 'PLP8qlV2aurYoEiFNKqR7QBfJjFo3OU3Z7' },
-        { t: 'Відпочиваємо разом', year: '2017', won: 'Літній кубок 2017', p: 'PLP8qlV2aurYqLuuEHB3r3BjBBIUgNKzkF' },
-        { t: 'Луганська збірна', year: '2017', won: 'Літній кубок 2017', p: 'PLP8qlV2aurYpa0FGWOXIy3pYBl1Jd9E8j' },
-        { t: 'Улюблене місто', year: '2016', won: 'Зимовий кубок 2016', p: 'PLP8qlV2aurYoM9K89ItDMbbx0-M3aLPUl' },
-        { t: 'VIP Тернопіль', year: '2016', won: 'Літній кубок 2016', p: 'PLP8qlV2aurYp8aysv0UVpWXDK2VntfDoV' }
+        { t: 'В активному пошуку', year: '2021', won: 'Чемпіони 2021, 8 сезон', coach: 'Тренер: Володимир Дантес', p: 'PLP8qlV2aurYpZo6lGtHWmz19qDtJiULo8' },
+        { t: 'Горобчик', year: '2021', won: 'Чемпіони 2021, «Битва титанів». Зимовий кубок 2020', coach: 'Тренер 2021: Володимир Дантес', p: 'PLP8qlV2aurYpudqZ08C4d8Zy5vLXhf0AZ' },
+        { t: 'СМТ', year: '2020', won: 'Чемпіони 2020', coach: 'Тренер: Юрій Ткач', p: 'PLP8qlV2aurYqOQ6QAe-XPzFW4TBCCzFRm' },
+        { t: 'Ветерани Космічних Військ', year: '2019', won: 'Чемпіони 2019', coach: 'Тренер: Станіслав Боклан', p: 'PLP8qlV2aurYr_GVgaYwSfjZAUvmYyECuI' },
+        { t: 'Стоянівка', year: '2017, 2018', won: 'Чемпіони 2017 і 2018', coach: 'Тренери: Ігор Ласточкін, Оля Полякова', p: 'PLP8qlV2aurYpUVtVy1K0wpIcBET0vHbLy' },
+        { t: 'Загорецька Людмила Степанівна', year: '2017', won: 'Чемпіони 2017. Літній кубок 2018', coach: 'Тренери: Юрій Горбунов, Станіслав Боклан', p: 'PLP8qlV2aurYolP_webjmuiooTa2EYgBPy' },
+        { t: 'Прозорий Гонщик', year: '2016', won: 'Чемпіони 2016. Кубок чемпіонів 2019', coach: 'Тренер: Ігор Ласточкін', p: 'PLP8qlV2aurYrM_rYTm7IFlOlC3CXnhNqM' },
+        { t: 'Два Капітани 1955', year: '2015', won: 'Чемпіони 2015, перший сезон', coach: 'Тренер: Сергій Сивохо', p: 'PLP8qlV2aurYrmwzzbxyKEPxsiRBO2BfYi' },
+        { t: 'Тріо різні і ведучі', year: '2015, 2019', won: 'Зимовий кубок 2015, Літній кубок 2019', coach: 'Тренер 2015: Антон Лірник', p: 'PLP8qlV2aurYrdqqOBNaeqSTJv5rEKfs3T' },
+        { t: 'Стадіон Діброва', year: '2018', won: 'Зимовий кубок 2018', coach: 'Тренер: Юрій Ткач', p: 'PLP8qlV2aurYo2tFMZxW6iNDzsWwE9gEuM' },
+        { t: 'Ніколь Кідман', year: '2017', won: 'Зимовий кубок 2017', coach: 'Тренер: Антон Лірник', p: 'PLP8qlV2aurYoEiFNKqR7QBfJjFo3OU3Z7' },
+        { t: 'Відпочиваємо разом', year: '2017', won: 'Літній кубок 2017', coach: 'Тренерка: Олена Кравець', p: 'PLP8qlV2aurYqLuuEHB3r3BjBBIUgNKzkF' },
+        { t: 'Луганська збірна', year: '2017', won: 'Літній кубок 2017', coach: 'Тренерка: Олена Кравець', p: 'PLP8qlV2aurYpa0FGWOXIy3pYBl1Jd9E8j' },
+        { t: 'Улюблене місто', year: '2016', won: 'Зимовий кубок 2016', coach: 'Тренер: Юрій Горбунов', p: 'PLP8qlV2aurYoM9K89ItDMbbx0-M3aLPUl' },
+        { t: 'VIP Тернопіль', year: '2016', won: 'Літній кубок 2016', coach: 'Тренерка: Оля Полякова', p: 'PLP8qlV2aurYp8aysv0UVpWXDK2VntfDoV' }
     ];
 
     /* 'студія:Назва' → { it, st } */
@@ -655,7 +655,10 @@
         '.ss-line .ss-studio .ss-badge{width:4.4em;height:4.4em}',
         '.ss-line .ss-studio .ss-studio__name{white-space:nowrap}',
         '.ss-card--won .ss-card__title{height:auto;min-height:1.3em}',
-        '.ss-card--won .ss-card__meta{white-space:normal;line-height:1.3;height:2.6em}',
+        '.ss-card--won .ss-card__meta{white-space:normal;line-height:1.3;height:auto}',
+        '.ss-line--won .scroll__body{display:flex}',
+        '.ss-line--won .scroll__body > *{flex:none}',
+        '.ss-card__coach{font-size:.95em;font-weight:700;line-height:1.3;margin-top:.35em;white-space:normal}',
         '.ss-card--won .ss-card__badge{display:flex;align-items:center}',
         '.ss-card--won .ss-card__badge svg{width:1.25em;height:1.25em;margin-right:.35em}',
         '.ss-studio__tag{font-size:1em;line-height:1.35;margin-top:.3em}',
@@ -1856,6 +1859,7 @@
     function winnerCard(w, meta) {
         var el = wideCard({ title: w.t, meta: w.won, img: (meta[w.p] || {}).img, badge: w.year, onEnter: function () { openItem(w, findStudio('kvartal')); } });
         el.addClass('ss-card--won').find('.ss-card__badge').prepend(ICONS.cup);
+        if (w.coach) el.find('.ss-card__text').append($('<div class="ss-card__coach"></div>').text(w.coach.replace(/([^:,]) /g, '$1\u00a0')));
         return el;
     }
 
@@ -2300,6 +2304,7 @@
                 HOME_STUDIOS.forEach(function (x) { studios.add(homeStudio(x, meta)); });
 
                 var winners = self.line(pane, 'Вони виграли кубок Ліги Сміху');
+                winners.el.addClass('ss-line--won'); // картки однієї висоти
                 WINNERS.forEach(function (w) { winners.add(winnerCard(w, meta)); });
 
                 historyLine(self, pane);
