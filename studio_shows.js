@@ -648,8 +648,8 @@
         '.ss-modal__foot .ss-btn{margin:0 .45em .6em}',
         '.ss-drum{width:17em;height:17em;margin:1.1em auto .8em;box-sizing:border-box;overflow:hidden;border:.7em solid #fff;border-radius:46% 54% 42% 58%/55% 45% 57% 43%;background:#fff;transform:rotate(-2deg)}',
         '.ss-drum img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%}',
-        '.ss-qr{width:18em;margin:1.1em auto .7em;padding:.9em;box-sizing:border-box;border-radius:1.4em;background:#fff}',
-        '.ss-qr img{display:block;width:100%}',
+        '.ss-qr{width:21em;margin:.9em auto .6em;padding:.7em;box-sizing:border-box;border-radius:1.4em;background:#fff}',
+        '.ss-qr svg{display:block;width:100%;height:20.9em}',
         '.ss-link{font-size:1.15em;font-weight:700;word-break:break-all}',
         '.ss-tab--heart svg{width:1.05em;height:1.05em;margin-right:.4em;vertical-align:-.15em;color:' + TONGUE + '}',
         '.ss-drum--win{animation:ss-pop 320ms ' + EASE + ' both}',
@@ -978,13 +978,31 @@
     /* «Підтримати автора»: QR-код monobank; на телефоні ще й кнопка, бо власний екран не відскануєш */
     var SUPPORT_URL = 'https://send.monobank.ua/7svuxTzQsS';
 
+    /* Код вбудовано, щоб не залежати від завантаження картинки. Рядки — біти 29×29 у hex.
+     * Змінюєте SUPPORT_URL — згенеруйте код наново */
+    var SUPPORT_QR = '1fcc337f 104d0041 1750535d 17520a5d 175ae65d 105af541 1fd5557f 1a8200 17cf7e7c 1e293fd1 1a5f3850 53443fa 1d503e0c 13b0d3f1 156f94c 63ea022 ad5780c 1a8133f5 14ed2c74 132a4272 166819f7 13d11f 1fceeb5c 1053b711 175e79f6 1755b30f 175463fe 1047216a 1fd45adc'.split(' ');
+
+    function supportCode() {
+        var n = SUPPORT_QR.length, d = '';
+        SUPPORT_QR.forEach(function (hex, y) {
+            var bits = parseInt(hex, 16).toString(2);
+            while (bits.length < n) bits = '0' + bits;
+            bits.replace(/1+/g, function (run, x) { d += 'M' + x + ' ' + y + 'h' + run.length + 'v1h-' + run.length + 'z'; return run; });
+        });
+        var line = ' fill="#fff" stroke="#000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"';
+        return '<svg viewBox="0 0 600 640" role="img" aria-label="QR-код monobank">' +
+            '<g' + line + '><path d="M150 90Q178 8 192 12Q212 20 240 90M192 12L186 90M330 90Q420 34 436 46Q444 56 440 90M436 46L412 90"/>' +
+            '<rect x="45" y="85" width="510" height="520" rx="75"/>' +
+            '<path d="M58 190Q10 160 24 118Q44 64 92 70Q118 78 108 102Q120 122 98 138Q96 160 68 166Q70 184 58 190ZM108 102Q100 94 90 98M98 138Q92 126 82 128"/>' +
+            '<path d="M526 616Q578 606 584 562Q580 520 548 522Q540 526 542 536Q522 526 506 542Q498 554 508 564Q494 582 506 596Q516 604 526 602ZM508 564Q516 574 526 570M526 602Q536 600 538 594"/></g>' +
+            '<path transform="translate(110 155) scale(' + (380 / n) + ')" shape-rendering="crispEdges" d="' + d + '"/></svg>';
+    }
+
     function openSupport() {
         var touch = Lampa.Storage.field('navigation_type') === 'touch' || Lampa.Platform.screen('mobile');
         var m = openModal('_support', '<div class="ss-modal__title">Підтримати автора</div><div class="ss-modal__sub">' +
             (touch ? 'Подобається плагін? Можна віддячити через monobank' : 'Подобається плагін? Наведіть камеру телефона на код') +
-            '</div><div class="ss-qr"></div><div class="ss-link">' + SUPPORT_URL.replace('https://', '') + '</div><div class="ss-modal__foot"></div>');
-        var qr = m.find('.ss-qr');
-        qr.append($('<img alt="QR-код monobank">').on('error', function () { qr.remove(); }).attr('src', BASE + 'support.png'));
+            '</div><div class="ss-qr">' + supportCode() + '</div><div class="ss-link">' + SUPPORT_URL.replace('https://', '') + '</div><div class="ss-modal__foot"></div>');
         if (touch) m.find('.ss-modal__foot').append(button('Відкрити monobank', '', function () {
             if (Lampa.Platform.is('android') && Lampa.Android && Lampa.Android.openBrowser) Lampa.Android.openBrowser(SUPPORT_URL);
             else window.open(SUPPORT_URL, '_blank');
