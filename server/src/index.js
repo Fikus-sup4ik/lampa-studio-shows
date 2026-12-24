@@ -10,7 +10,7 @@ const COMICS = new Set([
   'mandziuk', 'shumko', 'koshovyi', 'kravets', 'tkach', 'bulitko', 'baidak', 'tymoshenko', 'prytula', 'danylko',
   'krutoholov', 'pikalov', 'soponaru', 'hevko', 'stadnytskyi', 'ivanytsia', 'hlushchenko', 'zadniprovskyi', 'zhohlo',
   'velykyi', 'kazanin', 'smoryhin', 'berezhok', 'hashenko', 'poplavska', 'zelenskyi',
-  'zhydkov', 'lastochkin', 'astafieva', 'shchehel',
+  'zhydkov', 'lastochkin', 'astafieva', 'shchehel', 'kuran', 'damnytskyi', 'venedchuk',
   'berezhko', 'martyniuk', 'pinchuk', 'hunchenko', 'safarov', 'bohachenko', 'boiaryn', 'yaremii', 'kropyva', 'vyshynskyi'
 ]);
 

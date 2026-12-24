@@ -400,6 +400,8 @@
     /* ==================================================================
      * КОМІКИ (список складено вручну; порядок = порядок у ряду)
      * id — ключ для рейтингу; такий самий має бути у списку на сервері (server/src/index.js)
+     * fun, calm — смішний і звичайний кадр із відео; late — комік помер: смішного кадру
+     * немає, на афіші без «Ха-ха-ха!», у «Розсміши мене» не випадає
      * tmdb — id людини у TMDB: звідти беруться фото, фільми та серіали
      * shows — 'студія:Назва' з каталогу вище або окремий елемент { t, p | s }
      * crop — яку частину великого портрета показувати (object-position)
@@ -411,6 +413,9 @@
         { id: 'koshovyi', fun: 'ta_2VLzDKmI/default 722 230 457', name: 'Євген Кошовий', role: 'Квартал 95', tmdb: 1018835, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Чисто News', 'kvartal:Слуга народу'] },
         { id: 'tkach', fun: '9mslftCG6cg/default 288 240 457', name: 'Юрій Ткач', role: 'Квартал 95', tmdb: 1688973, shows: ['kvartal:Одного разу під Полтавою', 'kvartal:Готель Галіція', 'standup:Країна У', 'kvartal:Вечірній Квартал — повні випуски'] },
         { id: 'shumko', fun: 'HSpyuM8cUOs/default 640 201 346', name: 'Володимир Шумко', role: 'Стендап, імпровізація', tmdb: 3359244, shows: [{ t: 'Дуже Серйозна Розмова', p: 'PLVrhQ2lEtHFs' }, { t: 'Територіальна освіта', p: 'PLdY0gE3qXtODt8SdzPzLJLM0K5j9_AYwa' }, { t: 'Шоу історій', p: 'PLL7-GqOPKeYP17DIW_a0RX8KvWxt9M_Ww' }, 'standup:Improv Live Show'] },
+        { id: 'kuran', fun: 'xML522UDwOQ/default 843 398 200', calm: '6qUyrbeJNZw/default 222 172 260', name: 'Влад Куран', role: 'Ветерани Космічних Військ', channel: 'UCIPZaYD9-GID_bCEDxCbRXQ', shows: [{ t: 'Еліас', p: 'PLXmpIzZz6DYCrO7lc7W9pUoJhf5jiPTf2' }, { t: 'Вікторина', p: 'PLXmpIzZz6DYB0-pV3OnP7qp0468Q9MhJF' }, { t: 'Музична передача', p: 'PLXmpIzZz6DYCzH8wY1f-1hOQ5A7XTBykc' }, { t: 'Ветерани Космічних Військ у «Лізі Сміху»', p: 'PLP8qlV2aurYr_GVgaYwSfjZAUvmYyECuI' }] },
+        { id: 'damnytskyi', fun: 'iMXUcB75IXI/default 1115 255 320', calm: 'xML522UDwOQ/default 641 365 220', name: 'Артем Дамницький', role: 'Ветерани Космічних Військ', channel: 'UCIPZaYD9-GID_bCEDxCbRXQ', shows: [{ t: 'Музична передача', p: 'PLXmpIzZz6DYCzH8wY1f-1hOQ5A7XTBykc' }, { t: 'Вечірня передача', p: 'PLXmpIzZz6DYDA67y33QqYP_n1DWTnoSc9' }, { t: 'Ветерани Космічних Військ у «Лізі Сміху»', p: 'PLP8qlV2aurYr_GVgaYwSfjZAUvmYyECuI' }] },
+        { id: 'venedchuk', late: true, calm: 'V6-S3uUufx8/default 782 192 270', name: 'Олександр Венедчук', role: 'Веня з «Ветеранів», помер у 2026', channel: 'UCIPZaYD9-GID_bCEDxCbRXQ', shows: [{ t: 'Еліас. Випуск пам\'яті Вені', p: 'ids:_JYNcoH-eyY' }, { t: 'Вікторина', p: 'PLXmpIzZz6DYB0-pV3OnP7qp0468Q9MhJF' }, { t: 'Вечірня передача', p: 'PLXmpIzZz6DYDA67y33QqYP_n1DWTnoSc9' }, { t: 'Ветерани Космічних Військ у «Лізі Сміху»', p: 'PLP8qlV2aurYr_GVgaYwSfjZAUvmYyECuI' }] },
         { id: 'pikalov', fun: 'VSYatW6xNWg/1 770 312 529', name: 'Олександр Пікалов', role: 'Квартал 95', tmdb: 1722874, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] },
         { id: 'lastochkin', fun: 'yzpRHWHPe5I/default 1068 268 423', name: 'Ігор Ласточкін', role: 'Ліга Сміху, Країна У', tmdb: 2099894, shows: ['kvartal:Ліга Сміху', 'standup:Країна У', 'kvartal:Готель Галіція'] },
         { id: 'astafieva', fun: 'WTbgQyTU3yQ/default 750 288 505', name: 'Даша Астаф\'єва', role: 'Акторка комедій, співачка', tmdb: 1706417, crop: '50% 50%', shows: [] },
@@ -444,7 +449,7 @@
         { id: 'smoryhin', fun: 'nRU5GLjzoK0/default 846 274 334', name: 'Євген Сморигін', role: 'Дизель Шоу', tmdb: 6676459, photo: 'Цветікова, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
         { id: 'berezhok', fun: 'OOfxnMWCOWE/default 510 298 471', name: 'Олександр Бережок', role: 'Дизель Шоу', tmdb: 6679846, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери', 'diesel:На трьох'] },
         { id: 'hashenko', fun: 'uvrPiPu4J08/default 457 307 442', name: 'Євген Гашенко', role: 'Дизель Шоу', tmdb: 6679958, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
-        { id: 'poplavska', fun: 'HmC0GWLei0c/default 914 202 404', name: 'Марина Поплавська', role: 'Дизель Шоу, 1970–2018', tmdb: 6680767, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
+        { id: 'poplavska', late: true, name: 'Марина Поплавська', role: 'Дизель Шоу, 1970–2018', tmdb: 6680767, photo: 'Максим Стоялов, CC BY-SA 4.0', shows: ['diesel:Дизель Шоу — найкращі номери'] },
         { id: 'zelenskyi', fun: 'gJ47k5a1Pew/default 519 240 442', name: 'Володимир Зеленський', role: 'Квартал 95 до 2019 року', tmdb: 139459, shows: ['kvartal:Вечірній Квартал — повні випуски', 'kvartal:Слуга народу'] }
     ];
 
@@ -1219,7 +1224,7 @@
         var m = openModal('_laugh', '<div class="ss-modal__title">Розсміши мене</div><div class="ss-drum"><img alt=""></div><div class="ss-modal__word"></div><div class="ss-modal__foot"></div>');
         var net = new Lampa.Reguest(), run = 0, prev = null;
 
-        var pool = COMICS.map(function (c) {
+        var pool = COMICS.filter(function (c) { return !c.late; }).map(function (c) {
             var ids = c.channel ? ['UU' + c.channel.slice(2)] : [];
             c.shows.map(resolveItem).forEach(function (r) { if (r) ids = ids.concat(itemPlaylists(r.it)); });
             return { c: c, ids: ids, img: comicPhoto(c, people) };
@@ -1699,11 +1704,15 @@
      * навколо обличчя на кадрі 1280x720. Малий розмір має чорні смуги згори й знизу, 4:3 */
     function placeFace(img, comic, big, onError, force) {
         img.off('.face');
-        if (!(force || funny()) || !comic.fun) return onError();
-        var f = comic.fun.split(' '), id = f[0].split('/'), tall = big ? 720 : 960;
+        var frames = [(force || funny()) && comic.fun, comic.calm].filter(Boolean);
+        if (!frames.length) return onError();
+        frame(img, frames[0], big, frames[1] && frames[1] !== frames[0] ? function () { frame(img, frames[1], big, onError); } : onError);
+    }
+    function frame(img, spec, big, onError) {
+        var f = spec.split(' '), id = f[0].split('/'), tall = big ? 720 : 960;
         img.on('error.face', function () {
-            if (big) return placeFace(img, comic, false, onError, force);
             img.off('.face');
+            if (big) return frame(img, spec, false, onError);
             onError();
         }).on('load.face', function () {
             if (this.naturalWidth === 120) img.triggerHandler('error.face');
@@ -1730,7 +1739,7 @@
     function photoCredit(comic, people) {
         var el = $('<div class="ss-credit ss-photo"></div>');
         function draw() {
-            var text = funny() && comic.fun ? 'кадр із відео на YouTube' :
+            var text = funny() && comic.fun || comic.calm ? 'кадр із відео на YouTube' :
                 comic.photo && !people[comic.tmdb] ? comic.photo + ', Вікісховище, обрізано' : '';
             el.text(text && 'Фото: ' + text).toggle(!!text);
         }
@@ -1886,7 +1895,7 @@
     function comicHero(comic, people, label, buttons) {
         var photo = comicPhoto(comic, people, 'w500');
         var el = $('<div class="ss-hero">' + flower('ss-flower--orange', ORANGE) + '<div class="ss-hero__photo"></div>' + flower('ss-flower--lime', LIME) +
-            '<div class="ss-bub">' + LAUGHS[COMICS.indexOf(comic) % LAUGHS.length] + '</div><div class="ss-hero__body">' +
+            (comic.late ? '' : '<div class="ss-bub">' + LAUGHS[COMICS.indexOf(comic) % LAUGHS.length] + '</div>') + '<div class="ss-hero__body">' +
             (label ? '<div class="ss-hero__label">' + esc(label) + '</div>' : '') + '<div class="ss-hero__role">' + esc(comic.role) + '</div>' +
             '<div class="ss-hero__name">' + esc(comic.name).replace(' ', '<br>') + '</div>' +
             '<div class="ss-score" data-ss-score="' + comic.id + '">' + scoreHtml(comic.id) + '</div><div class="ss-actions"></div></div></div>');
@@ -2300,6 +2309,9 @@
                 hero.find('.selector').each(function () { self.bind($(this), hero); });
                 pane.append(hero);
 
+                var comics = self.line(pane, 'Популярні коміки');
+                COMICS.forEach(function (c) { comics.add(comicCard(c, people)); });
+
                 var studios = self.line(pane, 'Студії та шоу');
                 HOME_STUDIOS.forEach(function (x) { studios.add(homeStudio(x, meta)); });
 
@@ -2315,9 +2327,6 @@
                 fillLine(self, seasons, [resolveItem('kvartal:Розсміши коміка. Діти')], meta);
 
                 votesLine(self, pane, people);
-
-                var comics = self.line(pane, 'Популярні коміки');
-                COMICS.forEach(function (c) { comics.add(comicCard(c, people)); });
 
                 pane.append(self.bind(jokeBand()));
 
