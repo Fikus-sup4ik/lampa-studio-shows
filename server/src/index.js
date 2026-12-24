@@ -11,7 +11,15 @@ const COMICS = new Set([
   'krutoholov', 'pikalov', 'soponaru', 'hevko', 'stadnytskyi', 'ivanytsia', 'hlushchenko', 'zadniprovskyi', 'zhohlo',
   'velykyi', 'kazanin', 'smoryhin', 'berezhok', 'hashenko', 'poplavska', 'zelenskyi',
   'zhydkov', 'lastochkin', 'astafieva', 'shchehel', 'kuran', 'damnytskyi', 'venedchuk',
-  'berezhko', 'martyniuk', 'pinchuk', 'hunchenko', 'safarov', 'bohachenko', 'boiaryn', 'yaremii', 'kropyva', 'vyshynskyi'
+  'berezhko', 'martyniuk', 'pinchuk', 'hunchenko', 'safarov', 'bohachenko', 'boiaryn', 'yaremii', 'kropyva', 'vyshynskyi',
+  'zukhvala', 'redka', 'lipko', 'zahaikevych', 'shatailo', 'chyrkov', 'nikitiuk', 'pedan', 'yanovych', 'volkova',
+  'pilat', 'kutsevalov', 'mishcheriakov', 'shcherban', 'korotkov', 'tiutiun', 'riznychok', 'senin', 'trandafilov', 'kochehura',
+  'kachura', 'zhypetskyi', 'yanhulov', 'ozarkiv', 'stepanysko', 'kolomiiets', 'petrov', 'nemonezhyna', 'steniuk', 'yevchuk',
+  'dziunko', 'fedorkova', 'danil', 'luzanov', 'vakhnych', 'nosov', 'pysmenko', 'zakharchenko', 'leshchenko', 'slavabu',
+  'hil', 'pyevchuk', 'morozov', 'hatun', 'tsvilovskyi', 'tankovych', 'motruk', 'vikobroda', 'trembovetskyi', 'mashliatina',
+  'myhal', 'bircha', 'liulenov', 'orudzhova', 'luzan', 'kukharchuk', 'hanin', 'shevchenko', 'fima', 'lykhovyda',
+  'masliuk', 'melashenko', 'andriienko', 'krapov', 'pesyk', 'tunkevych', 'kravchuk', 'rozovyi', 'molochnyi', 'nelipa',
+  'syvokho', 'andriienkov', 'deliiev', 'barskyi', 'buzko', 'postolenko', 'nabokov'
 ]);
 
 const CORS = {
