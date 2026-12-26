@@ -19,7 +19,14 @@ const COMICS = new Set([
   'hil', 'pyevchuk', 'morozov', 'hatun', 'tsvilovskyi', 'tankovych', 'motruk', 'vikobroda', 'trembovetskyi', 'mashliatina',
   'myhal', 'bircha', 'liulenov', 'orudzhova', 'luzan', 'kukharchuk', 'hanin', 'shevchenko', 'fima', 'lykhovyda',
   'masliuk', 'melashenko', 'andriienko', 'krapov', 'pesyk', 'tunkevych', 'kravchuk', 'rozovyi', 'molochnyi', 'nelipa',
-  'syvokho', 'andriienkov', 'deliiev', 'barskyi', 'buzko', 'postolenko', 'nabokov'
+  'syvokho', 'andriienkov', 'deliiev', 'barskyi', 'buzko', 'postolenko', 'nabokov',
+  'hres', 'khomenko', 'hromovyi', 'reva', 'hryshchuk', 'tylnyi', 'vladzio', 'serhiichuk',
+  'polupan', 'marchenko', 'kravtsm', 'tkachenko', 'kolesnyk', 'zhornoklei', 'chubakha', 'svyrydiuk',
+  'bilous', 'nerivnyi', 'maslov', 'kapishon', 'lopushanskyi', 'perunskyi', 'tymkiv', 'korolko',
+  'shabalina', 'skoryk', 'terenchuk', 'holubiev', 'mikhiienko', 'borysov', 'svyshch', 'sereda',
+  'stankevych', 'stepanenko', 'rybak', 'hordiienko', 'kubik', 'netremba', 'lebiha', 'bampersus',
+  'antipov', 'levkun', 'tovstoles', 'nikitina', 'zhukovtsova', 'yevtushenko', 'korotka', 'martynets',
+  'fatalov', 'koriavchenkov', 'kozak', 'klym',
 ]);
 
 const CORS = {
